@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "New entity reference field on AiLog plus plumbing to propagate entity context through Pre/Post events, including tricky unsaved-node and CKEditor cases.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Plan-level issue; no MR. Requires Process Abstraction integration, new Automations tab, UI components, history, controls. Large cross-cutting work.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

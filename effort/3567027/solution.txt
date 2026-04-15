@@ -1,0 +1,29 @@
+Issue 3567027: Field Widget Button labels are not translatable via UI
+
+Problem:
+Button labels for field widget actions are stored as third-party settings on
+entity_form_display config entities. Entity form displays have no config
+translation UI, so there is no page at /admin/config/regional/config-translation
+to translate these labels. Related core issue: #2546212 (open since 2015).
+
+Proposed solution (per issue summary):
+Alter core's entity_form_display config entity type to register a
+config_translation route so it shows up at /admin/config/regional/
+config-translation. This is a workaround inside field_widget_actions since
+the core fix is stalled.
+
+Remaining work:
+- Implement hook_entity_type_alter() (or similar) in field_widget_actions to
+  add 'config_translation' link template + 'config_translation_info' handler
+  for entity_form_display.
+- Provide a ConfigEntityMapper or config translation mapper plugin that
+  exposes third_party_settings.field_widget_actions.*.label (and description)
+  as translatable strings.
+- Schema entries already exist in config/schema; verify they mark label
+  strings as 'label' type so translation tooling picks them up.
+- Add functional test covering translated button label rendering on the
+  entity form in a secondary language.
+- Document the override and its interaction with core #2546212.
+
+Effort 3: moderate — no MR yet, core-interaction design work, but contained
+to one module with a clear path.

@@ -1,0 +1,16 @@
+Issue 3552998 - AI Agents can change design system css variables from a prompt or image
+Status: Active, Major, task, 2.0.x-dev
+MR: none
+Body: Enable AI agents to modify design system CSS variables from text prompt or image input (colour, spacing, typography), for real-time theme adjustments.
+
+Remaining work (greenfield, no MR, no prior implementation found):
+1. Define scope: which design system (Olivero? Claro? custom theme?), which CSS variables are in play, where they live (theme libraries, CSS files, theme settings, config).
+2. Build a discovery tool: enumerate CSS variables from theme/library assets and/or config storage so an agent can see the current palette/tokens.
+3. Build an apply/write tool: persist variable overrides (likely via a theme settings form / config override / custom CSS asset) without corrupting the source theme.
+4. Add image-input support: accept uploaded image, run vision model to extract palette / typography cues, map to variable values.
+5. Add prompt-input support: natural language to variable deltas (e.g. "make it warmer and rounder").
+6. Wire as an AI Agent (ai_agents module) with proper tool definitions, permissions, preview/confirm UX, and rollback.
+7. Tests: unit for tool, kernel for config writes, functional for agent invocation, optional FunctionalJavascript for UI.
+8. Docs + changelog.
+
+Effort: 5/5 - substantial new subsystem touching theming, config, vision, agent tooling, and UX; no existing scaffolding in the repo snapshot.

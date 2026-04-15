@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "META tracker for a 4-phase design system/AI program; own work is coordination, child issues carry the real implementation effort. No MR.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

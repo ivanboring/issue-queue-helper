@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Add a disable toggle for Automators configured on a field; small UX feature in RTBC, single subsystem with a workaround (edit field).

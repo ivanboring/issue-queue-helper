@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "PLAN issue: converge active discussion (wrapper vs per-agent uid, agent bundle) and finalize envelope spec/docs. No code, no MR.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

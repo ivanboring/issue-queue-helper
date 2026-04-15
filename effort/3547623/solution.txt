@@ -1,0 +1,13 @@
+Issue 3547623 "Project Manager Onboarding" (Active, Major, category: task, component: Project Management) is a process/onboarding task, not a code change.
+
+Scope: Onboard two project managers (maddyt and islaims) to help manage delivery across sponsor teams and contributors for the Drupal AI initiative.
+
+Remaining work:
+- Confirm both PMs accept the role.
+- Grant any needed access (issue queue roles, Slack, meeting invites).
+- Announce onboarding and document responsibilities.
+- Close issue once onboarding is complete.
+
+No merge request is needed. No repository code, tests, or documentation in the AI module must change. Effort is minimal from an engineering perspective; the remaining effort lives with initiative coordinators/maintainers.
+
+Effort: 1/5 (REMAINING).

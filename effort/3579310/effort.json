@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "New bridge module: async processor plugin + ai_runtime dispatch + storage observer + status/save handling for revisionable entities; no MR; ai_runtime not yet present.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

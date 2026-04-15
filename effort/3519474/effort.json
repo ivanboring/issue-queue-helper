@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 560 exists with validation refactor across explorers; remaining work is rebasing merge conflict and addressing PNG/accept-list review feedback.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Translation / i18n improvement; Normal per rubric.

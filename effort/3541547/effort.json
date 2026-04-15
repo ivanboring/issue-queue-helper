@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Small MR (~50 LOC, 3 files). Maintainer only asked for an update hook and indentation fix; feature is otherwise complete.",
+    "has_mr": true,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "New small interface + per-instance override array in FunctionCallBase overriding getContextDefinition(s); straightforward, low risk, add unit/kernel test.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

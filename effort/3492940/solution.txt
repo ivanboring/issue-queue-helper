@@ -1,0 +1,24 @@
+Issue 3492940: Add ChatProcessor (was ChatConsumer)
+Status: Needs work
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1009
+
+Current state:
+- MR 1009 introduces ChatProcessorInterface, ChatProcessorBase, ChatProcessor attribute, ChatProcessorPluginManager in AI core module.
+- Refactors ai_chatbot DeepChatApi + DeepChatFormBlock to be plugin-driven (AiAssistantApiConsumer back-compat plugin).
+- Marcus (#19) already approved code/functionality, awaiting UX review. UX team (Emma/Aidan, #36-#39) proposed renames: ChatConsumer -> ChatProcessor (applied in title change #42), Chatbot -> Chatbot UI (pending more brainstorming per #41).
+- Demo video posted #40; tests likely still needed (pingpong consumer referenced but no tests in diff).
+
+Remaining work to land:
+1. Address comment #44 (anaconda777) suggestions — Marcus agrees in #45:
+   - Add preExecute()/postExecute() lifecycle hooks on ChatProcessorBase.
+   - Decide flood-control rate limiting as base option.
+   - Clarify how global guardrails attach (processor vs consumer config) — may become follow-up issue.
+2. UX polish / final naming for "Chatbot UI" surface (#41) — still being brainstormed.
+3. Add kernel/functional tests using the pingpong consumer referenced in #18.
+4. Possibly backport target to 1.4.x/1.5.x with update hooks (#43).
+5. Minor cleanup from #16 ("we do not need this whole file").
+
+Why effort=2:
+- Core architecture is built and reviewer-approved; this is not a from-scratch build.
+- Remaining tasks are additive (2 hook methods), test authoring, and naming/UX refinements — mostly mechanical.
+- Main risk is scope creep from #44 (rate limiting built-in) or UX rename churn, which could push to 3.

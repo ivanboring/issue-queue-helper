@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Architectural refactor: convert ~18 interface-based OperationTypes to real Drupal plugins, replace custom discovery, update manager, add tests. No MR.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

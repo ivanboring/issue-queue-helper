@@ -1,0 +1,3 @@
+Normal
+Current: Normal
+Reason: "Edit when changed" ignored in Advanced (Token) mode for Automators; functional bug in a specific mode with a simple workaround (non-advanced mode).

@@ -1,0 +1,26 @@
+Issue 3561243 requests a site-builder controllable throttle for outbound
+LLM API calls so that users on low provider tiers can avoid hitting
+rate limits (e.g., allow only 1 request every X seconds).
+
+Current state in repos/ai:
+- ProviderProxy.php already catches AiRateLimitException reactively but
+  does not delay or space out requests proactively.
+- OpenAiBasedProviderClientBase.php and AiRateLimitException.php handle
+  rate-limit responses after they occur.
+- No existing throttle/sleep/usleep logic in src/Plugin/ProviderProxy.php.
+- No MR is attached to this issue; only the initial comment exists.
+
+Remaining work to ship:
+1. Add a config schema + admin form (likely under ai.settings) for a
+   per-provider (or global) "min seconds between requests" value.
+2. Implement throttle in ProviderProxy::preGenerateResponseEvent or the
+   invocation wrapper using state/tempstore to record the last call
+   timestamp per provider+operation, then usleep the delta.
+3. Respect batch/queue contexts so long delays do not block UI requests
+   unexpectedly; document the trade-off.
+4. Add unit/kernel tests for the throttle timing and config form.
+5. Update docs/developers/writing_an_ai_provider.md and call_chat.md.
+
+Effort: 3/5 — scope is clear and isolated to the proxy layer plus a
+small settings form, but it touches the shared request path used by
+every provider and needs careful tests plus docs.

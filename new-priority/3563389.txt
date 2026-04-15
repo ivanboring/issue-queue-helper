@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request for restriction and flow plugins to extend the agent loop; architectural idea inspired by Symfony AI processors, no committed scope or MR yet.

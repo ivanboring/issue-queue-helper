@@ -1,0 +1,16 @@
+Issue 3580332 — Error in VideoToText.php when shell_exec is disabled.
+
+Root cause:
+- ruleIsAllowed() (line 330) and normalizeCropData() (line 310) call shell_exec() directly. On hosts where shell_exec is disabled via disable_functions, PHP throws "Call to undefined function" and breaks admin pages that list automator rules (field edit form).
+
+Fix (small, localized):
+1. In VideoToText::ruleIsAllowed(), guard against shell_exec being disabled. Prefer Symfony\Component\Process\ExecutableFinder to locate ffmpeg:
+     $finder = new ExecutableFinder();
+     return (bool) $finder->find('ffmpeg');
+   Fallback: if (!function_exists('shell_exec')) { return FALSE; }
+2. In VideoToText::normalizeCropData(), similarly use ExecutableFinder to locate ffprobe and guard shell_exec; if ffprobe is unavailable or shell_exec disabled, throw AiAutomatorRequestErrorException or return original crop data gracefully.
+3. Add a use statement: use Symfony\Component\Process\ExecutableFinder;
+
+Reporter already attached a patch (ai-videototext-shell-exec-fix.patch) implementing ExecutableFinder replacement. Issue currently "needs work" — likely needs an MR on drupal.org, code cleanup of normalizeCropData path when ffprobe missing, and a kernel/unit test stub.
+
+Remaining effort: ~2 (small) — trivial code change, plus MR creation and minimal test. No architectural concerns.

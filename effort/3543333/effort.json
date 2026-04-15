@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Tiny 6-line loop in AiProviderFormHelper; MR 1088 against 2.x exists and is ready. Needs review, PHPCS check, and merge.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

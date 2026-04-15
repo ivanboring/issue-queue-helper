@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "One-line bug: RuleBase.php:658 calls setChatStructuredJsonSchema on ProviderProxy; method lives on ChatInput. Fix call target, add minimal test.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

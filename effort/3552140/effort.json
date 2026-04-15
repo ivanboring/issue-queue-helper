@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Discuss issue, no MR, UI redesign of Agent form with modal/tray/tabs; awaiting UX review and depends on related tool UX issues.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

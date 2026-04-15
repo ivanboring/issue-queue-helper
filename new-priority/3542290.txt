@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Plan for user testing the new chatbot UI; useful QA activity but not a bug or broad-impact feature. Dormant with little recent activity.

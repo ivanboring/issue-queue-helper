@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Bug where CKEditor selected-text preview shows encoded entities; cosmetic preview artifact, already RTBC with MR. Not blocking and only affects preview display.

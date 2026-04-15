@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "Meta tracker for 1.4.0-rc1; ~15 child issues still open (mix of RTBC, NR, NW, Active). Must-haves mostly RTBC but many nice-to-haves unresolved.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

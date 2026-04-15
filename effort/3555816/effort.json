@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Trivial twig fix: remove one stray closing div and fix indentation. MR !1155 is ready; just needs review/merge.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

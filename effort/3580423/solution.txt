@@ -1,0 +1,23 @@
+Issue 3580423: Make it possible to @ mention a subagent
+
+Status: Needs work (reverted from Needs review after manual QA passed).
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1336 (ready, ~550 LOC added)
+
+Implementation already in place on MR 1336:
+- AiAssistantApiRunner.php: parseAgentMentions(), setTargetAgent()/getTargetAgent(), getAvailableSubAgents() to route messages to attached sub-agents.
+- DeepChatApi.php: parses @mentions out of user message, enforces single-mention rule, returns friendly errors for >1 mention or empty message.
+- DeepChatFormBlock.php + ai_chatbot.libraries.yml: exposes settings + loads new frontend assets.
+- mention-autocomplete.js/css: autocomplete dropdown with keyboard nav, mention token chips.
+
+Verified behaviors (joshua1234511 QA, 2026-03-25):
+- No @ -> orchestrator handles (unchanged)
+- One @agent -> routes to that sub-agent
+- Two+ @ -> "You can only tag one agent at a time"
+- @agent with no text -> "Please include a message after the @agent mention."
+
+Likely remaining work (small):
+1. Address harivansh's 2026-03-23 suggestion: consider thread-sticky agent selection so follow-ups continue with the same sub-agent until switched. Either implement or explicitly defer to a follow-up issue.
+2. Minor code review polish on the MR (coding standards, PHPDoc, possibly a kernel/unit test around parseAgentMentions).
+3. Re-request review once addressed.
+
+Effort: 2/5. Core logic + UI already shipped and manually verified; remaining work is scope clarification (thread-stickiness) and light polish, not rearchitecture.

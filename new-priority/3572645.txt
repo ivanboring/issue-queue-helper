@@ -1,0 +1,3 @@
+Normal
+Current: Normal
+Reason: Bug report without site-breaking signals in the title; default Normal pending deeper triage.

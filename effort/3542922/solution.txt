@@ -1,0 +1,17 @@
+Issue: saveCallback overwritten — causes "has is not a function" error in CKEditor 5
+
+Current state:
+- MR !848 is open and "ready" with the one-line fix in modules/ai_ckeditor/js/ai_ckeditor.js line 79:
+    Drupal.ckeditor5.saveCallback = saveCallback;
+  replaced with:
+    Drupal.ckeditor5.saveCallback.set(dialogSettings.selector || '#drupal-modal', saveCallback);
+- This matches the "Proposed resolution" in the issue exactly.
+- Status is "Needs work" because abhisekmazumdar could not reproduce the original TypeError; a later commenter (bharat.kelotra) posted a patch claiming it also fixes a spelling-correction side-effect.
+
+Remaining work:
+1. Provide clear reproduction steps (which AI provider, browser, CKEditor5 version, exact dialog flow triggering the TypeError).
+2. Confirm whether the simple one-line .set() fix in the MR is sufficient, or whether the additional changes from the later patch (ai_ckeditor_openDialog_fix.patch) are needed.
+3. Verify Drupal core's current Drupal.ckeditor5.saveCallback shape (Map) is what the fix expects.
+4. Re-run CI and move to Needs review.
+
+Effort: 1/5 — trivial one-line code change already staged in MR; only verification/repro work remains.

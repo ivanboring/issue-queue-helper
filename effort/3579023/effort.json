@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "One-line CSS change: swap background-size:100% to contain in .ai-icon; verify no regressions across existing icon variants.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

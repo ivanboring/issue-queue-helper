@@ -1,0 +1,1 @@
+{"effort": 2, "rationale": "Single disabled-check in shared FieldWidgetAction base/hook to grey-out button when automator_enabled=0; modest UX tweak, no MR yet.", "has_mr": false, "estimated_at": "2026-04-13T00:00:00Z"}

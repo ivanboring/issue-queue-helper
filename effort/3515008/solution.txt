@@ -1,0 +1,27 @@
+Issue 3515008: AI Chatbot - inline (full-width) placement option for DeepChat.
+
+Current state:
+- MR !553 by sarvjeetsingh is open and marked "ready" (status: Needs work).
+- MR adds an "Inline" option to the placement select in DeepChatFormBlock
+  and introduces CSS/JS (js/deepchat-placement.js, css/deepchat.css) plus an
+  updated deepchat.bundle.js so the chat renders full-width, relative-positioned,
+  with responsive styling.
+- In DeepChatFormBlock.php the placement select currently only lists
+  toolbar/bottom-right/bottom-left; the MR adds "inline" and adjusts the
+  width/height/styling #states so the existing fields remain usable.
+
+Remaining work (why effort = 2, not 1):
+1. Reviewer (mrdalesmith) reported the chatbot is open by default in inline
+   mode and the minimise/collapse button does nothing. MR hides .toggle-icon
+   for inline mode; needs a proper collapse/expand behavior or an explicit
+   "no collapse in inline" design decision from maintainers.
+2. Confirm styling variants (gin, gin dark, claro) still render correctly -
+   author flagged this as needing clarification.
+3. Maintainer decision needed on whether to port the change to the deprecated
+   Chatbot block as well.
+4. Light refactor of deepchat-init.js (placement/toggle logic into its own
+   JS file) is partly done via deepchat-placement.js; verify separation is
+   clean and tests/manual QA pass.
+
+No new tests are required beyond manual placement QA; the MR is close to
+RTBC once collapse UX and style-variant questions are resolved.

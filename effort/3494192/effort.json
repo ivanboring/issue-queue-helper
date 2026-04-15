@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "MR 338 exists and is ready; scope is adding one optional attribute with modules/schema/config/callback and wiring into getProvider.",
+    "has_mr": true,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

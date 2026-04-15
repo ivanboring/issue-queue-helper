@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Broad vision for context-aware prompt generation across Drupal content; aspirational feature request with no MR and no committed scope.

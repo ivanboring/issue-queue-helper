@@ -1,0 +1,30 @@
+Remaining work on MR !1449:
+
+1. Reproduce cadence96's regression (comment #16548855):
+   - Install field_widget_actions ^1.3 on a 1.x site
+   - Configure AI Automator on a Media Image field
+   - Upgrade to 2.x branch and run drush updb
+   - Observe automator config on Media Image field is lost
+
+2. Inspect update hook 11002 in ai_automators.install. It likely
+   iterates third_party_settings or field config and misses the
+   shape used when field_widget_actions wraps the field widget,
+   or unsets ai_provider/ai_model before the nested provider_config
+   is written for media-typed automators.
+
+3. Patch the migration to handle the Media Image / field_widget_actions
+   case (and any other widget-wrapping module) so the provider_config
+   is written before legacy keys are unset, and the Media field
+   automator config is preserved.
+
+4. Extend ProviderConfigMigrationTest (kernel) with a fixture that
+   mirrors a Media Image automator config from 1.3.x to regression
+   guard the new code path.
+
+5. Address pre-review minor items: log pre-migration values in hook
+   11002 for operator recovery, and add a change record note that
+   the migration is one-way. Optional: add a FunctionalJavascript
+   test that renders the new ai_provider_configuration element in
+   an automator field form.
+
+6. Re-request review; MR !1320 is superseded by !1449.

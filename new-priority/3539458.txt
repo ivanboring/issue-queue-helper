@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Meta/plan for strategic AI Views Agent aligned with the Drupal AI roadmap; broad impact new feature committed to the Drupal AI strategy.

@@ -1,0 +1,31 @@
+Solution outline for nid=3576856 — Skip re-embedding when only attribute fields change on node save.
+
+Two complementary parts:
+
+Part A — Attribute-only update path (provider level)
+- Extend AiVdbProviderSearchApiInterface (modules/ai_search/src/AiVdbProviderSearchApiInterface.php) with a new method, e.g. updateAttributes(array $items, IndexInterface $index): void, that updates only attribute columns without embedding calls or touching content/vector data.
+- Provide a default/base implementation in AiVdbProviderClientBase (src/Base/AiVdbProviderClientBase.php) or throw an "unsupported" exception that backends can opt into.
+- Implement the method in each shipped VDB provider (Milvus, Pinecone, Postgres, etc.) using their native partial-update/upsert primitives for non-vector fields.
+- Add a public service/API method on the ai_search backend so callers (custom modules, Drush) can invoke attribute-only updates for specific entity IDs/indexes.
+- Add a Drush command (e.g. ai-search:reindex-attributes) for bulk attribute-only reindex across an index.
+- Tests: unit coverage for the interface default, kernel/functional coverage using a fake VDB provider verifying no embedder calls fire.
+
+Part B — Automatic skip-embedding detection (backend level)
+- In SearchApiAiSearchBackend::indexItems(), before embedding, compute a stable hash of embedding-relevant field values (fields typed as main_content + contextual_content in the index configuration).
+- Add a provider interface method getStoredContentHashes(array $ids): array returning hash-per-id from the VDB (chosen over KV store because it avoids drift when VDB is wiped/rebuilt — hash lives with the data).
+- Store the content hash alongside the embedding on insert (add a column/metadata field; handled inside the provider).
+- At index time: if stored hash matches computed hash, route items through the Part A attribute-only update path; otherwise do a full embed+insert.
+- Gate Part B behind a per-index config toggle initially to de-risk rollout.
+- Tests: ensure unchanged content items skip the embedder; changed items re-embed; missing stored hash falls back to full embed (so VDB rebuild still re-embeds correctly).
+
+Open design questions to resolve first
+- Confirm maintainers accept content-hash-in-VDB approach vs KV store.
+- Decide whether Part B ships with Part A or as a follow-up (issue explicitly asks).
+- Agree hash algorithm + normalization (to avoid false negatives from trivial whitespace/serialization changes).
+
+Remaining work estimate
+- Part A adaptation from the reporter's custom module is the bulk of deterministic code work.
+- Part B needs architectural sign-off and a provider interface extension before implementation.
+- No MR opened yet; issue is Active (not Needs review), assigned to shubham.prakash since 2026-03-18.
+
+Effort: 3/5 — moderate. Interface changes touch every shipped VDB provider and require maintainer design sign-off, but Part A is largely pre-built and Part B has a concrete proposed approach.

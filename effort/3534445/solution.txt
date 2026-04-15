@@ -1,0 +1,28 @@
+Parent/META issue tracking creation of Field Widget Action plugins for every
+AI Automator type. Base class (AutomatorBaseAction), traits, and
+FunctionalJavascript test scaffolding are already in place in 1.2.x.
+
+Current state in repos/ai/modules/ai_automators/src/Plugin/:
+- AiAutomatorType/ contains ~52 Llm* automator plugins.
+- FieldWidgetAction/ contains ~27 plugins (Text, ImageAltText,
+  AutoCompleteTagsTaxonomy, Address, Boolean, Chart, Email, File, Json,
+  ListFloat/Integer/String, LlmLinkLinkDefault, Metatag, ModerationState,
+  OfficeHours, Telephone, TextToImage(MediaLibrary), TextToAudioMediaLibrary,
+  SummaryTextareaWithSummary, FaqField, ImageFilename, ClassificationOptionsSelect,
+  AutoCompleteTaxonomy, etc).
+
+Remaining work (~25 combinations) - each a separate child issue:
+- Entity reference (multiple widgets), Linkit for links, Media library
+  variants, Custom Field, Decimal/Float/Integer default widgets, String
+  long/short where not yet covered, Taxonomy term reference variants,
+  audio/speech generation widgets, JSON native variants, summarize
+  long-text variants, and additional widget form display types for
+  already-covered field types (e.g. linkit vs link_default).
+
+Per-child scope: 1-2 small files, attribute wiring, aiAutomatorsAjax
+component selection, optional kernel or FunctionalJavascript test.
+Any base-class/trait gaps go into the same MR.
+
+Parent stays Active until all base Automators are covered. Version
+moved to 2.0.x-dev; backports to 1.2.x possible. No MR on parent
+itself - coordination only.

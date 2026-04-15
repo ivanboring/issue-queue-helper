@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR !1019 mostly done; needs rebase for merge conflict and sweep of remaining json_encode calls in automators/api_explorer/tests.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

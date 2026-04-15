@@ -1,0 +1,27 @@
+Issue 3554806: Move any current annotation to attribute
+Status: Needs work — MR !986 by harivansh is open.
+
+Current state of MR !986:
+- Converts 2 files in core ai module to PHP attributes:
+  - src/Entity/AiPrompt.php (ConfigEntityType annotation -> attribute)
+  - src/Entity/AiPromptType.php (same conversion)
+- Replaces @Translation() with new TranslatableMarkup().
+- Switches string class refs to ::class constants, adds use statements.
+
+Blocker raised by marcus_johansson (needs work):
+- Need a decision on D10 support in AI 2.0 (attributes require PHP 8.1+,
+  which is fine, but D10 still supports annotations and the team should
+  confirm dropping D10).
+- Contributor also asked whether submodule entities should be included
+  here or deferred to Planning 2.0 submodule split.
+
+Remaining work:
+1. Resolve D10-support / submodule-scope question with maintainers.
+2. Sweep all submodules under repos/ai for remaining annotation-based
+   plugins/entities (Plugin annotations, ConfigEntityType, ContentEntityType,
+   Block, Field*, etc.) and convert them.
+3. Ensure tests still pass; no behavior change expected.
+4. Re-review and retest CI.
+
+Effort: 3/5 — mechanical but broad sweep across many submodules once
+scope is agreed; current MR is only a small slice.

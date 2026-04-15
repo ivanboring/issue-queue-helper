@@ -1,0 +1,20 @@
+Issue 3554785 - Validate that the function call is not empty in tool explorer
+
+Current MR (!977): adds defensive check in ToolsExplorer::getResponse() around line 331:
+  if (is_object($violations) && method_exists($violations, 'count') && $violations->count()) {
+
+Reviewer (petar_basic) feedback on 2026-02-19:
+- Could not reproduce the null-from-validateContexts() path directly.
+- Actual error observed: Error (not Exception) raised earlier inside Context->validate() ->
+  EntityUntranslatableFieldsConstraintValidator::validate() calling ->isNew() on null.
+- Because it is a \Error (Throwable), the existing catch (\Exception $e) in getResponse()
+  does not capture it.
+- Suggested fix: keep the MR defensive check, AND change catch (\Exception $e) to
+  catch (\Throwable $e) in ToolsExplorer::getResponse() (around lines 270 and 370).
+
+Remaining work (small):
+1. Change catch (\Exception $e) -> catch (\Throwable $e) in the two catches in
+   modules/ai_api_explorer/src/Plugin/AiApiExplorer/ToolsExplorer.php.
+2. Re-push MR and move back to needs review.
+
+Effort: 1 (trivial one/two line change on top of existing MR).

@@ -1,0 +1,21 @@
+Issue: Add Input Length Limit guardrail plugin (DoW defense).
+Status: Needs work, but functionally RTBC per reviewer comments.
+MR 1407 exists with plugin, schema, unit + kernel tests.
+
+Remaining work:
+1. Fix the #states selector on the tokenizer_model form element.
+   Change ':input[name="use_tokens"]' to
+   ':input[name="guardrail_settings[use_tokens]"]' with
+   ['checked' => TRUE] in InputLengthLimit plugin buildConfigurationForm.
+2. Confirm schema additions for this plugin's config remain;
+   the unrelated generic Guardrail schema bug was split out to
+   #3583785 and will be backported separately.
+3. Re-test in admin UI that tokenizer_model hides/shows based on
+   the use_tokens checkbox.
+4. Flip status back to Needs review / RTBC once fix is pushed.
+5. Merge to 1.4.x-dev after green CI.
+
+No architectural changes required. No API changes. Tests already
+cover character and token based limits plus multi-message flow.
+Reviewer (ahmad khader) offered to push the selector fix themselves.
+Effort is small: a one-line #states correction plus reroll.

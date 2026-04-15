@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR was RTBC; rebase introduced a single PHPCS error. Trivial code-style fix, then re-run CI and commit.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

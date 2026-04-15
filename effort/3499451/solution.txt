@@ -1,0 +1,24 @@
+Issue: AI Chatbot closes when a CKEditor modal (e.g. Media) opens, and on
+autosave AJAX, and cannot be reopened without a full page refresh.
+
+Root cause (from investigation):
+- Drupal rebuilds/detaches the toolbar button DOM on AJAX / dialog:afterclose,
+  so the click handler attached via once('ai-chatbot', ...) is lost.
+- The chatbot open-state is stored in localStorage
+  (Drupal.ai.chatbotOpened), but that requires Klaro persistent storage
+  consent. Without consent, state is cleared and the chatbot appears gone.
+
+Existing MR !1277 (modules/ai_chatbot/js/toolbar-chatbot.js):
+- Adds forceOpen param to toggleChatbot().
+- Listens for dialog:afterclose to reattach behaviors and restore state.
+- Fixes close button to force-close.
+
+Remaining work (small, ~1-2 files):
+1. Re-run once() attach reliably on AJAX rebuild of the toolbar button
+   (guard against stale once markers after detach).
+2. Handle the Klaro consent case: fall back to in-memory state or prompt
+   consent so chat does not disappear for users who have not accepted.
+3. Provide deterministic repro steps (Drupal CMS 1.2.9 + drupal_cms_ai
+   recipe) and a FunctionalJavascript test that opens a CKEditor Media
+   modal and asserts the chatbot toggle still works.
+4. Link/merge with #3505569 (autosave interferes) if same root cause.

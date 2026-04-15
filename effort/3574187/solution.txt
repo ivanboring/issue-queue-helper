@@ -1,0 +1,48 @@
+Issue 3574187: Integrate Symfony AI's Platform component as a replacement for AI Providers
+
+Status: Active (Major, feature request, 2.0.x-dev, AI Core module)
+Has MR: yes (5 draft MRs: 1077, 1214, 1250, 1259, 1337)
+Review file: none
+
+Scope
+-----
+This is a large architectural effort to replace the AI module's bespoke AI Provider abstraction with Symfony AI's Platform component. It is explicitly multi-phase:
+
+Phase 1 (current): Analyse and PoC
+- Two parallel prototypes under development:
+  1. Greenfield integration (lussoluca, mxr576) - clean-slate, no BC.
+  2. Backward-compatibility-focused integration (fago, admitriiev) - wrap/map Symfony Platform onto existing Provider abstractions.
+- Both approaches need to be reviewed, compared, documented, and a community agreement reached before anything can be merged.
+
+Phase 2: Prototype development
+- Introduce Platform Provider Plugins, multi-instance support.
+- Drop AI Providers entirely in 2.x.
+- Preserve BC for operation types while deprecating to-be-removed API.
+- Establish new Symfony-platform-focused API and migrate consumers.
+
+Open upstream dependencies tracked in the issue (Symfony AI github.com/symfony/ai):
+- #1648 human-readable model labels
+- #1637 exception documentation
+- #1753 BC policy for model IDs
+- #1923 Provider abstraction / model routing (may force rework of the bridge on Drupal side)
+
+Remaining work (not started or early draft)
+-------------------------------------------
+- Finish both prototype integrations.
+- Group review and written pros/cons comparison.
+- Community decision on which approach wins.
+- Merge the accepted solution.
+- Design and implement Platform Provider Plugins and multi-instance support.
+- Deprecate and replace AI Provider operation-type API with Symfony-based replacements.
+- Migrate all in-tree operation types, sub-modules, and test suite to the new API.
+- Update docs and upgrade path for contrib provider modules.
+- Possibly backport deprecation triggers to 1.x.
+
+Effort: 5/5
+-----------
+This touches the core abstraction the entire AI module (and its ecosystem of contrib providers) is built on. Even after an approach is picked, the migration and deprecation work is substantial and dependent on upstream Symfony AI stabilisation (several cited issues still open, including #1923 which could invalidate the current bridge shape). MRs are still drafts, no consensus between the two approaches yet.
+
+Relevant files
+--------------
+- /home/marcus/Documents/Projects/issue-queue/drupal-issue-hygiene-helper/state/3346420/latest_state/1775937508_3574187.json
+- MR list: https://git.drupalcode.org/project/ai/-/merge_requests/1337, 1214, 1259, 1250, 1077

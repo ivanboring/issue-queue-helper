@@ -1,0 +1,3 @@
+Major
+Current: Minor
+Reason: JavaScript TypeError in CKEditor integration where overwriting Drupal.ckeditor5.saveCallback breaks other editor functionality — user-facing regression triggered by opening the AI assistant dialog and affecting a commonly used editor flow.

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1126 ready; ~350 lines across 4 files refactoring embeddings for batching. Needs review, tests, and provider coordination.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

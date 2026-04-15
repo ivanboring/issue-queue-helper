@@ -1,0 +1,25 @@
+Plan: Add cancel button to AI Chatbot (nid 3499583)
+
+Current state:
+- AI Chatbot uses Deepchat widget (modules/ai_chatbot/js/deepchat-init.js,
+  templates/ai-deepchat.html.twig) with a streaming assistants API
+  controller at src/Controller/DeepChatApi.php. No cancel/abort path
+  exists today; revert only happens on premature destruction or errors.
+- No MR is attached. This is a Plan-category issue, so remaining work
+  is primarily research + design, not full implementation.
+
+Remaining work (scoped to this plan issue):
+1. Research Deepchat requestInterceptor / abort hooks and how to expose
+   them on the send button so it toggles to a stop icon while streaming.
+2. Define backend cancellation contract: a route/endpoint to cancel an
+   in-flight assistants run (OpenAI runs.cancel or equivalent) keyed by
+   thread_id + run_id tracked in deepchat-init.js.
+3. Decide agent-state revert strategy when a run is cancelled mid-tool-
+   call: reuse existing premature-destruction revert, or snapshot and
+   rollback agent changes on cancel.
+4. Produce UI/UX spec (send -> stop button swap, loading states, a11y).
+5. File follow-up implementation issues (JS, controller, revert service)
+   once the plan is agreed.
+
+Effort: 3/5 - planning + cross-cutting design touching JS widget,
+controller, assistants API, and agent revert semantics.

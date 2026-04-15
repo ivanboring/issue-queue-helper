@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Internal refactor/rename of extraAdvancedFormFields and base classes in AI Automators; MR in progress with review feedback. Developer-facing cleanup without user-visible impact.

@@ -1,0 +1,27 @@
+Issue 3556140 — [Discuss] Allow usage of Tool API in Agents (Active, Major, feature request)
+
+Status: Open discussion issue, no MR. Community consensus is leaning toward option #2
+(Tool API becomes primary; function calls stay via a derivative layer).
+
+Remaining work to close this issue:
+1. Reach and document the final decision in-issue (likely #2, possibly combined with
+   michaellander's Agent plugin attribute proposal: #[Agent(... tools: [...], sub_agents)].
+2. Add Tool API as soft/require-dev dependency, loaded when an agent-using recipe/module
+   needs it.
+3. Extend AgentRunner (modules/ai_assistant_api/src/Service/AgentRunner.php) and agent
+   plugin layer so agents can resolve and execute ToolInterface instances alongside
+   existing ExecutableFunctionCallInterface plugins, with a common executor abstraction.
+4. Build a function-call-from-tool derivative so every registered Tool is exposed to the
+   provider layer as a FunctionCall/ToolsInterface definition without duplicating code.
+5. Provide an upgrade path: keep plugin IDs stable, add a Drush command that scaffolds
+   ToolInterface plugins from existing ExecutableFunctionCallInterface plugins.
+6. Define and document deprecation timeline for ExecutableFunctionCallInterface and
+   FunctionCallInterface targeting 2.1.x / 3.x.
+7. Update agent UI (assistant/agent config forms) to list and attach Tools, including
+   per-attachment prompt overrides and sub-agent attachment.
+8. Add kernel/functional test coverage for tool execution through agents, derivative
+   generation, and access checks.
+9. Update docs and migration guide; announce deprecation.
+
+Effort: 4/5 — non-trivial cross-module refactor touching Agents, Tool API, function
+calling, UI, and upgrade tooling, but scope is well-scoped and designs already exist.

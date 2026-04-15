@@ -1,0 +1,6 @@
+{
+    "effort": 3,
+    "rationale": "Manual QA task: execute full patch test checklist for 1.2.14 across all AI module parts; no code, but significant testing time.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

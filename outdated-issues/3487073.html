@@ -1,0 +1,15 @@
+<h2>Outdated Issue Report: #3487073</h2>
+
+<strong>Issue:</strong> <a href="https://www.drupal.org/project/ai/issues/3487073">Enable ESLINT</a>
+<strong>Status:</strong> Needs work
+<strong>Component:</strong> AI Core module
+<strong>Last updated:</strong> 2025-10-24
+<strong>Category:</strong> Stale
+
+<h3>Why this may be outdated</h3>
+<p>The issue was filed 2024-11-12 (≈1.4 years ago). Its sole proposed action — "Remove <code>SKIP_ESLINT</code> from the GitLab CI config and fix any resulting eslint issues" — is unchanged: <code>repos/ai/.gitlab-ci.yml</code> still contains <code>SKIP_ESLINT: 1</code>.</p>
+<p>The issue has had no substantive activity for ≈9 months. An MR is attached but is not under active development. In the meantime an ESLint config has been added for the <code>ui/mdxeditor/</code> React subproject (<code>repos/ai/ui/mdxeditor/eslint.config.js</code>), so the original "no eslint anywhere" premise is no longer entirely accurate, but the global CI gate the issue asks for is still skipped.</p>
+<p>The issue is dormant with no champion. Either the work needs to be picked up afresh against the current state, or the request should be closed and re-filed as a focused task scoped to "remove <code>SKIP_ESLINT</code> from CI and lint <code>modules/*/js/</code>".</p>
+
+<h3>Recommended action</h3>
+<p>Needs verification — confirm with maintainers whether the intent is still to enforce eslint repo-wide. If yes, the existing MR should be rebased and refreshed; if no, close as outdated.</p>

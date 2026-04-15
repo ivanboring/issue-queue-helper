@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Test-only task on single RestrictToTopic plugin; no MR yet. Write focused unit/kernel test covering case matching edge cases.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Draft MR has operation type, LLM provider, API Explorer, GD/ImageMagick toolkits. Remaining: finish ImageMagick, tests, docs, MR review.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

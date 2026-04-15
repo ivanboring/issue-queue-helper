@@ -1,0 +1,18 @@
+Solution sketch for #3577243 — Provider lifecycle events.
+
+Current state:
+- Only src/Event/ProviderDisabledEvent.php exists.
+- AiProviderPluginManager::disableProvider() dispatches ProviderDisabledEvent at line 416.
+- No ProviderConfiguredEvent, no ProviderUninstalledEvent, no centralized enforcement.
+
+Proposed work:
+1. Add src/Event/ProviderConfiguredEvent.php and ProviderUninstalledEvent.php mirroring ProviderDisabledEvent (provider_id, optional config payload).
+2. Centralize dispatch:
+   - Dispatch ProviderConfiguredEvent from AiProviderPluginManager when a provider's config is saved (create/update).
+   - Add a ConfigSubscriber (or hook_modules_uninstalled) that detects provider module uninstall or provider config deletion, dispatches ProviderUninstalledEvent.
+   - Keep ProviderDisabledEvent dispatch as-is; ensure it fires from a single central path (manager) rather than per-provider.
+3. Optional: add onProviderConfigured/Disabled/Uninstalled hooks on the provider base plugin that default to dispatching the events, so subclasses don't re-implement.
+4. Tests: unit tests for each event + kernel test that toggling/uninstalling a provider dispatches the right event.
+5. Docs: update docs/developers/events.md with the new events and guaranteed dispatch contract.
+
+Scope is moderate: 2 new event classes, 1-2 subscriber/manager edits, tests, docs. Architecture exploration is minor since the ProviderDisabledEvent pattern already establishes the approach. Effort: 3/5.

@@ -1,0 +1,31 @@
+Problem: Two separate permission layers gate the AI Assistant chatbot. The
+"Access DeepChat API" permission (in ai_chatbot) and the per-assistant role
+allowance under /admin/config/ai/ai-assistant/* must both be granted or the
+chatbot appears but cannot communicate, which is confusing.
+
+Fix direction (per maintainer comment #16325989): for 2.0.x the plan is to
+shrink the Assistants API and let the Chatbot talk directly to agents, with
+permission layers only on (a) the Chatbot block and (b) agent tools. For this
+issue specifically, remove the redundant DeepChat API endpoint permission and
+instead derive access from the assistant/chatbot block role configuration.
+
+Files to change:
+- modules/ai_chatbot/ai_chatbot.permissions.yml — remove or deprecate
+  "access deepchat api".
+- modules/ai_chatbot/ai_chatbot.routing.yml — replace _permission requirement
+  with a custom _custom_access callback that checks the configured assistant
+  role access (and CSRF/method constraints kept as-is).
+- modules/ai_chatbot/src/Controller/DeepChatApi.php and ResetSession.php —
+  add/use access checker service.
+- modules/ai_chatbot/src/Hook/ChatbotHooks.php — adjust block access so visible
+  role set matches API access.
+- modules/ai_assistant_api — expose a helper/service to check per-role
+  assistant access used by the chatbot routes.
+- ai_chatbot.post_update.php (new) — grant new equivalent access to roles
+  previously holding "access deepchat api" on upgrade.
+- docs/ update chatbot/assistant permission documentation.
+- tests/ add kernel/functional tests verifying a role allowed on the assistant
+  can use the endpoint without the old permission.
+
+Why: single source of truth for "can this role use the chatbot" removes the
+silent-failure footgun described in the issue's two scenarios.

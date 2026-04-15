@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Small bug fix; MR !1061 ready with defensive JSON parsing client+server. Just needs review/merge; ~40 lines across 2 files.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

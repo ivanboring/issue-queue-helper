@@ -1,0 +1,24 @@
+Issue 3556285: "Tone" ckeditor5 plugin shouldn't be enable-able if no chat
+model available.
+
+Scope: modules/ai_ckeditor/src/Plugin/AiCKEditor/Tone.php.
+
+Fix approach (remaining work):
+1. In Tone::buildConfigurationForm(), call
+   $this->aiProviderManager->getSimpleProviderModelOptions('chat', FALSE)
+   early. If the resulting options array is empty, return a short markup
+   element explaining that a Chat model/provider must be configured first
+   and link to /admin/config/ai/providers, mirroring the existing empty
+   vocabularies pattern at lines 43-47.
+2. Add a Tone::validateConfigurationForm() (or reuse submit) that asserts
+   a chat provider is selectable; set a form error if the plugin is being
+   enabled without one so the text format form refuses to save.
+3. Consider applying the same guard to other chat-dependent plugins
+   (Completion, ModifyPrompt, SpellFix, Summarize, Translate) for
+   consistency, or file a follow-up.
+4. Add/extend a kernel or functional test in modules/ai_ckeditor/tests
+   covering the "no chat provider" case to confirm the plugin cannot be
+   enabled.
+5. Open MR against 1.2.x-dev; low risk, touches one plugin file plus test.
+
+Effort: 2/5 — localized change, no architectural work, no MR exists yet.

@@ -1,0 +1,17 @@
+Issue 3493244 — Add Process UI Components to Core (Active, Major, plan)
+
+Status: No MR, no patch. Plan-category issue scoping five subsystems.
+
+Scope from issue body:
+1. Real-time updates via SSE controller + event stream + reconnection + fallback.
+2. Views integration: process list/status views, custom field handlers, bulk ops.
+3. Process display components: live status indicator, streaming progress bar, live token updates, error display, control buttons.
+4. Entity integration: local tasks, entity-specific process views, contextual filters, per-entity process history.
+5. Stream management: connection handling, error recovery, bandwidth optimization, multi-stream coordination, client state.
+
+Code check in repos/ai:
+- Grep for SSE / ServerSent / EventSource / ProcessUi found no existing implementation. Hits are unrelated (automator action processing, schema tests).
+- No routing entries, controllers, or libraries for SSE/process UI.
+- Would require new submodule (e.g. ai_process_ui) with: routing, SSE Controller returning text/event-stream, Process entity or queue-backed tracker, Views data + field plugins, JS library using EventSource, Drupal.behaviors progress components, local task derivers per entity type, service for stream dispatch + reconnection.
+
+Remaining effort: 5/5. Greenfield multi-subsystem feature (backend streaming + frontend JS + Views + entity integration). No existing scaffolding to build on. Needs architecture decisions (SSE vs WebSocket, storage model, auth/CSRF on streams, PHP-FPM long-connection handling) before coding.

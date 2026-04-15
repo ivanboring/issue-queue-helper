@@ -1,0 +1,30 @@
+Remaining work for nid=3567389 (Active, Major, task, 2.0.x-dev):
+
+Status: Proposal/spec is drafted with discussion from AI-UX working group.
+No merge request exists. Blocked on #3560206 (AI Settings capability table)
+which afoster is using as the prototype vehicle.
+
+Open decisions that must land before implementation:
+  1. Tooltip approach - Options A (Tooltip contrib), B (core internal
+     Floating UI), C (bundle Floating UI), or native HTML popover/popover=hint
+     with polyfill (raised 2026-01-21). Maintainer (marcus_johansson) wants
+     graceful degradation, no forced contrib dependency; emma horrell leans B.
+  2. Icon library source - Drupal CMS Design System vs Phosphor, plus
+     provider/model iconography (shutterstock LLM icons suggested).
+  3. Location - AI core module vs new ai_ui submodule.
+  4. Licensing review for any bundled external libraries.
+  5. Accessibility verification for chosen tooltip approach.
+
+Implementation once decisions land:
+  - Create assets/css/ai-global.css and assets/js/ai-global.js library
+    with `ai-` prefix using Drupal 11 core CSS variables.
+  - Integrate tooltip solution (rich content: title, text, links, icons).
+  - Ship initial icon set (external link, provider, model, capability
+    supported/unsupported, status indicators).
+  - Define typography utilities and table column-width helpers.
+  - Refactor AI Dashboard duplicate icons to consume the library.
+  - Coordinate with AI Context Control Center (#3566852) adoption.
+  - Add documentation and MR, plus tests where applicable.
+
+Effort 4/5: multi-module coordination, unresolved architectural decisions,
+and a dependency on another in-flight meta issue.

@@ -1,0 +1,15 @@
+<h2>Outdated Issue Report: #3551584</h2>
+
+<strong>Issue:</strong> <a href="https://www.drupal.org/project/ai/issues/3551584">Error: Object of class Drupal\ai\OperationType\GenericType\VideoFile could not be converted to string in file_put_contents()</a>
+<strong>Status:</strong> Needs review
+<strong>Component:</strong> AI API Explorer
+<strong>Last updated:</strong> 2026-02-16
+<strong>Category:</strong> References removed code
+
+<h3>Why this may be outdated</h3>
+<p>The bug report pinpoints the failure to <code>modules/ai_api_explorer/src/Plugin/AiApiExplorer/ImageToVideoGenerator.php</code> at line 154, with stack frames into <code>ImageToVideoGenerator::getResponse()</code>. That file no longer exists in the current codebase: a <code>find modules/ai_api_explorer -name 'ImageToVideo*'</code> returns nothing. The directory now contains only <code>ImageAndAudioToVideoGenerator.php</code> — the operation has been replaced by the merged "image and audio to video" plugin.</p>
+<p>Additionally, only the legacy <code>ImageToVideoOutput</code> / <code>ImageToVideoInterface</code> / <code>ImageToVideoInput</code> DTOs remain under <code>src/OperationType/ImageToVideo/</code>; no plugin in <code>ai_api_explorer</code> consumes them anymore (verified via <code>grep -rn 'ImageToVideoGenerator\|ImageToVideoOutput' repos/ai/</code> — only the DTO classes themselves and a unit test match).</p>
+<p>Note that the <em>category</em> of bug (passing a <code>VideoFile</code>/array to <code>FileSystem::saveData()</code> without converting to a binary string) appears to still be present in <code>repos/ai/modules/ai_api_explorer/src/Plugin/AiApiExplorer/ImageAndAudioToVideoGenerator.php:168</code>, where <code>$video_normalized</code> (an array of <code>VideoFile</code> objects) is passed directly to <code>$this-&gt;fileSystem-&gt;saveData()</code>. So the underlying issue may still need a fix, just against a completely different file/method/line.</p>
+
+<h3>Recommended action</h3>
+<p>Needs verification — close this report as references-removed-code (its target file is gone), and re-open a fresh, focused bug against <code>ImageAndAudioToVideoGenerator::getResponse()</code> if the array-to-string failure is reproducible there.</p>

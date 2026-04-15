@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Build Views page with UUID arg + custom 'Log Value' JSONPath views field plugin; moderate scope, no MR, needs config, plugin, and routing.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,11 @@
+Plan issue to formalize the "Execution Principal" contract for sessionless, queued, and outside-in AI runs.
+
+Remaining work is documentation/spec convergence, not code:
+- Resolve open design debate: AccountInterface wrapper + Access Policy API (mglaman) vs per-agent dedicated Drupal user principals (scott falconer); yautja_cetanu floats an `agent` User bundle.
+- Lock the run metadata envelope fields already largely agreed: run_id, modality (interactive|background|outside_in), mode (execute|simulate), executor_uid, initiator_uid/initiator_subject, thread_id, environment_id (server-derived), correlation_id, caller_run_id, source.
+- Write terminology + invariants into AI Core architecture docs (Initiator, Executor, Modality, Run ID).
+- Specify reference implementation paths for: configuring executor for autonomous agents, envelope propagation in Symfony Messenger payloads, outside-in credential->executor resolution (MCP/API key/OAuth), Drush CLI auth (#3575927) inside-out case.
+- Define hard constraints: no temp role mutation, executor must be loadable, account_switcher with try/finally, negative tests (invalid executor_uid halts pre-execution, no silent fallback to currentUser(), outside-in must reject caller-supplied executor/initiator).
+- Token security: no token replacement on untrusted LLM output by default, allow-list tokens, explicit evaluation context (default initiator).
+
+No MR, no patch. Status Active, category Plan, priority Major. Effort is coordination + spec writing; implementation will be tracked in child issues. Lean low: 2.

@@ -1,0 +1,14 @@
+Remaining work for issue 3579930 "Document streaming helping methods and add change record":
+
+Status: Needs work. MR !1433 is open but maintainer says it is touching files it should not.
+
+Remaining steps:
+1. Rebase MR !1433 on current 1.2.x (or open a new MR from a clean branch) so that only the intended developer documentation files are modified.
+2. Keep the added documentation under the "creating a provider" section covering:
+   - Use of doIterate (replacing getIterator when targeting 1.2.0+).
+   - Note that OpenAI-compatible providers without custom logic can use OpenAiTypeStreamedChatMessageIterator.
+3. Confirm the change record at https://www.drupal.org/node/3583713 is published and linked.
+4. Ensure no change-record content remains inside the module's documentation (moved to d.o per prior feedback) and mkdocs navigation is clean.
+5. Set back to Needs review.
+
+Effort: 1/5 - pure documentation cleanup and MR hygiene; no code logic.

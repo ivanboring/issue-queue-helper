@@ -1,0 +1,6 @@
+Remaining work is minimal. MR !1332 is already open and marked ready, changing ~20 lines across 2 files:
+
+- AiProviderClientBase.php: detect Claude 4+ models via regex and drop top_p when both temperature and top_p are present (Anthropic rejects both).
+- AiProviderFormHelper.php: skip null/empty form values to avoid casting blanks.
+
+Next steps: code review of the regex (model-name matching is fragile — consider whitelist or provider-level declaration), confirm behavior in AI Provider Anthropic module (cross-ref #3566209), and merge. No new tests added in diff — a small unit test covering the parameter-stripping logic would be nice-to-have but not blocking. Effort = 1.

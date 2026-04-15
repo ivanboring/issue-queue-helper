@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Plan issue, no MR. Requires Deepchat requestInterceptor wiring, backend run cancellation, agent state revert, UI toggle, and testing.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

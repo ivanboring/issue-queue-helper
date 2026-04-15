@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Plan to integrate Symfony Messenger; architectural but still being rewritten in light of PoC work, no committed scope.

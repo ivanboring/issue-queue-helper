@@ -1,0 +1,15 @@
+Issue 3579307 "Adaptive user interfaces" is a Major-priority plan/RFC (category: plan) proposing a technology-stack agnostic Adaptive User Interface (AUI) specification that renders across TUI, Web, Mobile, Voice, and future channels, with AI-driven intent recognition and capability negotiation.
+
+Status: Active. No merge request, no patch, component still "...to be triaged". Three comments, all by the author (spec0), two empty.
+
+Remaining work is substantial and open-ended:
+- Triage and component assignment.
+- Architectural decisions explicitly unresolved in the issue body: new response type for AUI specs, API endpoints and authentication model, state management location, JSON schema vs markdown/"skill" representation.
+- Scoping: decide MVP channels vs full multi-channel matrix.
+- Intent parser design, channel adapter contracts, widget extensibility model.
+- State synchronization strategy across sessions/channels.
+- Likely needs a formal plan document, sub-issues for each adapter, and prototype before any code lands.
+
+No implementation has started; this is purely a plan-stage RFC with large design surface. Effort leans low on the plan-discussion scale since the concrete deliverable here is a spec/plan document rather than the full multi-channel implementation, but the number of unresolved foundational questions pushes it above midpoint.
+
+Effort: 4

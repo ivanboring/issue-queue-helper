@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Discussion still open; chosen path (option 2) needs Tool API derivative layer, agent runner changes, upgrade/Drush path, sub-agents, UI work.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

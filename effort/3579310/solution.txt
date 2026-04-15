@@ -1,0 +1,19 @@
+Issue 3579310 (Active, Major, task): Add ai_runtime/async background execution as a processing mode for ai_automators.
+
+Scope (remaining work):
+- New bridge module between ai_automators and ai_runtime (ai_runtime module not yet in repo at modules/ai_automators; runner-based background execution engine is an emerging dependency).
+- New AiAutomatorProcess plugin (e.g. "AI Runtime Async") alongside the existing Direct/Batch/Queue/FieldWidget/Action processors in modules/ai_automators/src/Plugin/AiAutomatorProcess/.
+- Dispatch automator field generation through runner in detached mode.
+- Attach ai_runtime execution-storage observer; track execution lifecycle and update automator status while background work runs.
+- Write generated field values back to the entity on completion, avoiding nested entity saves during entity save hooks (particularly for revisionable nodes).
+- Config UI exposure for the new worker option; docs for when to pick async over direct/batch/queue.
+- Optional: surface execution IDs or execution-state visibility.
+- Tests (unit + kernel/functional) for the bridge.
+
+Signals:
+- No MR, no patch, no code yet; only issue description.
+- Two comments, both from author on creation day (2026-03-15).
+- Depends on ai_runtime + runner infrastructure existing and being stable.
+- Revisionable-entity save semantics and result write-back are non-trivial.
+
+Effort: 4/5 (moderate-to-high). Not 5 because the processor-plugin pattern is well-established and the integration is scoped to a bridge module, but the async lifecycle, observer wiring, and entity-save safety push it above a straightforward plugin addition.

@@ -1,0 +1,19 @@
+Issue 3577086 — [META] Design System Integration with Component Generation (Active, Normal, 2.0.x-dev)
+
+Scope: A meta/tracker issue proposing a 4-phase incremental program to make the Drupal design system machine-legible and AI-operable:
+- Phase 0: Figma POC — extract tokens, map to Drupal tokens, generate 1–2 SDCs.
+- Phase 1: AI-assisted component generation with reuse detection.
+- Phase 2: Reviewer Agent with automated correction/feedback loops.
+- Phase 3: Continuous synchronization between design source and implementation.
+
+State: Only 3 comments (creation, tag add, empty). No MR, no patch, no child issues linked yet. Initiative explicitly "at the start" and "looking for collaborators, feedback, and alignment before scoping child issues."
+
+Remaining effort on THIS issue (not the whole program):
+- Gather feedback, align stakeholders.
+- Scope and file child issues per phase.
+- Keep tracker metadata (Update Summary, Check-in Date) current.
+- Link child issues as they land.
+
+The heavy implementation lives in future child issues; the META itself is coordination. Leaning low.
+
+Effort: 2/5. No MR.

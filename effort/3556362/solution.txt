@@ -1,0 +1,23 @@
+Issue 3556362: Make it possible to upload images or files to the chatbot
+
+Scope (remaining work):
+1. Wait for / rebase on #3492940 (Add ChatProcessor) which introduces
+   ChatConsumerInterface and its allowed-file-types method. No evidence of
+   ChatProcessor/ChatConsumerInterface in repos/ai yet, so this issue is
+   still blocked on that dependency.
+2. In ai_chatbot DeepChatFormBlock (modules/ai_chatbot/src/Plugin/Block/
+   DeepChatFormBlock.php): add two block settings - "enable image uploads"
+   and "enable file uploads" - driven by the consumer's allowed file types.
+3. Render the Deepchat web component with the `images` attribute when
+   images are enabled and the `mixedFiles` attribute when generic files
+   are enabled (reading allowed mime types from the ChatConsumer).
+4. Update DeepChatApi controller to accept uploaded files/images from the
+   Deepchat payload, convert them to Drupal File or binary blobs, and pass
+   them into ChatInput via setInputFiles (and images on ChatInput).
+5. Validate against ChatConsumer allowed types server-side; surface errors.
+6. Consider alignment with #3546954 (normalize file APIs for providers) as
+   raised by b_sharpe - likely shared helper for file-to-provider payload.
+7. Tests: functional/JS coverage for block config form and a kernel test
+   exercising DeepChatApi file handling. Update library/bundle if Deepchat
+   version bump is needed for mixedFiles support.
+No MR exists; estimate assumes the dependency lands first (otherwise +1).

@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "MR !1101 is ready: adds 'indexing'/'query' tags to two embeddings() calls in ai_search. Tiny, provider-side logic lives in related ai_provider_voyage issue.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

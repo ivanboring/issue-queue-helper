@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "MR 524 only adds UI option + config field; core chunking, iterative refinement across chunks, and output aggregation in RuleRunner still missing.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

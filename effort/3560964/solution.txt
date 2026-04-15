@@ -1,0 +1,16 @@
+Integrate browser_ai_ckeditor into Drupal AI module to allow calling AI APIs on the browser (client-side execution).
+
+Current state (Active):
+- No merge request, no patch, no PoC in this issue.
+- Maintainer (marcus_johansson) notes a 1.x polling-based PoC exists but says 2.0.x is too early to make this a core component; this issue is for experimentation.
+- Spawned discussion: #3577202 [Discuss] Core support for browser providers.
+
+Remaining work to close this issue:
+1. Align on scope via the discuss issue (#3577202) - decide whether browser providers belong in core AI module or a submodule.
+2. Define a "browser-based" provider interface in the abstraction layer distinguishing server-side vs client-side execution targets.
+3. Choose transport: AJAX polling (graceful fallback) and/or WebSocket (via Ratchet/Node) for backend->browser push.
+4. Build a proof-of-concept: backend event triggers a browser fetch/console call and returns result to Drupal.
+5. Configuration schema for transport settings and optional client-side API keys.
+6. Documentation and example integration with browser_ai_ckeditor.
+
+Effort: 3/5. The eventual implementation is large (new abstraction layer, transport, PoC), but the issue itself is currently scoped to experimentation and discussion, and a prior 1.x polling PoC exists to draw from. Much depends on outcome of the discuss issue.

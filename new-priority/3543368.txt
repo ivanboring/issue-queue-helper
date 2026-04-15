@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Bug where assistant's configured provider settings (max tokens, temperature) are ignored when running as an agent. Affects a primary Assistant/Agent flow and is in needs review with an MR.

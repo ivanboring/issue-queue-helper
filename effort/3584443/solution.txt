@@ -1,0 +1,10 @@
+Manual QA task for Drupal AI 1.2.14 release. No code changes required.
+
+Remaining work: follow the full patch test checklist at
+https://project.pages.drupalcode.org/ai/1.2.x/contribute/testing/full_patch_test/
+and exercise each part of the AI module end-to-end. Post any failures as
+comments; if none are found, mark the issue fixed.
+
+Effort 3/5 reflects the breadth of the QA matrix (multiple providers,
+sub-modules, and UI flows) rather than technical complexity. No MR exists
+and none is expected — this is a tracker/QA issue, not a code issue.

@@ -1,0 +1,24 @@
+Issue: selecting an image style on a vision automator yields
+"messages.0.content.1.image.source.base64.media_type: Input should be 'image/jpeg'..."
+
+Root cause: In modules/ai_automators/src/Rulehelpers/GeneralHelper.php
+preprocessImageStyle() creates a temporary file entity from the derivative URI
+but only sets 'uri' and 'status'. The resulting File has no filemime (and no
+filename), so downstream base64/vision packaging in ChatMessage/ImageFile sends
+an empty or unsupported media_type to the provider.
+
+Fix (small):
+- In preprocessImageStyle(), after createDerivative(), detect the mime via
+  \Drupal::service('file.mime_type.guesser')->guessMimeType($uri) (or the
+  original $imageEntity->getMimeType() if derivative preserves extension).
+- Populate file entity fields: filemime, filename (basename($uri)), uid, and
+  keep status = 0 (temporary).
+- Optionally ensure the derivative exists before creating the File (guard
+  createDerivative return value; throw/log if it failed) to avoid base64'ing
+  an empty file.
+
+Scope: one file, ~5-10 line change, plus a kernel/unit test covering that the
+returned File has a valid filemime for jpeg/png/gif/webp styles. No API change,
+no MR currently open.
+
+Effort: 1 (trivial bug fix with obvious root cause).

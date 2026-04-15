@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Security hardening of AiAssistantApiRunner's execution principal — closes a sessionless/queue-cron fallback gap left after #3574662 hardened the /api/deepchat boundary; should not be downgraded.

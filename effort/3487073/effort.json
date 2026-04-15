@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR !265 removes SKIP_ESLINT and auto-fixes most issues; needs rebase, manual JS testing, and possibly re-fixing drift since Nov 2024.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

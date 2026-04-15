@@ -1,0 +1,27 @@
+Issue 3497002: Chat - send reset-command to provider
+
+Goal: When the chatbot's reset-session endpoint clears history, the
+underlying AI provider should also be notified so providers that keep
+their own server-side session state (e.g. AnythingLLM, OpenAI
+Assistants) can purge it.
+
+Current state:
+- ChatInterface has no resetSession() contract.
+- AiAssistantApiRunner::resetThread() only deletes the local
+  privateTempStore entry; the provider is never told.
+- MR !374 (ready) adds:
+    1. resetSession() on ChatInterface
+    2. Default no-op implementation in ChatTrait
+    3. A resetProviderSession() call inside resetThread()
+- Marcus retargeted the MR from 1.0.x to 1.3.x in Dec 2025.
+
+Remaining work:
+- Rebase MR 374 onto 1.3.x and resolve any conflicts.
+- Confirm the session identifier passed to providers is the
+  thread id (unique hash) discussed in the thread.
+- Quick maintainer review + manual test against one provider
+  that implements resetSession (e.g. AnythingLLM).
+- Larger refactor ideas (set/get/create session, split
+  session-id vs history storage) deferred to follow-up issues.
+
+Effort: 2/5 - small diff, design agreed, mostly rebase + review.

@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Feature request; maintainer plans to move it to ai_context project. Reporter agreed. No code work in ai module needed.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

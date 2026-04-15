@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Meta/plan for the strategic Symfony AI migration, an important long-term architectural direction with broad impact across providers and abstractions.

@@ -1,0 +1,1 @@
+{"effort": 2, "rationale": "Add config option to embedding strategies to skip empty context values; localized change in EmbeddingBase plus schema/form, no MR yet.", "has_mr": false, "estimated_at": "2026-04-13T00:00:00Z"}

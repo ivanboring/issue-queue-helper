@@ -1,0 +1,22 @@
+Issue 3550954: AI CKEditor: configure prompts per filter_format
+Status: Active, Major, Feature request, 1.2.x-dev
+Dependency: Followup to #3549657 (ai_prompt entities) which is RTBC.
+
+Current state (repos/ai/modules/ai_ckeditor):
+- Each plugin (Tone, Summarize, Translate, ModifyPrompt, Completion, ReformatHtml, SpellFix, Help) reads/writes prompt text from the global ai_ckeditor.settings config (prompts.<plugin_id>) via getConfigFactory()->get('ai_ckeditor.settings').
+- Other settings (provider, etc.) are already stored per-plugin in the AiCKEditor CKEditor5Plugin configuration, which is per filter_format.
+- Once #3549657 lands, prompts will be ai_prompt entities referenced from ai_ckeditor.settings.
+
+Required changes:
+1. Add an 'ai_prompt' (entity reference) option to each plugin's defaultConfiguration and buildConfigurationForm, stored in plugin configuration (per filter_format).
+2. In ajaxGenerate / request methods, load prompt text from the referenced ai_prompt entity instead of the global settings.
+3. Update ai_ckeditor.schema.yml to add ai_prompt reference per plugin config.
+4. Add a post_update hook to migrate existing global prompt configuration to a new default ai_prompt entity reference on each filter_format's plugin config.
+5. Update tests (InstallAiCKEditorTest) and add coverage for per-format prompt resolution.
+6. Update docs / help text explaining per-format prompts.
+
+Effort: 3/5.
+- Medium-sized, mechanical refactor across ~7 plugin files + schema + post-update.
+- No deep architectural design required (pattern already exists for provider).
+- Blocked/coupled to #3549657 outcome, which may shift exact API.
+- No MR yet; only one comment (issue creation).

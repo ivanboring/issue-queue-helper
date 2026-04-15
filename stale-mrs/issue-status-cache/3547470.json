@@ -1,0 +1,4 @@
+{
+  "status": "needs review",
+  "title": "Type error and infinite AJAX request loop when the Agent is unable to resolve a request job"
+}

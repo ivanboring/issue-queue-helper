@@ -1,0 +1,27 @@
+Issue: Automator Base Field selector on Media Image shows confusing
+options (e.g. Name, Revision log message) and silently fails when an
+invalid base field is chosen.
+
+MR 1362 already implements the core fix across three files:
+- AiAutomatorEntityModifier.php: validate base_field config, verify
+  field exists via hasField(), try/catch around access, log errors,
+  return FALSE on failure.
+- AiAutomatorFieldConfig.php: exclude revision_log/revision_uid,
+  append machine names to labels, show warning when no valid fields
+  match, add form validation.
+- RuleBase.php: validate before token generation, throw descriptive
+  RuntimeException with entity context, pre-flight check in prompt
+  generation.
+
+Status: was RTBC, bumped to Needs work on 2026-04-13 by
+marcus_johansson citing pipeline failures on the MR.
+
+Remaining work:
+1. Read the MR pipeline output and fix lint/phpstan/phpcs or unit
+   test failures surfaced there.
+2. Confirm RuntimeException in RuleBase is caught upstream so batch
+   and queue runs do not WSOD on legacy broken configs.
+3. Add a kernel/unit test covering: selecting an excluded base field
+   is blocked by form validation, and missing base_field during
+   generation produces the new exception/log rather than silent fail.
+4. Re-run pipelines green and flip back to Needs review.

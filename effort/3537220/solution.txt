@@ -1,0 +1,35 @@
+Issue 3537220: Update Automator Disable option for Worker: Field Widget
+
+Problem:
+Issue #3508800 added an "automator_enabled" toggle on AI Automator field config.
+When the automator uses Worker: Direct, disabling correctly prevents LLM calls.
+For Worker: Field Widget, the action button still appears active/clickable even
+though the automator is disabled. This is confusing UX.
+
+Proposed solution:
+In the Field Widget Actions integration layer (modules/field_widget_actions/src/
+Hook/FieldWidgetAction.php and/or FieldWidgetActionBase / FieldWidgetFormAction
+Base), when rendering the action button for an AI-automator-backed field:
+  - Read the automator config (ai_automators.ai_automator.* entity or third
+    party settings) via the field definition.
+  - Check automator_enabled. If FALSE (0), set the button element's
+    '#disabled' => TRUE and add a title/description explaining the automator
+    is currently disabled so editors know the config is preserved but inactive.
+  - Preferred over hiding the button: visible-but-greyed signals "configured
+    but disabled".
+
+Implementation path:
+  1. Add helper in ai_automators (or field_widget_actions integration) to look
+     up the automator_enabled flag for a given entity/field/bundle.
+  2. In the form alter / button builder that adds the Field Widget action
+     buttons, call the helper and set #disabled + #attributes['title'] when
+     disabled.
+  3. Consider hook_form_alter on the widget to also suppress any JS handlers
+     and provide a message via Drupal.behaviors if needed.
+  4. Add/extend a FunctionalJavascript test (see
+     modules/ai_automators/tests/src/FunctionalJavascript/Plugin/
+     FieldWidgetAction/AutoCompleteTagsTaxonomyTest.php) asserting the button
+     is disabled when automator_enabled = 0.
+
+Scope: small, localized change touching 1-2 files in the integration layer
+plus one test. No MR exists yet. Effort estimate: 2/5.

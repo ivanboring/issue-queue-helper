@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Small: add EntityOwnerInterface/Trait to AiLog, uid base field, schema update, set owner on log creation, basic test. No MR yet.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,41 @@
+Issue 3564916: AI Automator - LLM Taxonomy paste the terms under the commas
+
+Problem
+-------
+When the LLM Taxonomy automator (LlmTaxonomy / PluginBaseClasses/Taxonomy.php)
+runs with OpenAI, returned values like "test, test1, test2" are stored as a
+single taxonomy term containing commas instead of three separate terms. The
+reporter verified the prompt is fine (same prompt works in Suggested Tags).
+
+Likely root cause
+-----------------
+In modules/ai_automators/src/PluginBaseClasses/Taxonomy.php the generate()
+method appends a JSON instruction expecting [{"value": "requested value"}]
+entries. If the model returns a single entry with a comma-joined string, the
+current code in storeValues() treats that full string as one term name and
+auto_create produces one fat term.
+
+There is no normalization/splitting on commas before verifyValue()/storeValues().
+
+Proposed fix (small, ~2 on 1-5 scale)
+-------------------------------------
+1. In Taxonomy::generate() (or a new normalizeValues helper), after
+   runChatMessage, split any value containing a comma into multiple values:
+     foreach ($values as $row) {
+       foreach (explode(',', $row['value']) as $part) {
+         $new[] = ['value' => trim($part)];
+       }
+     }
+2. Optionally strengthen the prompt appendix to emphasise one term per JSON
+   object and no commas inside a value.
+3. Add a unit/kernel test under
+   modules/ai_automators/tests/src/... asserting that a mocked LLM response
+   of [{"value":"a, b, c"}] produces three terms.
+
+Remaining tasks
+---------------
+- Confirm reproduction (maintainer could not replicate on 2026-02-26).
+- Write MR with the split + test.
+- No MR exists yet.
+
+Effort: 2/5 (localized change + one test, no architectural work).

@@ -1,0 +1,32 @@
+Feature: add a "Delete all AI logs" action to the AI Logging settings form
+(/admin/config/ai/logging/settings) with a confirmation step. MR !1154 exists
+and is close, but needs rework before landing.
+
+Remaining work:
+
+1. Replace the loadMultiple()+delete() loop with Drupal's Batch API. Chunk
+   the entity IDs (e.g. 100 per operation) so production log tables with
+   tens of thousands of rows don't OOM or time out, and the operator gets
+   a progress bar.
+
+2. Stop hand-rolling the confirmation flow inside buildForm() via a
+   form_state flag. Either:
+   - Move confirmation to a dedicated route/form extending
+     ConfirmFormBase (e.g. AiLogDeleteAllConfirmForm at
+     /admin/config/ai/logging/delete-all), or
+   - Use a modal dialog via #use-ajax with dialogType=modal.
+
+3. Restore parent::buildForm($form, $form_state) so the form keeps any
+   behavior ConfigFormBase adds; append the delete button to
+   $form['actions'] instead of replacing the whole structure.
+
+4. Add a brief code comment explaining why accessCheck(FALSE) is safe
+   here (admin-gated route, delete-all semantics).
+
+5. Add test coverage: kernel or functional test that creates N ai_log
+   entities, clicks the delete button, confirms, and asserts the storage
+   is empty and a status message (with the count) was set.
+
+6. Update docs under docs/modules/ai_logging/ to describe the new button
+   and warn it cannot be undone. Tidy the form-actions-wrapper CSS or
+   drop the unused class.

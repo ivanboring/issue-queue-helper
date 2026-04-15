@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Translate Text Explorer always throws LogicException making the feature unusable; bug breaking a commonly used API Explorer flow with an MR in review.

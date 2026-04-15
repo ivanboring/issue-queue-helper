@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "META tracking issue; plan/flow diagrams done, child #3542457 spawned. Remaining work is coordination/splitting into sub-agents, not direct coding here.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

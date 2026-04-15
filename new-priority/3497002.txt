@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature to pass reset-session through to provider; narrow enhancement for provider integrations with an open MR.

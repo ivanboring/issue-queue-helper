@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Architectural task to define the event data structure for AI Logging/observability; foundational for a committed subsystem and blocks other AI Logging work.

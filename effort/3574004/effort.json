@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "One-line swap of strip_tags() for league/html-to-markdown in RuleBase::generateTokens(); library already a dep. Small test needed.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

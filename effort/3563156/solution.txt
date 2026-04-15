@@ -1,0 +1,21 @@
+Issue 3563156 is a [Discuss] tracker asking which Drupal core versions AI 2.0
+should support. It is in Active status, Major priority, category "plan",
+component "Discussion", version 2.0.x-dev. There is no merge request and no
+patch, and only the issue-creation comment exists so far.
+
+The problem/motivation notes that AI 1.x supports every maintained core
+version, and that the 1.3.x branch will keep D10 covered at least until D10
+end-of-life. The proposal under discussion is to target only Drupal 11.x for
+AI 2.0, possibly even requiring 11.3 if HTMX should be a baseline feature.
+
+Remaining work is purely a maintainer decision, not code:
+- Collect input from maintainers and major contributors.
+- Decide minimum core version (11.x vs 11.3+).
+- Record the decision in the issue summary and close or convert to a policy
+  doc / changelog entry.
+- The outcome unblocks follow-up refactor issues but does not itself involve
+  code changes, so remaining effort is minimal.
+
+Effort is estimated at 1/5: low, bounded by how quickly consensus is reached.
+Any implementation work triggered by the decision belongs to separate issues
+and is not counted here.

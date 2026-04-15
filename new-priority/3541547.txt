@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Debugging-focused feature request to retain Automator Chain entities for inspection. Useful for debugging but not a blocker; single subsystem enhancement.

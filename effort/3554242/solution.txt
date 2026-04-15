@@ -1,0 +1,25 @@
+META issue to decide the policy for removing submodules from the AI module
+as they move to their own drupal.org projects. Follow-up to #3546657.
+
+Discussion status:
+- Two options on the table: (A) follow Drupal core deprecation policy —
+  release 1.3.0 with submodules marked deprecated, ship stable submodule
+  releases, then remove in 2.0.x; (B) remove submodules directly in 1.3.x
+  and replace with composer.json dependencies.
+- Rough consensus (valthebald, abhisekmazumdar, marcus_johansson,
+  yautja_cetanu) favors option A (core flow) with update hooks, composer
+  suggestions, migration docs, and a transition period.
+- valthebald posted a reference implementation (#3554535 Deprecate AI
+  translate) demonstrating the core-flow approach.
+- svendecabooter flagged autoload/opcache caveats when both copies
+  coexist; users should only adopt split modules after upgrading to 1.3.0.
+- fago suggested adopting change records for user-facing changes.
+
+Remaining work (META — decision + coordination only):
+1. Formally record the decision (option A) in the issue summary.
+2. Adopt change records on drupal.org/list-changes/ai.
+3. Create per-submodule deprecation child issues for 1.3.x (AI Search,
+   AI Content Suggestions, AI Translate, AI Validations, Field Widget
+   Actions — already referenced).
+4. Close this META once policy is documented and child issues are opened.
+Child deprecation/removal work is tracked separately and not counted here.

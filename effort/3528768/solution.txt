@@ -1,0 +1,25 @@
+Issue 3528768: AI Assistant button appears on CKEditor toolbar even when
+only the AI Balloon Menu is configured. Reporter wants the big Assistant
+button to disappear when only the bubble is placed.
+
+Current state: MR !667 by anjaliprasannan is open and rebased by
+shalini_jha (Jan 2026). The approach merges the ai_balloon_menu plugin
+definition into ai_ckeditor and adds two config toggles
+(show_ai_toolbar_button, show_ai_balloon_menu) that hide the toolbar
+button via JavaScript/CSS rather than removing it from the CKEditor
+plugin registration. Roughly ~200 lines across YAML, library, built JS
+and PHP plugin code. No tests added.
+
+Remaining work (lean low, estimate 2/5):
+1. Investigate the admin UI regression reported in #26/#29 where applying
+   the patch breaks rendering of the text-format toolbar config page.
+   Likely a JS error in the build or a bad schema/default value.
+2. Fix pipeline failures flagged in #27 (rebuild JS, run phpcs).
+3. Decide vs duplicate #3535101 (AI Assistant button is redundant if
+   using the Bubble) - marcus_johansson already asked in #21; reporter
+   agreed they are the same. Simplest path is to close 3528768 as
+   duplicate and continue work in 3535101, or fold the MR into it.
+4. If kept, add a simple kernel/functional test covering the two toggles
+   and update ai_ckeditor.post_update.php for existing configurations.
+
+No deep refactor required; scope is small and bounded.

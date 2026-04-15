@@ -1,0 +1,20 @@
+Meta tracker for Drupal AI Module + AI Agents 1.3 release (targeted for Drupal CMS 2.0, due 01/14/2026).
+Per scoring rules, META issues are scored on the meta-level coordination work only; child issue effort is excluded.
+
+Child issue status snapshot (from state file, 2025-12-22):
+AI module:
+  - 3562262 Active (Refactor setupAiProvider config action)
+  - 3552885 Active (Move out AI Content Suggestions)
+  - 3552904, 3552886, 3552887, 3552888, 3518963, 3563631 Closed (fixed)
+AI Agents:
+  - 3542955 Closed (fixed)
+  - 3559183 Needs work (agent form improvement)
+  - 3563628 Active (crash removing last tool)
+
+Remaining meta-level work:
+  - Monitor progress of 4 open child issues (2 Active + 1 Needs work + 1 Active in agents).
+  - Update tracker summary / check-in date as children land.
+  - Decide final scope split between 1.3 and 2.0 (note in body suggests 2.0 can be pushed back).
+  - Close the meta once 1.3 release is cut.
+
+No MR, no code changes required on this meta. Effort 1 (trivial coordination only).

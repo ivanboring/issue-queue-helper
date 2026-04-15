@@ -1,0 +1,18 @@
+Issue 3551983: Support structured output for assistant runner to allow dynamic properties in DeepChat API response.
+
+Current state:
+- No MR exists. Feature request, Major, Active, v1.2.x-dev, component AI Chatbot.
+- DeepChatApi (modules/ai_chatbot/src/Controller/DeepChatApi.php) already reads a `structured_results` flag on the request, and calls AiAssistantApiRunner::getStructuredResults() which pulls from tempstore. Today it only renders a YAML <pre> dump inside the HTML response.
+- AiAssistantApiRunner stores structured_results via actions (AiAssistantActionBase writes them keyed by action). There is no path that lets the *main assistant LLM call itself* emit a JSON-schema-constrained response and surface those fields to the client as distinct JSON properties.
+- The AI core already has StructuredOutputSchema DTO (src/Dto/StructuredOutputSchema.php), ChatInput supports it, and AiJsonSchema form element exists (docs/developers/json-schema-editor.md) — so the LLM-side plumbing is available.
+
+Remaining work to estimate:
+1. AiAssistant entity + AiAssistantForm: add a JSON schema field (use AiJsonSchema element) so site builders can define the structured output contract per assistant.
+2. AiAssistantApiRunner::process(): when a schema is set, pass a StructuredOutputSchema into the ChatInput for the final/orchestrator LLM call, parse the returned JSON, and stash parsed fields into tempstore structured_results (or a new dedicated bucket).
+3. DeepChatApi::createResponse() and createStreamedResponse(): return the parsed structured fields as real JSON keys in the response (e.g. `structured` object) instead of (or in addition to) the current YAML pre dump, so the DeepChat front-end JS can read them.
+4. ai_chatbot front-end JS / DeepChat integration: hook into the response to fire events or expose the data for consumers (GA custom dimensions, suggestion buttons per issue description).
+5. Respect streaming: structured payload should be emitted as a final SSE event (there is already a createSseMessage path for structured results).
+6. Tests: kernel test for runner schema plumbing, functional/JS test for chatbot block exposing fields.
+7. Docs update under docs/modules/ai_chatbot and the assistant docs.
+
+Estimate: 4/5 remaining. Scope is broad (entity schema + runner + controller + JS + tests + docs) but each piece builds on primitives that already exist in the codebase (StructuredOutputSchema DTO, AiJsonSchema element, existing structured_results tempstore). No architectural unknowns, mostly integration + UX.

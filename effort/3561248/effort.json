@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "Brand-new module scaffolding a node/edge graph foundation for AI workflows; no MR, TBD scope, needs entities, plugins, storage.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

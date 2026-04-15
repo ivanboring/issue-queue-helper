@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "No MR, no plan yet. Requires designing pluggable consent provider plugin type, field, log integration, and Klaro adapter across ai_logging/ai_observability.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

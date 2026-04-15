@@ -1,0 +1,27 @@
+Issue 3564000 - JSON.parse error in DeepChat (Active, Major, bug)
+
+Symptom: During non-streaming agent continuation, getAllMessages() sends a
+"dummy_loading" message and parses the response as JSON. Occasionally the
+response body is not valid JSON (stray output/whitespace), causing
+"JSON.parse: unexpected character at line 1 column 1" in the browser console.
+A manual reload recovers the correct answer. OpenAI logs confirm the upstream
+response is fine, so the corruption happens in the Drupal response pipeline.
+
+Fix (MR !1061, ready):
+- modules/ai_chatbot/src/Controller/DeepChatApi.php: wrap the controller
+  entry point with ob_start()/ob_end_clean() and discard buffered output on
+  exceptions so stray notices/whitespace cannot leak into the JSON body.
+- modules/ai_chatbot/js/deepchat-init.js: read response.text() first, trim,
+  validate that the body starts with a JSON token, then JSON.parse with a
+  descriptive error for empty/malformed bodies instead of a raw parse throw.
+
+Remaining work:
+- Maintainer review of MR !1061.
+- Confirm CI green (no CI status recorded yet in state).
+- Optionally add a regression test that injects stray output and asserts the
+  endpoint still returns clean JSON.
+- Merge and backport to 1.2.x.
+
+Effort: 1/5. Narrow, well-scoped bug with a small diff and an existing ready MR.
+
+Report: 3564000 (Active): effort=1 - ready MR !1061 with small defensive fix for dummy_loading JSON parse; just needs review and merge.

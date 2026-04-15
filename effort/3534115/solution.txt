@@ -1,0 +1,19 @@
+Issue 3534115: Add Mermaid Diagrams possibility to documentation
+Status: Needs work
+MR: !1022 (ready, ~53 lines across 2 files)
+
+Remaining work:
+1. Investigate and fix the failing tests reported by thamas on 2026-01-13.
+   Since the MR only touches docs/agents/orchestration.md and mkdocs.yml,
+   the failures are most likely in the docs build / mkdocs lint pipeline
+   (e.g. pymdownx.superfences config needs the emoji/mermaid custom_fences
+   YAML indentation to be valid, or a missing pip dependency in CI).
+2. Rebase the MR on current 2.0.x-dev if it has drifted since Nov 2025.
+3. Polish the example diagram on the orchestration page (styling was
+   explicitly deferred by harivansh) - minor cosmetic pass.
+4. Confirm CI goes green, then flip status to Needs review.
+
+Effort: 1/5. Scope is tightly bounded to docs config + one example page,
+no application code, no tests to write, no API surface changes. The only
+unknown is what the failing test actually is, but given the diff scope it
+should be a quick configuration fix.

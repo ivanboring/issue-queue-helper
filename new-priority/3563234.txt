@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: RuntimeException in DeepChatApi when RAG and streaming are combined breaks a primary chatbot flow for users who enable both features. Clear stack trace, reproducible bug affecting real-world chatbot usage.

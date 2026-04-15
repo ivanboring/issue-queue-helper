@@ -1,0 +1,19 @@
+Issue 3563197 (Active, Major, bug): visiting /en/admin/config/ai/agents
+throws "The ai_agent entity type did not specify a list_builder handler."
+because the AiAgent ConfigEntityType annotation in the ai_agents module
+lacks a list_builder handler entry.
+
+Remaining work (very small):
+1. In the ai_agents module, locate the AiAgent entity class
+   (src/Entity/AiAgent.php) and add to its @ConfigEntityType handlers:
+     "list_builder" = "Drupal\Core\Config\Entity\ConfigEntityListBuilder"
+2. Clear caches and verify /admin/config/ai/agents renders the list.
+3. Investigate whether Modeler API update/install path should be
+   registering this handler automatically (maintainer's question in
+   comment #3) - may warrant a follow-up or a parallel fix.
+4. Note: fix actually belongs in the ai_agents project (duplicate
+   tracked at #3563198); this issue in the ai project may be closed
+   as duplicate once the ai_agents fix lands.
+
+No MR exists yet. The code change is 1-2 lines plus a trivial
+functional test. Overall remaining effort: 1/5.

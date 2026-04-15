@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Plan with Figma design and assignee started a fork commit; needs provider API + dashboard/settings notify UI across providers, no MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

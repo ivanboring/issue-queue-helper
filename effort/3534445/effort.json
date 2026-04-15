@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Parent tracker: ~25 automator types still lack FieldWidgetAction plugins; many small child issues across diverse field/widget types.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,14 @@
+Issue 3542728: Automating Content remodelling (Active, Major, feature request)
+
+Scope:
+- Request to use AI to suggest and automate remodelling of content types/entities as a site evolves - moving fields between types, creating new types/relationships, and relocating existing data (overlap with Drupal migrate).
+
+Current state:
+- No MR, no patch.
+- Remaining tasks explicitly listed as "Exploration, feasibility, prototyping".
+- Maintainer (marcus_johansson) outlined direction: map config entities via schema files to structured outputs to generate config; for content entity moves, leverage existing AI Automators (field composition/splitting).
+
+Remaining effort: 5/5
+- Large, open-ended feature spanning config schema -> structured output mapping, entity/field remodel suggestions, data migration between schemas, and likely UI/agent workflow integration.
+- No groundwork in place; requires design, prototype, feasibility validation before implementation.
+- Would touch AI Agents, AI Automators, config system, and migrate integration.

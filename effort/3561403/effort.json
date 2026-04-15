@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "No MR; needs design + ConfigEvents subscriber, provider config marker (schema/third-party), unify form+action paths, migrate defaultIfNone callers, tests.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

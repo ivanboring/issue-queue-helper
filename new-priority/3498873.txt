@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Confusing permissions around AI Assistant access affect site admins configuring roles – a primary admin flow with poor discoverability.

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1105 implemented and reviewed; remaining work is product decision (contrib module vs recipe) plus likely repackaging as recipe from existing configs.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

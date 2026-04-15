@@ -1,0 +1,27 @@
+Issue 3559800 is a [Discuss] tracker opened 2025-11-25 by a.dmitriiev proposing
+that AI Core shift its architectural focus away from provider plugins and
+toward operation type plugins. The idea: consumers (ai_ckeditor, ai_translation,
+etc.) should depend on operation type classes and pass a chosen provider into
+them, instead of providers being forced to implement operation type interfaces,
+extend base classes, or use traits. Today providers are tightly coupled to the
+operation types they support, which makes cross-cutting pre/post hooks (as
+raised in related issue #3552919 ProviderProxy/template method) hard to land
+without breaking changes.
+
+Current state: status Active, Major, feature request, component Discussion,
+version 2.0.x-dev. Only two activity entries (creation + title rename). No
+merge request, no patch, no CI. The author explicitly frames this as a 3.x /
+future-release conversation because it will require many breaking changes.
+
+Remaining work to actually close this issue is twofold:
+1. Architectural decision: maintainers must agree whether to invert the plugin
+   hierarchy for 3.x. This is a significant governance call tied to #3552919.
+2. If accepted: invert operation-type plugins so they own execution, retrofit
+   every bundled provider module (OpenAI, Anthropic, Gemini, Ollama, etc.),
+   migrate every consumer module, provide BC shims or a clean 3.x break,
+   rewrite docs, and update tests.
+
+Effort: 5/5 remaining. The discussion itself is cheap, but the follow-up
+implementation is one of the largest possible refactors of AI Core. Even
+scoped only to the discussion outcome, the decision gates a large backlog
+and will not resolve quickly.

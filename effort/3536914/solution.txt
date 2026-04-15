@@ -1,0 +1,30 @@
+Remaining solution for issue 3536914 (Active, Major, bug report):
+
+Title: Suggested tags should only be created if accepted
+
+Scope: modules/ai_automators/src/PluginBaseClasses/Taxonomy.php (and the
+LlmTaxonomy automator plugin using it).
+
+Current behavior: when the LLM returns tag suggestions, the Taxonomy plugin
+base class resolves existing terms by name and, when auto_create is enabled
+on the target entity reference field, immediately creates new taxonomy terms
+via $storage->create([...])->save() (around line 347-359). This pollutes the
+vocabulary with unaccepted suggestions as soon as the Field Widget Action
+runs, before the user saves the node.
+
+Fix direction (per maintainer + reporter comments):
+1. Detect the processor context (Field Widget Action vs save-time automation).
+   When running via Field Widget Action, or more generally when the field's
+   handler_settings.auto_create is true, do NOT create terms.
+2. Instead, return suggestions as plain names (no [tid] suffix) so Drupal
+   core's EntityAutocomplete widget creates the term only when the user
+   actually saves the entity. Existing terms still get resolved to [tid].
+3. Keep current create-on-process behavior for non-widget automation paths
+   where the field must be saveable immediately (batch/queue processing).
+4. Update the AutoCompleteTagsTaxonomyTest FunctionalJavascript test and any
+   kernel tests to cover both paths.
+
+Effort: 2/5. Small, localized change (one PluginBaseClass method + light
+plumbing for processor awareness) with an existing test file to extend. No
+MR exists yet. Risk is mainly in correctly distinguishing the two execution
+contexts so save-time automation still works.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drupal AI Issue Queue</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Drupal AI Issue Queue</h1>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="topnav" id="topnav">
+        <a href="/" class="active">Issues</a>
+        <a href="/stale-mrs.html">Stale MRs</a>
+        <a href="/missing-docs.html">Missing Docs</a>
+        <a href="/missing-testing.html">Missing Tests</a>
+      </nav>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="controls-row">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search by title, nid, component, or body..."
+          autocomplete="off"
+        >
+        <details class="multi-select" id="status-filter">
+          <summary><span class="ms-label">All statuses</span></summary>
+          <div class="multi-select-panel"></div>
+        </details>
+        <details class="multi-select" id="category-filter">
+          <summary><span class="ms-label">All categories</span></summary>
+          <div class="multi-select-panel"></div>
+        </details>
+        <details class="multi-select" id="priority-filter">
+          <summary><span class="ms-label">All priorities</span></summary>
+          <div class="multi-select-panel"></div>
+        </details>
+        <select id="component-filter">
+          <option value="">All components</option>
+        </select>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-prereview"> Has pre-review
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-outdated"> Potentially outdated
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-mr"> Has MR
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-suggested"> Has priority suggestion
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-suggested-diff"> Suggestion differs from current
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-effort"> Has effort estimate
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="filter-stuck-assigned"> Stuck assigned &gt; 14d
+        </label>
+      </div>
+      <div class="controls-row controls-row-sort">
+        <label for="sort-by" class="sort-label">Sort by</label>
+        <select id="sort-by" title="Sort order">
+          <option value="changed-desc">Recently updated</option>
+          <option value="effort-asc">Easiest first (effort 1→5)</option>
+          <option value="effort-desc">Hardest first (effort 5→1)</option>
+          <option value="created-desc">Newest first</option>
+          <option value="created-asc">Oldest first</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="results-summary" id="results-summary"></section>
+
+    <section class="issue-list" id="issue-list"></section>
+
+    <nav class="pager" id="pager"></nav>
+  </main>
+
+  <div class="modal" id="review-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <pre id="review-content"></pre>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal-backdrop" data-close-confirm></div>
+    <div class="modal-body modal-body-compact">
+      <button class="modal-close" data-close-confirm aria-label="Close">×</button>
+      <h2 id="confirm-title">Delete issue?</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary" data-close-confirm>Cancel</button>
+        <button type="button" class="btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="issue-preview-modal" hidden>
+    <div class="modal-backdrop" data-close-preview></div>
+    <div class="modal-body modal-body-wide">
+      <button class="modal-close" data-close-preview aria-label="Close">×</button>
+      <div class="issue-preview-header">
+        <h2 id="issue-preview-title"></h2>
+        <div class="issue-preview-meta" id="issue-preview-meta"></div>
+        <div class="issue-preview-actions">
+          <a id="issue-preview-open" href="#" target="_blank" rel="noopener" class="btn-primary">Open on drupal.org ↗</a>
+        </div>
+      </div>
+      <div class="issue-preview-section">
+        <h3>Issue body</h3>
+        <div class="issue-preview-body" id="issue-preview-body"></div>
+      </div>
+      <div class="issue-preview-section">
+        <h3 id="issue-preview-comments-heading">Comments</h3>
+        <div class="issue-preview-comments" id="issue-preview-comments"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/nav.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Docs task but multiple reviewers unclear on Assistant/Agent/RAG relationship; MR needs restructuring into separate md, examples, and clarified architecture.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

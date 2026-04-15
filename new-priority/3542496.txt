@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Important API feature to dispatch an event on provider exceptions so consumers like XB AI can customize error handling. Broadly useful architectural improvement with an existing MR.

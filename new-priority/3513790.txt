@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Adds a missing access check on child action plugins in ActionPluginBase – a security boundary fix for function-calling actions; pre-review confirms it's a real access gap.

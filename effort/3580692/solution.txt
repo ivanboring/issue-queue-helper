@@ -1,0 +1,27 @@
+Issue 3580692 — checksum-validated PII guardrail plugins (Luhn / MOD-97)
+
+Scope
+- Add two new AiGuardrail plugins alongside src/Plugin/AiGuardrail/RegexpGuardrail.php:
+  - CreditCardGuardrail: regex match + Luhn (ISO/IEC 7812-1) + optional BIN/IIN prefix list.
+  - IbanGuardrail: regex match + MOD-97 (ISO 7064) + optional country code allowlist (with country length map).
+- Both extend AiGuardrailPluginBase, implement ConfigurableInterface + PluginFormInterface, mirror the existing RegexpGuardrail structure (processInput returns StopResult on violation, PassResult otherwise; processOutput passes through).
+- Strip separators (spaces, dashes) before validating; for IBAN uppercase and validate length against country map when allowlist configured.
+- Config forms: violation_message + plugin-specific option (BIN prefixes textarea / country codes textarea). Reasonable defaults so the plugin works out of the box.
+
+Algorithms (both ~10-15 lines of PHP)
+- Luhn: right-to-left, double every second digit, sum digits, total % 10 == 0.
+- MOD-97: move first 4 chars to end, convert A-Z -> 10..35, bcmod(string, '97') === '1' (use bcmath for 30+ digit ints).
+
+Tests
+- Unit tests using the test vectors already in the issue body (valid cards, ISBNs/EANs/timestamps that pass regex, real IBANs, Drupal config IDs, serials).
+- Luhn should eliminate ~67% of false positives in the table; MOD-97 should eliminate 100%.
+
+Integration
+- Update ai_recipe_guardrails_pii recipe (separate project) to reference the new plugins — note as follow-up, not blocking.
+- Consider a separate follow-up to fix the IBAN regex word-eating bug (\s?[A-Z0-9] greedy consumption) — the issue flags this explicitly.
+
+Effort rationale
+- Pattern to copy already exists; algorithms are short, deterministic, well-defined ISO standards.
+- No service wiring, no LLM calls, no streaming concerns, no schema migrations.
+- Main work is the two plugin classes, helpers for the checksums, config forms, and unit tests.
+- Estimate: 2/5.

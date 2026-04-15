@@ -1,0 +1,3 @@
+Minor
+Current: Critical
+Reason: Cosmetic / wording / styling tweak; no functional impact — Minor per rubric.

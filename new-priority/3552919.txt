@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Important architectural refactor of AI Core's ProviderProxy affecting DX (autocomplete, interface introspection) for all provider integrations; has an MR in progress.

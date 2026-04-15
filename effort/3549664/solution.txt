@@ -1,0 +1,28 @@
+Issue 3549664: ai_prompt entity validation (Active, Major, feature request)
+
+Current state:
+- Draft MR !925 exists as proof of concept. It only modifies two schema files:
+  config/schema/ai.ai_prompt.schema.yml (+13/-2) and
+  modules/ai_translate/config/schema/ai_translate.schema.yml (+8).
+- The PoC uses a dynamic schema reference (ai.ai_prompt_text.[%parent.type])
+  with a base schema and a translate-specific schema enforcing min length 50.
+- src/Entity/AiPrompt.php currently has no validation constraints or
+  validate() override; AiPromptType has no validation metadata either.
+
+Remaining work to complete the issue:
+1. Decision/discussion: maintainers must agree on approach (schema-driven
+   vs. typed data constraints vs. per-bundle constraint plugins).
+2. Generalize: introduce entity-level validation constraints on ai_prompt,
+   likely via a ConstraintPlugin and per-ai_prompt_type configuration so
+   each bundle can declare its own rules (min length, required tokens, etc.).
+3. Audit: scan AI submodules (ai_translate, ai_automators, ai_agents,
+   ai_content_suggestions, etc.) for similar one-off prompt validation
+   in form handlers and migrate them to the new framework.
+4. Refactor AiTranslateSettingsForm::validateForm() to rely on entity
+   validation instead of custom setError() logic.
+5. Tests: add Kernel tests for the entity validator and Functional coverage
+   for the translate form path. Update existing AiPromptTest where needed.
+6. Docs: update ai_prompt_management.md to describe adding validation.
+
+Scope is moderate but non-trivial because it spans cross-module refactors
+and requires a maintainer design call before coding continues.

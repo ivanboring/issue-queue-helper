@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "PoC scaffolding exists but no MR; needs architectural alignment (trait/interface vs extends), output schemas, deprecation path, upgrade compat, YAML fallback, tests.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

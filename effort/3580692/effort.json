@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Two new guardrail plugins mirroring RegexpGuardrail with small Luhn/MOD-97 helpers and tests; well-scoped, deterministic, no MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

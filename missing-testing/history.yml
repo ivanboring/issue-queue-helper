@@ -1,0 +1,620 @@
+# History of files audited for test coverage
+# Format: path -> date last audited
+files:
+  # === Plugins - WITH tests ===
+  src/Plugin/ConfigAction/VerifySetupAi.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/ConfigAction/VerifySetupAiTest.php"
+  src/Plugin/ConfigAction/SetupVdbServer.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/ConfigAction/SetupVdbServerTest.php"
+  src/Plugin/AiFunctionCall/Derivative/ActionPluginDeriver.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/AiFunctionCall/Derivative/ActionPluginDeriverTest.php"
+  src/Plugin/AiDataTypeConverter/BoolConverter.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/AiDataTypeConverter/BoolConverterTest.php"
+  src/Plugin/AiDataTypeConverter/EntityConverter.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/AiDataTypeConverter/EntityConverterTest.php"
+  src/Plugin/AiDataTypeConverter/JsonDeserializer.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/AiDataTypeConverter/JsonDeserializerTest.php"
+  src/Plugin/AiDataTypeConverter/YamlDeserializer.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Plugin/AiDataTypeConverter/YamlDeserializerTest.php"
+  src/Plugin/Validation/Constraint/ProviderModelDependencyConstraintValidator.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Plugin/Validation/Constraint/ProviderModelDependencyConstraintValidatorTest.php"
+
+  # === Plugins - WITHOUT tests ===
+  src/Plugin/AiGuardrail/RegexpGuardrail.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiGuardrail/RestrictToTopic.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiShortTermMemory/AgentMemorySummarizer.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiShortTermMemory/LastN.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiFunctionGroup/DrupalActions.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiFunctionGroup/InformationTools.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiFunctionGroup/ModificationTools.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiFunctionGroup/OtherFallback.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiFunctionCall/HtmlToMarkdown.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiDataTypeConverter/FloatConverter.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiDataTypeConverter/IntegerConverter.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiDataTypeConverter/ListConverter.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/AiDataTypeConverter/StringConverter.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/ConfigAction/SetupAiProvider.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/ConfigAction/SetupVdbIndex.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/Discovery/OperationTypeDiscovery.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/ProviderProxy.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Plugin/Validation/Constraint/ComplexToolItemsConstraintValidator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/Plugin/Validation/Constraint/FixedValueValidator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/Plugin/Validation/Constraint/SimpleToolItemsConstraintValidator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+
+  # === Services - WITH tests ===
+  src/PluginManager/AiShortTermMemoryPluginManager.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/PluginManager/AiShortTermMemoryPluginManagerTest.php"
+  src/Service/HostnameFilter.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Service/HostnameFilterTest.php"
+  src/Service/PromptJsonDecoder/PromptJsonDecoder.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Service/PromptJsonDecoderTest.php"
+  src/Service/PromptCodeBlockExtractor/PromptCodeBlockExtractor.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Service/PromptCodeBlockExtractorTest.php"
+  src/Service/FunctionCalling/FunctionCallPluginManager.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Service/FunctionCalling/FunctionCallPluginManagerTest.php"
+  src/Utility/TextChunker.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Utility/TextChunkerTest.php"
+  src/Utility/CastUtility.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Utility/CastUtilityTest.php"
+
+  # === Services - WITHOUT tests ===
+  src/AiProviderPluginManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/AiVdbProviderPluginManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/AiProviderFormHelper.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/AiPromptManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/AiProviderValidator/AiProviderValidator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/AiToolsLibraryUiBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/FunctionCalling/FunctionGroupPluginManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Service/FunctionCalling/PropertyFormBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Guardrail/AiGuardrailPluginManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Guardrail/AiGuardrailHelper.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Guardrail/AiGuardrailRepository.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/PluginManager/AiDataTypeConverterPluginManager.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Utility/Tokenizer.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Utility/ContextDefinitionNormalizer.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Utility/PredefinedModels.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/Utility/PseudoOperationTypes.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/Utility/Textarea.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+
+  # === Elements - WITH tests ===
+  src/Element/AiJsonSchema.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Element/AiJsonSchemaElementTest.php"
+  src/Element/ChatHistory.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Element/ChatHistoryTest.php"
+  src/Element/AiProviderConfiguration.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/FunctionalJavascript/AiProviderConfigurationElementTest.php"
+  src/Element/AiPrompt.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/FunctionalJavascript/AiPromptElementTest.php"
+
+  # === Elements - WITHOUT tests ===
+  src/Element/ToolsLibrary.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "FunctionalJavascript"
+
+  # === Entities ===
+  src/Entity/AiPrompt.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Functional/AiPromptTest.php"
+  src/Entity/AiGuardrail.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Entity/AiGuardrailSet.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Entity/AiPromptType.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+
+  # === Controllers ===
+  src/Controller/ProviderSetupList.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Functional/Controller/ProviderSetupListTest.php"
+  src/Controller/AiAdminController.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Controller/AiPromptCollectionController.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Controller/ToolsLibrary.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+
+  # === Forms (all untested) ===
+  src/Form/AiGuardrailForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiGuardrailSetForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiModelSettingsForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiPromptDeleteForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiPromptForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiPromptSubform.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiPromptTypeDeleteForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiPromptTypeForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiSettingsForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiSetupForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/Form/AiToolsLibrarySelectForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "FunctionalJavascript"
+  src/Form/ModerationConfigurations.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+
+  # === EventSubscribers (all untested) ===
+  src/EventSubscriber/GuardrailsEventSubscriber.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/EventSubscriber/ModeratePreRequestEventSubscriber.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+
+  # === Events - WITH tests ===
+  src/Event/PreGenerateResponseEvent.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Event/PreGenerateResponseEventTest.php"
+  src/Event/PostGenerateResponseEvent.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Event/PostGenerateResponseEventTest.php"
+  src/Event/PostStreamingResponseEvent.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Event/PostStreamingResponseEventTest.php"
+
+  # === Response ===
+  src/Response/AiStreamedResponse.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Response/AiStreamedResponseTest.php"
+
+  # === Drush ===
+  src/Drush/Commands/AiCommands.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Drush/Generators/AiGuardrailGenerator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+
+  # === Other untested ===
+  src/AiGuardrailListBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/AiGuardrailSetListBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/AiPromptListBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/AiPromptTypeListBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/AiToolsLibraryFormElementOpener.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/AiToolsLibraryState.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/Breadcrumb/AiModelSettingsBreadcrumbBuilder.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Cache/Context/AIProvidersCacheContext.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+  src/Hook/FormElement.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Kernel"
+
+  # === OperationType I/O - WITH tests ===
+  src/OperationType/Chat/ChatInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/ChatInputTest.php"
+  src/OperationType/Chat/ChatOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/ChatOutputTest.php"
+  src/OperationType/Chat/StreamedChatMessageIterator.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/StreamedChatMessageIteratorTest.php"
+  src/OperationType/Chat/Tools/ToolsFunctionInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/Tools/ToolsFunctionInputTest.php"
+  src/OperationType/Chat/Tools/ToolsInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/Tools/ToolsInputTest.php"
+  src/OperationType/Chat/Tools/ToolsPropertyInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/Tools/ToolsPropertyInputTest.php"
+  src/OperationType/Chat/Tools/ToolsPropertyResult.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Chat/Tools/ToolsPropertyResultTest.php"
+  src/OperationType/AudioToAudio/AudioToAudioInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/AudioToAudio/AudioToAudioInputTest.php"
+  src/OperationType/AudioToAudio/AudioToAudioOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/AudioToAudio/AudioToAudioOutputTest.php"
+  src/OperationType/Embeddings/EmbeddingsInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Embeddings/EmbeddingsInputTest.php"
+  src/OperationType/Embeddings/EmbeddingsOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Embeddings/EmbeddingsOutputTest.php"
+  src/OperationType/ImageAndAudioToVideo/ImageAndAudioToVideoInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageAndAudioToVideo/ImageAndAudioToVideoInputTest.php"
+  src/OperationType/ImageAndAudioToVideo/ImageAndAudioToVideoOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageAndAudioToVideo/ImageAndAudioToVideoOutputTest.php"
+  src/OperationType/ImageClassification/ImageClassificationInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageClassification/ImageClassificationInputTest.php"
+  src/OperationType/ImageClassification/ImageClassificationOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageClassification/ImageClassificationOutputTest.php"
+  src/OperationType/ImageToImage/ImageToImageInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageToImage/ImageToImageInputTest.php"
+  src/OperationType/ImageToImage/ImageToImageOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageToImage/ImageToImageOutputTest.php"
+  src/OperationType/ImageToVideo/ImageToVideoInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageToVideo/ImageToVideoInputTest.php"
+  src/OperationType/ImageToVideo/ImageToVideoOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/ImageToVideo/ImageToVideoOutputTest.php"
+  src/OperationType/Moderation/ModerationInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Moderation/ModerationInputTest.php"
+  src/OperationType/Moderation/ModerationOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/Moderation/ModerationOutputTest.php"
+  src/OperationType/SpeechToSpeech/SpeechToSpeechInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/SpeechToSpeech/SpeechToSpeechInputTest.php"
+  src/OperationType/SpeechToSpeech/SpeechToSpeechOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/SpeechToSpeech/SpeechToSpeechOutputTest.php"
+  src/OperationType/SpeechToText/SpeechToTextInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/SpeechToText/SpeechToTextInputTest.php"
+  src/OperationType/SpeechToText/SpeechToTextOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/SpeechToText/SpeechToTextOutputTest.php"
+  src/OperationType/TextToImage/TextToImageInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TextToImage/TextToImageInputTest.php"
+  src/OperationType/TextToImage/TextToImageOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TextToImage/TextToImageOutputTest.php"
+  src/OperationType/TextToSpeech/TextToSpeechInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TextToSpeech/TextToSpeechInputTest.php"
+  src/OperationType/TextToSpeech/TextToSpeechOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TextToSpeech/TextToSpeechOutputTest.php"
+  src/OperationType/TranslateText/TranslateTextInput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TranslateText/TranslateTextTest.php"
+  src/OperationType/TranslateText/TranslateTextOutput.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/OperationType/TranslateText/TranslateTextTest.php"
+
+  # === OperationType I/O - WITHOUT tests ===
+  src/OperationType/Chat/ChatMessage.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Chat/StreamedChatMessage.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Chat/OpenAiTypeStreamedChatMessageIterator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Chat/ReplayedChatMessageIterator.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Chat/ChatModelForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/OperationType/Chat/Tools/ToolsFunctionOutput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Chat/Tools/ToolsOutput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Embeddings/EmbeddingsModelForm.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Functional"
+  src/OperationType/Moderation/ModerationResponse.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/ImageClassification/ImageClassificationItem.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/ObjectDetection/ObjectDetectionInput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/ObjectDetection/ObjectDetectionItem.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/ObjectDetection/ObjectDetectionOutput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Rerank/ReRankInput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Rerank/ReRankOutput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Summarization/SummarizationInput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+  src/OperationType/Summarization/SummarizationOutput.php:
+    audited: "2026-04-10"
+    has_test: false
+    needs: "Unit"
+
+  # === Traits - WITH tests ===
+  src/Traits/File/GenerateBase64Trait.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Traits/File/GenerateBase64TraitTest.php"
+  src/Traits/File/FileMimeTypeTrait.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Unit/Traits/File/FileMimeTypeTraitTest.php"
+  src/Traits/File/GenerateFileEntityTrait.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Traits/GenerateFileEntityTraitTest.php"
+  src/Traits/File/GenerateMediaEntityTrait.php:
+    audited: "2026-04-10"
+    has_test: true
+    test_file: "tests/src/Kernel/Traits/GenerateMediaEntityTraitTest.php"

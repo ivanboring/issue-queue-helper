@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "MR adds stub AiAgent plugin (empty getResponse, typo); needs full form+response logic, removal of ai_agents_explorer, blocked by 3553398.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

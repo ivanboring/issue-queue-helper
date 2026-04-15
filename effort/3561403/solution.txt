@@ -1,0 +1,37 @@
+Issue 3561403 — Move so that getSetupData is run on provider config changes
+
+Goal: unify provider setup so getSetupData() is the single source of truth,
+invoked automatically whenever a provider's config is created/updated/deleted,
+removing the current duplication between provider forms and the
+SetupAiProvider config action (which both call defaultIfNone()).
+
+Remaining work (no MR exists yet):
+
+1. Identify provider configs generically. Either:
+   a. Add a shared config schema type/prefix for all AI provider settings, or
+   b. Require providers to set a third-party setting (e.g. ai.provider=1)
+      on their config entity/simple config.
+   Decide in-issue; (b) is less invasive for existing providers.
+
+2. Add a ConfigSubscriber service listening to ConfigEvents::SAVE,
+   ConfigEvents::DELETE (and creation via SAVE on new config) that:
+   - Detects provider configs via the marker from step 1.
+   - Resolves the provider plugin via AiProviderPluginManager.
+   - Invokes getSetupData() and applies default model assignment using the
+     same logic currently in SetupAiProvider::apply() (lines ~73-94).
+
+3. Refactor:
+   - Strip the default-model / defaultIfNone calls out of
+     src/Plugin/ConfigAction/SetupAiProvider.php so the action only handles
+     writing config; the subscriber does the side effects.
+   - Remove defaultIfNone() invocations from provider forms; keep the
+     method on AiProviderPluginManager but call it only from the subscriber.
+   - Update AiProviderClientBase::getSetupData() contract/docs if needed.
+
+4. Update docs (writing_an_ai_provider.md, recipes.md) and the dropai
+   example provider to reflect the new flow.
+
+5. Tests: extend VerifySetupAiTest and add a kernel test that saves a
+   provider config directly and asserts getSetupData side effects ran.
+
+Risk: touches every provider's setup path; needs BC consideration for 2.0.x.

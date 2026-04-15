@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Meta tracking 10+ children spanning agent move to AI Core, Tool API integration, ChatConsumer, permissions, agents-as-tools, UI; several still Active/Postponed.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

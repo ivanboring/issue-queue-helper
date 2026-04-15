@@ -1,0 +1,25 @@
+This is a plan/discussion issue (category=plan, "(Discuss) Decide on Modeler API").
+The remaining work is primarily a decision, not a large code change.
+
+Context:
+- AI Agents are moving to AI Core.
+- Currently Modeler API lists agents and enables modeler-based setup.
+- Three options proposed by the maintainer:
+  (1) Keep as is — Modeler API stays a hard dependency of AI Core.
+  (2) Add a UI submodule (Views / Views UI pattern) so Modeler API is only
+      required by the UI submodule, not AI Core. Maintainer leans here.
+  (3) Drop the dependency entirely; provide a plain form and let other
+      modules layer graphical editors on top.
+
+Remaining steps:
+1. Maintainers agree on option (most likely #2 given security split between
+   editing and using agents on production).
+2. Document the decision in the issue and close the discussion, or spin off
+   an implementation child issue.
+3. If #2 is chosen, the implementation work (moving Modeler API dep to a new
+   UI submodule, relocating agent edit forms) is tracked separately.
+
+MR 1475 was opened and closed immediately on 2026-04-09 — no code landed,
+suggesting the discussion is still open. Effort here is low (decision +
+issue bookkeeping). Actual implementation effort would be tracked under a
+follow-up child issue and is out of scope for this estimate.

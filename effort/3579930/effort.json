@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Docs-only task. MR exists; just needs rebase/realign to stop touching unrelated files. Change record already created on d.o.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,26 @@
+Issue 3560073: Syntax error for "new Collection" in generateConstraints
+
+Problem:
+In \Drupal\ai\Service\AiProviderValidator\AiProviderValidator::generateConstraints
+the Collection constraint is instantiated with a single associative array:
+  return new Collection([
+    'fields' => $fields + $this->extraConstraints,
+    'allowExtraFields' => FALSE,
+  ]);
+Starting with Drupal 11.3 / newer symfony/validator, Collection has an explicit
+constructor signature with distinct parameters, so the old "options array" call
+is invalid and throws.
+
+Resolution:
+MR !1026 (against 1.2.x) by jurgenhaas fixes the call by using positional args:
+  return new Collection(
+    $fields + $this->extraConstraints,
+    NULL,
+    NULL,
+    FALSE,
+  );
+Reviewer (harivansh) suggested switching to named arguments for clarity; author
+is hesitant due to older PHP/Drupal support. Remaining work is tiny: decide on
+positional vs named syntax (positional is safe) and backport to other active
+branches (1.1.x, 1.0.x, 1.x if applicable). No tests required for this trivial
+constructor fix.

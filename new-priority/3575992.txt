@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: AI Search indexing breaks for sites using a non-content-entity custom Search API DataSource — affects a primary feature flow for affected sites with no obvious workaround.

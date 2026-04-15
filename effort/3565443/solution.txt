@@ -1,0 +1,22 @@
+Issue 3565443: ai_prompt Element display
+
+Current state:
+- MR !1075 exists and works functionally (jaydub, anjaliprasannan tested).
+- Change is a single inline style in src/Element/AiPrompt.php line 556,
+  wrapping $prompt->getPrompt() in a <div style="overflow-y:auto;max-height:150px">.
+- Marcus requested Needs Work: move styling to a CSS file so backend themes
+  can override it (concerns separation).
+
+Remaining work:
+1. Create a new CSS file, e.g. assets/css/ai_prompt_element.css, with a
+   class like .ai-prompt-element__prompt { max-height: 150px; overflow-y: auto; }.
+2. Register a library in ai.libraries.yml (e.g. ai_prompt_element) pointing
+   to that CSS file.
+3. In src/Element/AiPrompt.php prepareElementTable(), replace the inline
+   style wrapper with the class wrapper and attach the library via
+   $element['table']['#attached']['library'][] = 'ai/ai_prompt_element'.
+4. Optionally update AiPromptElementTest / AiPromptTest if they assert on
+   markup. Confirm nl2br/Html::escape still applied.
+5. Re-request review; should flip back to RTBC quickly.
+
+Effort: 1 (under ~30 min of focused work, low risk, maintainer-scoped).

@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Small single-file MR exists; reviewer couldn't reproduce and asked for exact repro steps. Mostly needs reporter response and minor tweaks.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

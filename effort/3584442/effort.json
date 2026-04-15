@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Manual QA tracker for 1.3.3 release. No code; follow full_patch_test steps, exercise major subsystems, log failures. Execution-heavy but non-trivial scope.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

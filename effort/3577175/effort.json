@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Research-only plan issue: review recipes/config actions, spawn follow-ups. No code expected here; scope is investigation, no MR.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

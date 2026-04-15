@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR implements core hash-based updater. Remaining: strip unrelated ImageAltText changes, verify _core hash, remove example post_update, add tests.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

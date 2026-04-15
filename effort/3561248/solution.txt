@@ -1,0 +1,28 @@
+Issue 3561248 asks to build the base for AI workflows represented as
+directed graphs of nodes and edges. It is a feature request filed
+2025-12-03, currently Active, Major priority, component "...to be
+triaged", against 2.0.x-dev. Body is effectively a stub (Problem +
+"TBD" resolution/tasks), no merge request, no patch, and no existing
+ai_workflow / nodes-and-edges module in repos/ai/modules/.
+
+Remaining work to reach a mergeable initial foundation:
+- Decide module name and placement (submodule of ai/ vs sibling) and
+  add module info + service wiring.
+- Define config entity types for a Workflow, Node, and Edge (or a
+  single Workflow entity embedding nodes/edges via serialized graph).
+- Create a plugin type for Node kinds (start, end, agent call, tool
+  call, condition, loop, data transform) with annotation + manager.
+- Add an Edge model (source node id, target node id, optional
+  condition / port) and validation that the graph is well-formed
+  (no dangling refs, start/end reachable, type-compatible ports).
+- Provide a minimal executor service: traverse from start, resolve
+  node plugin, pass context between nodes along edges, capture run
+  state for later observability.
+- Write schema.yml, update hooks if needed, permissions, and basic
+  Kernel + Unit tests covering entity load/save, graph validation,
+  and a trivial end-to-end run.
+- Author proposed resolution + remaining tasks in the issue so
+  reviewers have something concrete to evaluate.
+
+Because this is green-field scaffolding touching entities, plugins,
+execution and tests, remaining effort is estimated at 4/5.

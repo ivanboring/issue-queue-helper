@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "QA testing completed across 21 pages; a11y findings documented. Remaining: file follow-up fixes for dl/div, radio labels, orphan label, breadcrumb.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AI Issue Draft Loader",
+  "version": "1.0.0",
+  "description": "Pre-populates the Drupal AI issue form from a draft file with YAML frontmatter.",
+  "permissions": [],
+  "host_permissions": [
+    "http://localhost:4321/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.drupal.org/node/add/project-issue/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open the drupal.org issue form to use this extension"
+  }
+}

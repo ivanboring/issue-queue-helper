@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR exists and works; remaining work is trimming phpstan.neon exceptions, switching to inline @phpstan-ignore, and removing unnecessary method_exists guards.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

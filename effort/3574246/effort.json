@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Add a preconfigured HtmlConverter service and refactor ~5 call sites to inject it; optional pluggable manager raises scope slightly.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

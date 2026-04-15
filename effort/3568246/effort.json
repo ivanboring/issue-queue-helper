@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Small frontend fix in toolbar-chatbot.js; MR 1428 exists and is close. Needs tweak to suppress initial animation and address anon state concern.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

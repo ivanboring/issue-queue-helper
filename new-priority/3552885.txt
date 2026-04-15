@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Part of the committed 2.0 submodule removal work with an MR ready; broad impact and currently in scope for the release cycle.

@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Plan-style interface suggestion for a text classification operator type; narrow subsystem improvement with no broad user impact.

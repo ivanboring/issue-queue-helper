@@ -1,0 +1,20 @@
+META issue coordinating PHPStan level 7 cleanup across AI submodules.
+
+Remaining work:
+1. Land a PHPStan baseline file so new MRs surface regressions against
+   a frozen snapshot (requested by svendecabooter and scott_euser).
+2. Drive the still-open child issues to completion:
+   - #3563397 Fix PHPStan issues on AI Chatbot (Active)
+   - #3563396 Fix PHPStan issues on API Explorer (Needs work)
+   - #3563402 Fix PHPStan issues for AI Core (Postponed)
+3. Decide per error group whether to fix or ignore via phpstan config:
+   missingType.iterableValue, missingType.return/parameter/property,
+   method.notFound/property.notFound (proxies, entities), argument.type,
+   dead code, offsetAccess, class.notFound, PHPDoc mismatches,
+   class.noParent in validation plugins.
+4. Close existing draft MR !1034 (hidden branch) or rework into per-group MRs.
+5. Create any missing child issues for groups 1-9 as per Gemini grouping.
+6. Keep scheduled pipeline green once baseline lands; review regressions
+   flagged on individual MRs via GitLab CI.
+7. Close META once all child issues are fixed and baseline removed or
+   shrunk.

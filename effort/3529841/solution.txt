@@ -1,0 +1,8 @@
+Remaining work: redesign the drupal.org/project/ai project page to present providers in a decision-maker-friendly table. Columns should cover: free trial (and whether the trial is usable), data protection / certifications (ISO, SOC2, STAR, GDPR, data residency), setup complexity, and hosting type (SaaS vs local like Ollama/LM Studio vs self-host like LiteLLM). Consider surfacing the existing provider/matris model-support matrix on the project page as well, or linking prominently. Per maintainer comment (2025-10-21) this is bumped to 2.0 and also needs improved provider descriptions in the versioned documentation (intro/unique-value blurb per provider, setup instructions that vary from simple (Amazee) to sysadmin-heavy (AWS/Azure)).
+
+No MR exists. No code changes required in repos/ai itself; work is primarily:
+1. Gather feature/compliance matrix data from each provider maintainer.
+2. Edit the drupal.org project page body (requires maintainer access).
+3. Optionally extend the documentation matrix page and link it from the project page.
+
+Effort 3/5: low technical complexity, but moderate coordination effort across many provider submodules and content writing.

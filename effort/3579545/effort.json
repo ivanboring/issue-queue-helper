@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "MR 1331 ready: nullable return type + null guards in ai_observability subscriber. Small, symptom-level fix; root cause tracked elsewhere. Needs review/merge.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

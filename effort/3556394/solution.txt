@@ -1,0 +1,16 @@
+Issue 3556394 - Improve AI Agents Explorer drastically (Active, Major, feature request)
+
+Status: No MR. Depends on #3556392 (Move AI Agents Explorer into AI API Explorer, Needs work). Tagged "Needs UX review" per maintainer comment #16383247 - a concept must be agreed before implementation.
+
+Scope (remaining, from issue body):
+1. Loop view with richer output display.
+2. Tracing table view across agents and sub-agents.
+3. Graph-mode view (n8n-style) for agent flows.
+4. Step-by-step debug with forward/back replay.
+5. Load a previous agent run into memory to debug/replay.
+6. Integration with AI Agents Test to auto-generate tests from a run.
+7. Remove entity-based storage; use progress service instead.
+8. Edit agent directly inside the explorer with history points.
+9. Split the above into child issues.
+
+Why effort=5: This is an epic/meta issue covering a near-ground-up rewrite of the explorer (UI, storage, debug tooling, graph renderer, test auto-generation). Requires UX concept first, dependency issue to land, then multiple child issues each non-trivial. Even treating this parent as coordination only, the aggregate remaining work is the maximum on the 1-5 scale.

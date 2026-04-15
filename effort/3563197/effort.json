@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Trivial one-line fix: add list_builder handler to AiAgent entity annotation. No MR yet; maintainer asking clarifying questions.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

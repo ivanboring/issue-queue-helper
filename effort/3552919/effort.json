@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "MR exists but maintainer rescoping; needs per-op base classes, multi-provider migration, reflection safety net, CI fixes, tests, deprecation plumbing.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

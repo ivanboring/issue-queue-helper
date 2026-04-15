@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR !869 ready: ChatMessageInterface added and type hints updated across providers. Minor cleanup/review only remaining.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

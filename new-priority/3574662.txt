@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Task request affecting the AI Chatbot subsystem; no urgency signal in title — default Normal.

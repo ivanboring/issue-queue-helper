@@ -1,0 +1,27 @@
+Issue 3574004: Generate a markdown version of (formatted) text field values
+
+Problem
+- In ai_automators/src/PluginBaseClasses/RuleBase.php (line ~356), generateTokens() calls
+  strip_tags($values[$delta]['value'] ?? '') on formatted text field values, destroying
+  semantic structure (tables, lists, headings) before the content is sent to AI providers.
+
+Proposed fix
+- Replace strip_tags() with a HTML-to-Markdown conversion using league/html-to-markdown
+  (already a dependency; used elsewhere in the module). Something like:
+
+    $converter = new \League\HTMLToMarkdown\HtmlConverter(['strip_tags' => true]);
+    $context = $converter->convert($values[$delta]['value'] ?? '');
+
+- Consider honoring the text format (e.g., skip conversion for plain_text) and handling
+  empty strings gracefully.
+
+Remaining work
+- Single-file edit in RuleBase::generateTokens().
+- Add/adjust a unit or kernel test covering formatted text input -> markdown tokens.
+- No API changes; backward compatible for consumers (markdown is still plain-text friendly).
+
+Risk / scope
+- Very small. Existing contrib mitigation (markdownify_token_modifier) confirms approach.
+- No MR yet; no discussion blockers.
+
+Effort: 1/5

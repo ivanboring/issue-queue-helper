@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "1.3.x merged and released. Only remaining task is fixing the 2.0.x cherry-pick of the test; trivial rebase/port work.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

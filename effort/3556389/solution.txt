@@ -1,0 +1,35 @@
+Issue 3556389 — Allow agents to have permissions, user or a role (Active, Major, AI Agent)
+
+Remaining effort: 3/5
+
+Scope (per revised summary in comment #3 by scott falconer, 2026-03-08):
+- Add optional Default Executor (user UID) to AiAgent config entity + schema.
+- Agent form handling with save-time validation of the referenced user.
+- Runtime executor precedence:
+    1. trusted upstream executor (if already resolved),
+    2. else non-interactive + configured Default Executor,
+    3. else interactive -> current user,
+    4. else current BC behavior.
+- Fail closed if configured/resolved executor is deleted, blocked, or unloadable.
+- Ensure configured tools are the effective allow-list (harden dispatch only if a bypass exists).
+- Kernel tests: precedence matrix, interactive vs non-interactive, invalid-executor fail-closed, access checks run against active executor.
+- Docs/glossary alignment with execution-principal terminology.
+
+Out of scope (owned by related issues):
+- 3573899 execution-principal contract, 3574723 runner enforcement,
+  3574877 /api/deepchat executor propagation, 3557417 mark executor on runner,
+  3552038 / 3552047 tool instance / tool restriction UX.
+
+Status signals:
+- No MR, no patch.
+- Assigned to scott falconer as of 2026-03-08; no implementation comment since.
+- Requires coordination with multiple sibling issues but doesn't block on them for the narrowed first patch.
+
+Why 3 and not lower:
+- Touches config entity schema + form + runtime dispatch + fail-closed validation.
+- Needs coordinated kernel test matrix.
+- Some hardening risk if tool-dispatch bypass exists.
+
+Why not higher:
+- Original "synthetic user / least-permissive intersection" scope was dropped.
+- Remaining work is a straightforward optional UID on config plus a precedence switch.

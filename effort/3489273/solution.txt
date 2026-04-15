@@ -1,0 +1,38 @@
+Issue 3489273 - Implement Advanced Input Mode with Token Chunking for Text Automator
+Status: Needs work
+Has MR: yes (!524 by anjaliprasannan)
+
+Current state of MR 524:
+- Only touches modules/ai_automators/src/FormAlter/AiAutomatorFieldConfig.php (~45 lines).
+- Adds "Advanced Mode (Token, Chunked)" option to the automator_mode dropdown.
+- Adds AJAX-revealed fieldset with a "Tokens per Chunk" number field (100-10000, default 1000).
+- Adds validation requiring a chunk size when chunked mode is selected.
+- Persists token_chunk_size into the ai_automator config.
+
+What is still missing (the real work):
+1. Token-aware chunker: split source field input into chunks of N tokens using a
+   tokenizer compatible with the selected LLM provider (tiktoken-like or provider
+   reported token counts via AI module's TokenizerInterface if present).
+2. Iterative refinement loop in AiAutomatorRuleRunner (or a new mode handler/service):
+   - For each chunk, call the LLM with a "refine previous output with this chunk"
+     style prompt, feeding prior partial output back in.
+   - Manage stop conditions, error handling, partial failures, and rate limits.
+3. Aggregation strategy for the final output (concat vs. merge-refine), and how it
+   fits with existing many-to-many "output row per input row" behaviour.
+4. Wire the new mode into the Rule/Plugin pipeline so every Text Automator rule
+   (or at least text-producing rules) honours chunked input; likely via a new
+   input mode branch alongside 'base' and 'token' in the runner.
+5. Config schema update in ai_automators.schema.yml for token_chunk_size and
+   input_mode value 'token_chunked' (or similar).
+6. Tests: kernel/unit tests for chunker, runner integration test with a mock
+   provider, form test for new UI element + validation.
+7. Documentation page or update under docs/ for the new input mode, plus
+   CHANGELOG entry.
+8. Marcus's comment (2025-10-21) suggests considering a global solution rather
+   than automator-specific - scope decision needed before coding further.
+
+Effort rating: 4/5 (REMAINING)
+Rationale: UI scaffolding is done, but the core chunking engine, iterative
+refinement orchestration, provider-aware tokenization, schema, tests and docs
+are all still outstanding, and there is an open architectural question about
+doing this globally vs. inside ai_automators.

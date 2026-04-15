@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Architectural change: provider plugins assume single config; needs multi-instance config entities, UI selectors, key/budget per instance. Still in Discussion, no resolution.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

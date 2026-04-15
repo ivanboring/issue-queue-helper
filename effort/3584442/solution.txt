@@ -1,0 +1,15 @@
+Manual QA tracker issue for the Drupal AI 1.3.3 release. No code changes required.
+
+Remaining work:
+1. Follow the documented full-patch test procedure at
+   https://project.pages.drupalcode.org/ai/1.3.x/contribute/testing/full_patch_test/
+2. Exercise each submodule / integration point covered by the checklist on a
+   clean 1.3.x-dev environment (providers, agents, chatbot, AI search,
+   automators, translate, image/audio/video, etc. per the test doc).
+3. For each failure found, post a comment on the issue with reproduction
+   steps, environment, and any logs/screenshots.
+4. If no failures are found after completing the checklist, set the issue
+   status to Fixed.
+
+Effort is driven by execution time (running through many feature paths) rather
+than engineering complexity; no design, coding, or test writing is required.

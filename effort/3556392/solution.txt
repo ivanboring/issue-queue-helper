@@ -1,0 +1,23 @@
+Issue 3556392 (Needs work, Major, feature request): Move AI Agents
+Explorer into AI API Explorer.
+
+Current state:
+- MR !1002 by harivansh exists (status ready, no CI reported).
+- Diff adds a single new plugin file:
+  modules/ai_api_explorer/src/Plugin/AiApiExplorer/AiAgent.php
+  (~194 lines added, 0 removed).
+- Marked Needs work on 2025-11-11; author notes it depends on
+  issue 3553398 (blocker).
+
+Gaps (remaining work):
+- The new AiAgent plugin is a stub: getResponse() returns [];
+  buildForm()/processTokenDetails() incomplete; typo "ypu".
+- The existing ai_agents_explorer module is NOT removed/deprecated
+  by the MR; the actual "move" (delete old module, migrate routes,
+  menu links, permissions, services, tests, schema, README) is
+  missing.
+- No tests added under ai_api_explorer/tests for the agent plugin.
+- Blocked on sister issue 3553398 before merge.
+
+Remaining effort: 3/5 — real porting of agent form logic, removal
+of old module, update dependencies, and follow-up on 3553398.

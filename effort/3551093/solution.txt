@@ -1,0 +1,53 @@
+Issue 3551093: Capture node/entity information on AI Logs
+Status: Active (feature request, Major, 1.2.x-dev)
+Component: AI Logging
+Has MR: no
+
+Current state of the code (repos/ai/modules/ai_logging):
+- AiLog entity (src/Entity/AiLog.php) stores provider, model, operation_type,
+  configuration, tags, prompt, output_text, extra_data, created, bundle.
+  There is no entity reference / context field today.
+- LogPostRequestEventSubscriber listens to PostGenerateResponseEvent and
+  PostStreamingResponseEvent from the ai module and writes rows based solely
+  on what those events expose (provider, model, operation type, config, tags,
+  input, output, debug data). The events do not carry any "source entity"
+  context, so even if a consumer (e.g. CKEditor AI Assistant, AI Content
+  Suggestions, ai_agents) knows the host entity, that information never
+  reaches the logger.
+- Install hooks (ai_logging.install) already use
+  entity.definition_update_manager for schema changes, so adding a new base
+  field is a standard pattern.
+
+Remaining work to resolve this feature request:
+1. Decide on the field type. Issue suggests dynamic_entity_reference for a
+   single polymorphic field; the alternative is a pair of string base fields
+   (target_entity_type + target_id) to avoid a new hard dependency on the
+   dynamic_entity_reference contrib module. Dependency decision is a design
+   call for maintainers.
+2. Add the new base field(s) to AiLog::baseFieldDefinitions(), plus a
+   hook_update_N in ai_logging.install to install the field on existing
+   sites, and expose it in the ai_logs view and list builder.
+3. Extend the AI event objects (PreGenerateResponseEvent /
+   PostGenerateResponseEvent / PostStreamingResponseEvent and probably
+   PromptInterface/Input) so that callers can attach a source entity (or
+   entity_type + id, or a "context" bag). This is an API change in the core
+   ai module, not just ai_logging.
+4. Update callers that already know the entity context to pass it through:
+   - ckeditor AI Assistant plugin (ai_ckeditor)
+   - AI Content Suggestions
+   - ai_agents / automators / field widgets
+   - any other module that invokes providers with an entity in hand
+   Handle the "node add, no id yet" case by either logging after save via
+   a follow-up hook or by accepting an unsaved-entity marker plus uuid and
+   back-filling.
+5. LogPostRequestEventSubscriber writes the entity reference from the event
+   context when present; stays null otherwise.
+6. Tests: kernel test that a logged request with an entity context persists
+   the reference; functional/js coverage for the CKEditor case is nice to
+   have but not strictly required.
+7. Documentation update (README and ai module docs) describing how callers
+   should attach entity context.
+
+Effort: 4/5. The ai_logging-side change is small, but the cross-module API
+extension plus updating every caller and handling unsaved entities is the
+bulk of the work and is what pushes this above a 3.

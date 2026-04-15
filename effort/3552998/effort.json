@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Greenfield feature: new agent, CSS var discovery/edit tool, image vision input, theme-system integration. No MR, no scaffolding.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

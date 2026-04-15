@@ -1,0 +1,22 @@
+Issue 3559273: Please install league/commonmark library warning persists
+Status: Active (support request, Major, component AI Chatbot)
+
+Problem:
+User installed league/commonmark via composer but the ai_chatbot runtime
+requirements warning still shows. The check in ai_chatbot.install uses
+class_exists('League\CommonMark\CommonMarkConverter'), and the renderer
+in modules/ai_chatbot/src/Controller/DeepChatApi.php::getCommonMarkConverter()
+and Plugin/Block/DeepChatFormBlock.php gate on the same class_exists call.
+
+Diagnosis:
+Code is correct. The issue is an environment-level autoloader cache problem.
+Maintainer marcus_johansson already commented (2025-12-23) that ddev has a
+weird autoloader cache and suggested running "ddev restart".
+
+Remaining work:
+- Wait for reporter to confirm ddev restart (or composer dump-autoload) fixes it.
+- If confirmed, close as works-as-designed / support.
+- If not, ask for composer show league/commonmark output and Drupal requirements
+  report to verify the class is really autoloadable.
+
+No code change required. Effort: 1 (awaiting reporter reply).

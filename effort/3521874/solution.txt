@@ -1,0 +1,13 @@
+Issue 3521874: Webp image not supported in AI CKEditor dialogue image uploads.
+
+Root cause:
+- In modules/ai_automators/src/Plugin/AiCKEditor/AiAutomatorsCKEditor.php around line 336-343, the managed_file form element for the image/file input has hardcoded allowed extensions via description "Allowed types: jpg, jpeg, png." and (implicitly via managed_file defaults or field validators) rejects webp.
+- Maintainer (marcus_johansson) comment 16314083 confirms: most providers don't accept webp directly, but the CKEditor automator plugin should accept webp and convert before sending.
+
+Proposed solution:
+1. Add '#upload_validators' => ['FileExtension' => ['extensions' => 'jpg jpeg png webp gif']] to the managed_file element and update description accordingly.
+2. On submit/processing path (saveUploadedFile or where the file is passed to the provider), detect webp MIME and convert to png or jpg using GD/Imagick before sending to the AI provider.
+3. Update inline description label to include webp.
+4. Needs backport to 1.2.x (per tag).
+
+Effort: 2/5. Single file change for extensions whitelist; moderate effort for webp->png conversion helper (may already exist in ai_automators image utilities). No tests exist for this plugin dialogue flow, so a small kernel/functional test would be a nice-to-have but not required.

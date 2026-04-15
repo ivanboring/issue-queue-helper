@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Missing list_builder handler throws an error at /admin/config/ai/agents; maintainers suspect Modeler API is supposed to handle this and moved tracking to ai_agents. Impacts one admin route with a simple fix, workaround available.

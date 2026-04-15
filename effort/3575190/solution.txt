@@ -1,0 +1,17 @@
+Issue 3575190: Only one AI Automator worker queue item is processed per cron execution.
+
+Root cause: AutomatorFieldData QueueWorker annotation sets `cron = {"time" = 1}`, giving Drupal's queue runner a 1-second budget. Any AI call exceeds this, so exactly one item processes per cron run.
+
+Current state: Needs work. Two MRs open (!1252, !1253).
+- jorgik's approach: remove the cron annotation, add a custom hook_cron() that processes up to N items (configurable via ai_automators.settings, default 10, capped at 50 after ajv009's refinements). Adds settings form, config schema, update hook, kernel tests.
+- harivansh (maintainer-leaning) pushed back: prefers keeping Drupal's native queue handling and just raising the cron time budget to a realistic value for AI jobs rather than introducing a custom cron loop.
+- ajv009 added a commit exploring the time-budget alternative, then stepped away.
+- jorgik defends count-based control as more predictable for rate-limited AI providers.
+
+Remaining effort (low, ~2/5):
+1. Maintainer needs to pick a direction: count-based custom hook_cron vs. bumping annotation `time` to e.g. 30-60s.
+2. Whichever path: small code change (one file for the time-budget route; already-written code for the count route just needs polish).
+3. Ensure kernel tests cover the chosen approach.
+4. Possibly a middle ground: raise time budget AND expose a configurable item cap.
+
+The code delta is small; the blocker is architectural consensus, not implementation complexity.

@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request affecting the Field Widget Actions subsystem; no urgency signal in title — default Normal.

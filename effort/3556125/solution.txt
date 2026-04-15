@@ -1,0 +1,24 @@
+Issue 3556125: Truncate long input and output body in AI logs
+
+Scope (feature request, Major, AI Observability):
+- Add configurable max-length setting(s) for input (prompt) and output (output_text)
+  stored by ai_logging, so large requests/responses don't bloat log storage.
+- Optionally log only text-based input/output; for binary, store content size
+  instead of full content.
+
+Touch points in repos/ai/modules/ai_logging:
+- config/install/ai_logging.settings.yml: new keys
+  (e.g. prompt_logging_max_input_length, prompt_logging_max_output_length,
+  prompt_logging_skip_binary).
+- config/schema/ai_logging.schema.yml: schema for new keys.
+- src/Form/AiLogFormSettings.php: admin form fields + validation.
+- src/EventSubscriber/LogPostRequestEventSubscriber.php: apply truncation
+  (mb_substr) on the strings built in logPostRequest() / logPostStream()
+  before $log->set('prompt'|'output_text', ...). Detect non-text input via
+  InputInterface type and replace body with byte length.
+- ai_logging.install: update hook if defaults must propagate.
+- Tests: kernel test to assert truncation + binary handling.
+
+Status: MR !1468 open and ready; implementation is straightforward and
+localized. Remaining work is review feedback, edge cases (streaming append,
+multibyte safety), schema/update hook, and test coverage.

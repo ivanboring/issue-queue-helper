@@ -1,0 +1,1 @@
+3567892 (Needs work): effort=2 — MR 1105 implemented and reviewed; remaining work is product decision (contrib module vs recipe) plus likely repackaging as recipe from existing configs.

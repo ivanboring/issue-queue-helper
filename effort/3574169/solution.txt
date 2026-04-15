@@ -1,0 +1,25 @@
+Issue 3574169: Configure AI content suggestion settings for different entity types.
+
+Feature request to let site admins enable/disable AI content suggestions per
+entity type and per bundle (content types, taxonomies, blocks), instead of
+the current behavior where suggestions auto-apply everywhere.
+
+Status: Needs work. Original MR 1213 was RTBC on 1.2.10, but maintainer fago
+asked on 2026-03-27 to retarget 1.4.x. New MR 1486 was opened 2026-04-13 by
+ahmad khader against 1.4.x-dev; effectively a rebase/port of the prior work.
+
+Scope of the change (MR 1486, ~4 files):
+- ai_content_suggestions.module: form_alter early returns + config lookups to
+  skip entities whose bundle/type is disabled.
+- config/install/ai_content_suggestions.settings.yml: add enabled_content_types,
+  enabled_entity_types, mode (default 'disable').
+- config/schema/ai_content_suggestions.schema.yml: schema for new keys.
+- src/Form/SettingsForm.php: inject EntityTypeManager, add form elements for
+  entity type + bundle selection, new getReferencingEntityTypes() helper,
+  extend submitForm() to persist the values.
+
+Remaining tasks:
+- Verify MR 1486 applies cleanly on 1.4.x and CI passes.
+- Confirm backward compatibility: empty selection defaults to enabled for all.
+- Light review of SettingsForm UX and schema correctness.
+- Re-test on content, taxonomy, and block forms, then move to Needs review/RTBC.

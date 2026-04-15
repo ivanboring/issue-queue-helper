@@ -1,0 +1,19 @@
+Issue 3575689 "How does the provider notify of better models" — Active, Plan, Major.
+
+Discussion summary:
+- marcus_johansson opened: providers set opinionated default models, but models go stale fast. Auto-updating via update hooks is risky (budget pipelines break). Need a standardized notification mechanism for both static provider updates and dynamic providers (e.g. Amazee).
+- dan2k3k4: for amazee.ai, query LiteLLM /models with bearer token, expose metadata (description, cost per token, EOL dates) in the provider settings page.
+- annmarysruthy: keep "never auto-update" policy; expose per-provider "preferred" models per operation type, notify admins when current selection no longer recommended, with a manual one-click update UI.
+- marcus_johansson tagged +sprint candidate.
+- bbruno assigned, made first commit to fork.
+- AI UX meeting notes (bbruno): target persona = less-techy marketer; surface info in AI Dashboard "Status" section under "Default models" accordion, and in default settings page for non-dashboard users; provider detail page for general model info.
+- angela saldaña posted Figma design.
+
+Remaining work:
+- Finalize plan narrative in issue (proposed resolution still a stub).
+- Define provider-side API for "preferred models per operation type" + optional EOL metadata.
+- Implement notification surfacing in AI Dashboard Status section and default settings page.
+- Implement one or two provider implementations (at minimum static list; dynamic for amazee via LiteLLM).
+- Tests + docs.
+
+No MR yet; design + assignee in place; multi-surface UI work but scoped to notifications, not auto-migration. Lean low-mid: effort 3.

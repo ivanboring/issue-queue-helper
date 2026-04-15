@@ -1,0 +1,29 @@
+Feature request: provide a consistent framework in the AI module for flagging
+content (entities and/or fields) as AI generated, with who/when/model/prompt
+metadata, and a report listing all AI-generated content site-wide. Relevant
+for EU AI Act compliance.
+
+Current state: no MR, no code yet. Existing ai_logging module stores AI
+request logs (AiLog entity) but does not attach generation metadata to the
+produced content. Producers like ai_image_alt_text, ai_content_suggestions
+and ai_automators do not mark their outputs as AI generated.
+
+Remaining work (large):
+- Agree on data model: base fields on entities vs a linked metadata entity
+  (likely extending AiLog with an optional reference to the target entity
+  and field name, per svendecabooter's comment 16342345/16342352).
+- Introduce a granularity enum (fully AI, AI + human edited, human +
+  AI enhanced, ...), extensible via plugins or config.
+- Add a service that producers call to tag an entity/field as AI generated
+  with provenance (model, provider, prompt, operation type, user, date).
+- Provide hooks/events so third-party modules can attach metadata without
+  tight coupling.
+- Ship an optional sub-module (toggleable) that exposes the metadata via
+  Views and a management report of all AI-generated content.
+- Integrate producers shipped in the AI ecosystem (alt text, content
+  suggestions, automators, translate) to call the new service.
+- Config UI, permissions, access control, schema, update hooks.
+- Kernel/functional tests for the service, entity/field tagging, and report.
+
+Best approached as a dedicated MR once the data model is settled in the
+issue thread.

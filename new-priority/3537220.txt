@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request to improve UX when a Field Widget Automator is disabled (grey out button). Single-subsystem enhancement with no broad impact.

@@ -1,0 +1,10 @@
+Remaining work on MR !1447 for issue 3582350 (Auto-update default prompt entities):
+
+1. Remove unrelated ImageAltText.php changes (checkIfEmpty, baseShouldSave edit_mode) - they belong in a separate issue.
+2. Verify use of _core.default_config_hash does not conflict with Drupal core's own default config hash management; consider a dedicated key (e.g. third_party_settings or state API) if there is risk of overwrite.
+3. Remove or guard ai_post_update_example_update_prompts() in ai.post_update.php - it will run on every site's next DB update and fail. Move to docs only.
+4. Replace \Drupal::service('ai.prompt_config_updater') in AiPrompt::postSave() with a cleaner pattern if feasible.
+5. Add PHPUnit coverage: (a) unmodified prompt gets updated, (b) customized prompt is preserved and logged.
+6. Tighten batchUpdate() return shape with a docblock or value object.
+
+Leaning low (2/5): core service and entity wiring are done; remaining is cleanup, one verification, and a focused test pair.

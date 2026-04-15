@@ -1,0 +1,28 @@
+Add streaming-aware guardrails with regex start/stop buffering.
+
+1. Define StreamableGuardrailInterface in src/Guardrail/ with methods
+   getStartRegex(), getStopRegex(), and evaluateBuffer(string $buffered):
+   GuardrailResultInterface (pass, suppress, rewrite).
+2. Extend AiGuardrailPluginBase so plugins can opt in by implementing
+   the new interface; keep NonStreamableGuardrailInterface backward
+   compatible.
+3. In StreamedChatMessageIterator (or a new decorator
+   StreamableGuardrailIterator) track per-guardrail state: idle,
+   buffering, matched-stop. On each chunk, append to a rolling window,
+   test unmatched guardrails' start regex, and switch matched ones to
+   buffering mode. While any guardrail is buffering, withhold yields.
+4. When stop regex matches or stream terminates, call evaluateBuffer
+   on the owning guardrail. Release, suppress (emit replacement
+   message), or rewrite before yielding downstream.
+5. Handle overlapping guardrails by prioritising the earliest match and
+   queueing the rest; document ordering via plugin weight.
+6. Update GuardrailsEventSubscriber to wrap the iterator on
+   PostGenerateResponseEvent when streamable guardrails are configured
+   on the guardrail set.
+7. Migrate the existing hardcoded shouldFlush() logic into a built-in
+   StreamableGuardrail so the iterator itself becomes policy free.
+8. Add unit tests for iterator buffering, multi-guardrail conflicts,
+   stream-end flush, and rewrite/suppress paths; add a kernel test
+   covering the event subscriber wiring.
+9. Update docs under modules/ai/docs for guardrail authors and the
+   RegexpGuardrail example.

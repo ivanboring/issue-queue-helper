@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Meta feature: rebuild explorer with tracing, graph view, step debug/replay, progress service, tests integration; needs UX review + child issues.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

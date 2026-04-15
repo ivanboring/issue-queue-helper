@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "MR 253 was closed on 2026-04-14; prior React+RJSF scaffold exists but a working, integrated editor with YAML sync still needs rebuilding.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

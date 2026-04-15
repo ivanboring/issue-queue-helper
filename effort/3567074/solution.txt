@@ -1,0 +1,23 @@
+Issue 3567074 (Active, Major, task): Add backport checks to AI core release process.
+
+Remaining work:
+1. Write a script that, given a release range, iterates over issues tagged
+   "needs backport to 1.1.x", "needs backport to 1.2.x", "needs backport
+   to 1.3.x" and verifies whether the associated commit/MR is present on
+   each target branch (and newer branches when an older branch is set).
+2. Use Drupal.org API to find tagged issues and linked MRs; use git log
+   on the ai repo's 1.1.x / 1.2.x / 1.3.x branches to detect whether each
+   merge commit or cherry-pick landed (match by commit SHA, subject, or
+   issue nid reference).
+3. Output two lists: "already backported -> remove tag" and "not
+   backported -> needs backport action", so the release manager can act.
+4. Test the script against the historical data from #3538642 where known
+   mis-tagged issues exist to validate detection.
+5. Update the AI core release process docs to add the backport-check
+   step, referencing the script and the remove-tag rule.
+6. Open MR, get review from release manager (kristen pol) and land.
+
+No MR exists yet and no code has been written, but the scope is narrow
+(single script + docs change) with clear inputs/outputs, so mid-range
+effort. Main risks: matching cherry-picked commits reliably across
+branches and handling MRs that contain multiple commits.

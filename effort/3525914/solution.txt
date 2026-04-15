@@ -1,0 +1,36 @@
+Remaining work to land this documentation issue (MR !629):
+
+1. Restructure per scott_euser (#16306219): move the detailed
+   step-by-step walkthrough into a separate example/recipe md file
+   and keep the main AI Search page high-level. Remove the
+   chatbot/assistant-specific framing from the main page since
+   AI Search is a broader capability.
+
+2. Resolve the Assistant vs Agent vs RAG Tool confusion raised
+   by eojthebrave (#16319308), marcus.w (#16330842), and heyyo
+   (#16315692). The docs must clearly explain:
+     - Why saving an Assistant auto-creates a same-named Agent
+     - Which side (Assistant form vs Agent RAG tool) is the
+       canonical place to configure RAG, and what happens if
+       both are set
+     - Whether users need to re-save the auto-generated Agent
+       to avoid the tool_settings schema error
+     - How to handle multi-content-type search (one index vs
+       many; Assistant RAG only accepts one index)
+
+3. Add concrete examples for the Agent "Detailed Instructions"
+   field (damienmckenna #16198741), including formatting per
+   content type, multilingual handling, and hiding meta prompts.
+
+4. Clarify Main content / Contextual content / Filterable
+   attributes field choices on the index, with guidance on
+   vector DB selection (Postgres vs Milvus vs Solr use cases).
+
+5. Fix markdown heading hierarchy issues flagged in #16120794
+   and align with current 2.0.x UI (admin paths, ai_agents as
+   separate module, AI Search moving out).
+
+6. Cross-link to related work: #3477973 (Tokenizer), #3552690
+   (Frederick's approach), and the woutersf workshop repo.
+
+7. Final maintainer review and merge.

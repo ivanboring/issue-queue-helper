@@ -1,0 +1,13 @@
+{
+  "name": "issue-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend for browsing Drupal AI module issues",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

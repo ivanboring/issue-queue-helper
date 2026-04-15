@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 958 has working slash-replacement fix; maintainer wants centralized handling but scope is bounded—small refactor plus route tweak.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

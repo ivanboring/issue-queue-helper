@@ -1,0 +1,25 @@
+Solution outline for 3584421:
+
+1. Add src/Service/FunctionCalling/OverridableFunctionCallInterface.php:
+   - extends FunctionCallInterface
+   - declares: public function setContextDefinitionOverride(string $name, ContextDefinitionInterface $definition): void;
+
+2. Update src/Base/FunctionCallBase.php:
+   - implement OverridableFunctionCallInterface.
+   - add protected array $contextDefinitionOverrides = [];
+   - setContextDefinitionOverride() stores by name.
+   - override getContextDefinition($name): return override if set, else parent.
+   - override getContextDefinitions(): merge overrides over parent map.
+
+3. Ensure normalize() and validateContexts() transparently use the overridden definitions
+   (they already call getContextDefinitions()/getContextDefinition(), so no extra work).
+
+4. Test coverage: kernel test that instantiates a function call plugin, sets an override
+   for a property (e.g., tightened constraints or different label), and asserts:
+   - getContextDefinition() returns the override.
+   - normalize() reflects the override in ToolsFunctionInput property.
+   - Other plugin instances of the same id are unaffected (per-instance isolation).
+
+5. Docs: short note in docs/developers/function_call.md about per-instance overrides.
+
+No MR yet. Backwards compatible; no changes to existing callers required.

@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Routing InvalidParameterException makes the Ollama (and similar) provider configuration page unavailable when a model id contains a slash or colon. Breaks a common admin flow with an MR.

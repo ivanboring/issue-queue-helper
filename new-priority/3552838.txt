@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Nice-to-have observability improvement to link AI Logs to originating tasks (e.g., AI Automators); no committed scope or MR, improves a single subsystem.

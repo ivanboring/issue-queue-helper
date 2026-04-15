@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR 848 already applies the exact proposed one-line fix; only reproduction confirmation and re-review remain.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

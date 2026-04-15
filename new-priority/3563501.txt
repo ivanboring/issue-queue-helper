@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Support request to add a system-prompt configuration in AI Automators so AWS Bedrock guardrails can be used; practical feature gap but single-subsystem with workarounds available.

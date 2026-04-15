@@ -1,0 +1,19 @@
+Issue 3552825 - Multiple AI Providers (Critical, Active, Discussion)
+
+Status: Active / Discussion. No MR, no proposed resolution, no patch. Related to #3552834 (Rule based routing) - maintainer unsure if solutions overlap.
+
+Current architecture (repos/ai/src):
+- AiProviderInterface + AiProviderPluginManager treat each provider as a single plugin definition with one configuration set (api key, base URL, etc.) stored in module config.
+- ProviderProxy wraps a provider plugin; AiProviderFormHelper assumes one config per provider.
+- All consumers (AiSetupForm, AiSettingsForm, AiModelSettingsForm, ConfigAction/SetupAiProvider, VerifySetupAi, and every OperationType consumer) select "a provider" by plugin id, not by instance.
+
+What multi-provider-instance requires:
+1. New config entity (or multiple named config objects) representing provider instances, each keyed to a provider plugin + its own credentials/pool/budget.
+2. Rework AiProviderPluginManager (or add InstanceManager) so instances are addressable, loadable, cache-tagged.
+3. Update every form/select that currently picks a provider by plugin id to pick an instance id (Setup, Settings, Model settings, Moderation, Guardrails, Agents, consumer modules: ai_agents, ai_ckeditor, ai_search, ai_translate, etc.).
+4. Update ConfigAction recipes and VerifySetupAi to target instances.
+5. Schema changes, update path, BC shim so existing single-config providers migrate to a default instance.
+6. Likely coordinate with #3552834 (rule-based routing) to avoid divergent designs.
+7. Docs + tests across many submodules.
+
+This is a cross-cutting architectural change touching core provider abstractions and every downstream consumer. Effort: 5 (largest). Remaining work essentially the entire implementation - design isn't even settled yet.

@@ -1,0 +1,12 @@
+Issue 3553353 - Fix Translate Text Explorer form functionality
+
+Status: Needs work (previously RTBC, bumped after rebase)
+MRs: !963 (original), !1333 (current, adds error info)
+
+Remaining work:
+- Fix the PHPCS error surfaced in job 9358348 on MR !1333 after marcus_johansson rebased on 2026-04-14.
+- Re-push, wait for green pipeline, set back to Needs review / RTBC.
+
+Core fix already landed in MR: TranslationGenerator::getResponse() now uses the "tt" prefix instead of "translate_text" when calling generateAiProviderFromFormSubmit(), matching the prefix used in buildForm(). A unit test (TranslationGeneratorTest) covers the operation/prefix contract. MR !1333 additionally improves the "No Translation Generated" error messaging (follow-up to danrod/nikro feedback about uppercase language codes and non-installed languages).
+
+Effort: 1 (trivial phpcs cleanup on an otherwise-approved MR).

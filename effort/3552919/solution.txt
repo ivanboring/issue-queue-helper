@@ -1,0 +1,24 @@
+Remaining work to close issue 3552919 (Remove ProviderProxy, use template method pattern):
+
+1. Finalize scope decision. Marcus agreed Dec 4 that the reflection safety net
+   in the base class is correct, and a base class per operation type is needed.
+   The issue summary must be rewritten before implementation continues.
+2. For each operation type (Chat, Embeddings, TextToImage, TextToSpeech,
+   SpeechToText, ImageToImage, Moderation, plus any plugin-defined types),
+   create a base class or trait that implements the interface and defines:
+   - public typed wrapper (e.g. chat(), textToImage())
+   - protected abstract do{Method} that providers implement
+   - generic dispatchOperation() that fires Pre/Post request events.
+3. Add a reflection-based __call() safety net on AiProviderClientBase so
+   legacy providers and third-party operation plugins still get Pre/Post
+   events without migrating. Detect OutputInterface return type to decide
+   whether to wrap.
+4. Migrate OpenAiBasedProviderClientBase and every first-party provider to
+   the do*() pattern. MR 997 only started this for OpenAI-based providers.
+5. Mark ProviderProxy deprecated in 2.1.x, scheduled for removal in 3.x.
+   Keep @method docblocks for IDE autocompletion during migration.
+6. Fix the failing CI pipelines flagged by gxleano on Nov 11, add unit
+   tests for dispatchOperation and the reflection fallback, and update
+   any existing tests that type-hinted ProviderProxy.
+7. Update docs/upgrade notes, move to Needs review, re-engage harivansh
+   or assign to Marcus/Artem as discussed.

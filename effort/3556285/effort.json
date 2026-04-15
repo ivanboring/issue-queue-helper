@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Small UX fix in Tone.php: detect empty chat provider options and disable/warn. No MR yet; localized change, minimal tests.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

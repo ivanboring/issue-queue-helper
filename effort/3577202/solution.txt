@@ -1,0 +1,15 @@
+Issue 3577202 — [Discuss] Core support for browser providers (Active, Major, plan)
+
+Remaining work is discussion-only. No MR, no patch. The thread already has clear input from several maintainers (svendecabooter, ajv009, fago, marcus_johansson) converging on:
+
+- Keep browser AI support as a contrib provider (ai_provider_browser) for now rather than shipping in AI core.
+- Wait for broader browser support and open models before reconsidering core inclusion.
+- Consider a JS-side AI abstraction (e.g. ai-sdk.dev) on top of Drupal-AI endpoints, with in-browser AI as one option alongside Drupal-AI with fallback, specifically for client-side use cases like CKEditor and chatbot/MCP.
+- Acknowledge tradeoffs: backend gives guardrails/observability/tool calling/context control for free; in-browser is unpredictable on consumer hardware and risks reputational harm if used as a general model.
+
+Remaining tasks:
+1. Summarize the discussion and post a conclusion comment.
+2. Spin off actionable child issues (e.g., a JS AI API layer, CKEditor integration wiring to browser provider with fallback).
+3. Close or postpone this tracker accordingly.
+
+No code changes required in this issue itself. Effort = 1.

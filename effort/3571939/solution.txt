@@ -1,0 +1,25 @@
+Issue 3571939 - Add Focal Point Operation Type, API Explorer and LLM Provider
+
+Current state:
+- Status: active (state file); MR !1163 open as draft.
+- Substantial MR already implements:
+  * FocalPoint operation type (Input/Output/Interface/Grid)
+  * AiFocalPointService orchestration + AiFocalPointRequests + AiCropResult
+  * ChatFocalPointProvider (wraps chat-with-vision providers)
+  * GD and ImageMagick toolkits for grid-based iterative refinement
+  * FocalPointGenerator API Explorer plugin
+  * AiFocalPointSetupForm config UI, routes, menu, services, install hook,
+    6 config YAMLs (prompts + settings)
+
+Remaining work to close:
+1. Finish ImageMagick toolkit (appears truncated in diff).
+2. Write PHPUnit/Kernel tests for operation type, provider, service
+   iterative loop, and API Explorer plugin (none exist yet).
+3. Write documentation (user-facing + developer docs) per issue checklist.
+4. Address error handling/logging gaps (NULL returns lack context).
+5. MR review pass by maintainers; move from draft to needs review,
+   iterate on feedback.
+6. Mark as needs review and request CI run.
+
+Effort: 3/5 (moderate). Bulk of feature work is done; remaining is
+polish + tests + docs + review cycles which is non-trivial but bounded.

@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "New MR 1486 ports previously RTBC'd work to 1.4.x. Scoped to ~4 files in ai_content_suggestions; needs review + minor polish.",
+    "has_mr": true,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

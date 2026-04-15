@@ -1,0 +1,18 @@
+Issue 3567005: Research and draft first mapping Drupal AI vector database layer to Symfony AI Store (Active, Major, task).
+
+Scope: research-only deliverable — a first-pass mapping document between Drupal AI's VDB Provider layer and Symfony AI Store (StoreInterface / ManagedStoreInterface / VectorDocument), plus a rough Drupal-side integration architecture, feasibility/risk notes, and blockers. Explicitly not an implementation task.
+
+Current state: Active, no MR, no patch. Comments so far provide substantive early direction:
+- scott_euser (#16476132): keep Search API indexing; implement ManagedStoreInterface/StoreInterface but keep Drupal's own VDB Provider Interface (ours is richer); consider adopting VectorDocument/Document but reconcile with Search API ItemInterface (likely extend both); real validation comes when reimplementing e.g. Milvus.
+- scott_euser (#16476143): consider whether tokenizer/text-chunking work could move upstream to Symfony AI (text chunking likely too opinionated to upstream).
+- Related issues linked: #3538479 (value objects/interfaces for vector data) and #3485449 (AI Search 2.0.x roadmap).
+- Tagged "AI Product Development".
+
+Remaining work:
+1. Extract VDB responsibilities, providers, extension points from the Drupal AI capabilities doc.
+2. Pull vector/RAG-relevant items from the open-questions doc.
+3. Map Drupal AI VDB concepts to Symfony AI Store APIs (direct equivalents, mismatches needing glue, missing capabilities needing upstream changes).
+4. Draft side-by-side mapping + rough Drupal-side architecture (instantiation/config, provider selection, indexing/retrieval flow, plugin wrapping, provider-specific concerns).
+5. Summarize feasibility, blockers, assumptions, upstream contribution candidates.
+
+Effort: 2/5. Bounded research/writing task with clear deliverable, no code, no MR, and prior-art direction already sketched in comments. Main cost is reading existing docs and writing a structured mapping.

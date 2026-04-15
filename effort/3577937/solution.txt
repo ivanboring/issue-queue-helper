@@ -1,0 +1,23 @@
+Issue 3577937: Create JS form editor for the default information tools
+
+Status: Active (feature request, Major). MR !253 on ai_agents was closed without merge on 2026-04-14 after initial Figma design review and implementation attempt.
+
+Scope:
+- Build React app overlay for the Default Information Tools textarea on the AI Agent form.
+- Flow: "Add Tool" -> autocomplete select tool -> set label/description -> auto-fill parameter keys with optional values -> X to remove.
+- YAML tab/mode for raw editing; two-way sync with interactive widget.
+- Backend unchanged; raw YAML still persisted.
+
+Existing groundwork (from closed MR 253):
+- Vite + React scaffold under ui/default-tools-editor with @rjsf/core + validator-ajv8.
+- ai_agents.libraries.yml library entry and AiAgentForm.php hook exposing available tools via drupalSettings.
+- trash.svg asset.
+
+Remaining work (lean):
+1. Decide whether to reopen MR or restart based on UX feedback that triggered closure.
+2. Finish React UI: tool picker, per-tool parameter form driven by tool schema, add/remove, YAML tab with bidirectional sync.
+3. Wire up to AiAgentForm textarea (serialize to YAML on change, hydrate on load).
+4. Build/compile pipeline + commit built assets or document build step.
+5. Accessibility, basic tests/manual QA steps, docs update at agents/agent_form_parts.
+
+Effort: 3/5 (moderate). Non-trivial React + Drupal form integration with YAML round-trip, but scope is bounded to one form area and prior scaffold/design exist.

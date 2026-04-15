@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "MR only migrates 2 core entity classes; many submodules likely still use annotations. Needs D10-support decision plus broader sweep.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

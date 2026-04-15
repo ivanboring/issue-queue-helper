@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "META tracking ~3300 PHPStan errors across submodules. Several child issues still open (Chatbot, API Explorer, Core postponed). MR minimally reduces errors. Cross-cutting work.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,15 @@
+Issue 3552996 - Expose design system CSS variables in a database field and allow overrides
+
+Scope:
+- Add configuration storage (config entity or state/config) for the design system CSS variable values currently defined in assets/css/ai_global.css.
+- Build an admin form to edit the variables (color, spacing, typography tokens, etc.).
+- At runtime, inject a <style> block or generated CSS asset that sets the :root custom properties, overriding the file-based defaults.
+- Ensure proper cache tags/contexts so changes invalidate page caches and library asset caches.
+- Consider export/import (config sync) and defaults fallback.
+
+Current state:
+- No MR exists.
+- CSS variables live in repos/ai/assets/css/ai_global.css and docs/developers/css_utility_library.md.
+- No existing DB-backed override mechanism.
+
+Estimate: 3/5 remaining. Requires new config schema, form, asset/library integration, and tests. Well-scoped but nontrivial; no prior work to build on.

@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Add two new events (Configured, Uninstalled), centralize dispatch in AiProviderPluginManager/config subscriber; ProviderDisabledEvent already exists as pattern.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

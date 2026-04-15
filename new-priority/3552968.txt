@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Exploratory META issue about AI-driven design migration without filesystem access; no committed scope, no MR, essentially a discussion/plan.

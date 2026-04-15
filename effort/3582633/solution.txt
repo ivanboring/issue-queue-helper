@@ -1,0 +1,16 @@
+Issue 3582633: Document FunctionalJavascript test conventions and add CI check for ungrouped/unrecorded tests
+
+Status: Needs work. MR !1432 exists and is "ready" but maintainer marcus_johansson flagged (2026-04-14) that it contains changes to code that should not be touched.
+
+Scope of issue (small):
+- Add docs under docs/contribute/testing/ explaining @group {issue_number} and $videoRecording = TRUE conventions, how filter-functionaljavascript-tests.sh selects tests per branch.
+- Add a shell script (e.g. scripts/check-functionaljavascript-conventions.sh) that greps FJS test classes for missing @group [0-9]+ and videoRecording = TRUE, wired into .gitlab-ci.yml.
+- Update existing FJS test classes missing issue-number group or video recording flag.
+
+Remaining effort (=2, lean low):
+The real deliverables are already drafted in the MR (docs/contribute/functional_javascript.md, scripts/check-functionaljavascript-conventions.sh, scripts/filter-functionaljavascript-tests.sh, CI step, test annotations). Remaining work is almost entirely cleanup:
+- Strip out the unrelated changes introduced in the MR: AiAdminController + routing/menu reorg, ai_automators image widget changes, mb_substr refactors, MAINTAINERS.txt, config schema operation type additions, ai_settings_schema_test module, AiGuardrailForm validation, library dependency changes, mkdocs observability entry, cspell reorg, BaseClassFunctionalJavascriptTests directory rename (unless strictly needed), etc.
+- Keep only: the docs page, the conventions check script, the filter script (if not already merged elsewhere), the CI job entry, and the minimal @group/$videoRecording edits on existing FJS test classes.
+- Re-run CI, request review.
+
+No architectural decisions pending. Low risk, mechanical trimming of a single contributor's MR.

@@ -1,0 +1,26 @@
+Issue 3528724 - Roadmap 2.0.0 release (Active, Major, plan)
+
+Type: Meta/roadmap tracker for the Drupal AI module 2.0.0 release.
+
+Current state of listed child issues (all resolved):
+- #3528733 Deprecate AiAssistantAction - Closed (outdated)
+- #3528734 Deprecate AiAssistantAction from AI Search - Closed (outdated)
+- #3528735 Remove Stubs from providers and vdb_providers - Closed (duplicate)
+- #3530307 Remove AI Chatbot - Closed (fixed)
+- #3507378 Use HEREDOC style string for AI API Explorer - Fixed
+
+No merge request. No review file.
+
+Remaining work (why effort=3, not 1):
+1. The Features table in the roadmap body is completely empty - new 2.0.0 features still need to be scoped and filed as child issues.
+2. The roadmap explicitly states more deprecation/refactor child issues will be added; the current list is a starter set, not the final one.
+3. 2.0.0 release itself has not shipped - coordination, communication with provider/contrib maintainers, and matching 1.0.0 deprecation-warning tasks still need to happen.
+4. As a long-lived meta tracker on a major version, it will keep accumulating children until 2.0.0 ships.
+
+Recommended next actions:
+- Populate the Features table with concrete 2.0.0 feature child issues.
+- Add additional deprecation/refactor children as they are identified.
+- Ensure each deprecation child has a paired 1.0.0-branch task to add deprecation warnings.
+- Keep issue open until 2.0.0 is tagged.
+
+Effort: 3/5 (remaining). Moderate - the tracker itself requires ongoing curation and release coordination, but individual implementation work lives in (current and future) child issues, not here.

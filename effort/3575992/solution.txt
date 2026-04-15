@@ -1,0 +1,19 @@
+Issue 3575992: Indexing breaks with custom SearchAPI DataSource
+
+Problem
+-------
+AiVdbProviderClientBase::isMultiple() (and related ai_search code) assume every SearchAPI DataSource is an entity:{type} ContentEntity. When a custom, non-ContentEntity DataSource is used, EntityFieldManager::getFieldStorageDefinitions($entity_type) throws PluginNotFoundException because the parsed datasource fragment is not a valid entity type id.
+
+Solution (already implemented on MR !1321)
+------------------------------------------
+- Replace string-splitting of datasource IDs with explicit instanceof ContentEntity guards before calling entity/field APIs.
+- In isMultiple() in src/Base/AiVdbProviderClientBase.php, only attempt getFieldStorageDefinitions() when the datasource plugin is a ContentEntity; otherwise fall back to $field->getDataDefinition()->isList().
+- In ai_search AiSearchIndexFieldsForm, EmbeddingBase, and SearchApiAiSearchBackend, iterate getDatasourceIds() plus '_general' directly, use Utility::splitPropertyPath() instead of explode(':', ...), and gate access checks with str_starts_with($id, 'entity:').
+
+Remaining work
+--------------
+- Address reviewer (abhisekmazumdar) inline comments on MRs 1248/1321.
+- Ensure tests / kernel tests cover a non-ContentEntity datasource path (or at least add a defensive unit test for isMultiple()).
+- Re-request review and merge MR !1321 (close !1248 as superseded).
+
+Effort: 2/5 — direction approved, only polish + inline-comment fixes left.

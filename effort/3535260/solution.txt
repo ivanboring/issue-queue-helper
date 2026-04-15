@@ -1,0 +1,18 @@
+Solution path for 3535260 - Provide AI usage reports in Drupal admin panel
+
+Current state:
+- MR !826 (ready) implements AI Usage Reports as a submodule (ai_observability_views) depending on the ai_observability module already merged via #3533109.
+- View was reworked (comment 16303596) to extract log data with filters.
+- 46 commits + rebases through Jan-Feb 2026; tagged Vienna2025, AI Initiative Sprint, AI Product Development, Release blocker.
+
+Remaining work:
+1. Resolve logger dependency decision: Logger DB (alpha, maintained by murz) vs Monolog. murz authored detailed defense (comment 16491993) but consensus still pending. Blocks release since Logger DB is alpha-stage.
+   - Option A: Push Logger/Logger DB to stable (murz open to review) and keep as dependency.
+   - Option B: Switch to monolog handler or custom light storage.
+2. Address jibran's NW feedback (comment 16463718):
+   - Investigate/fix Canvas AI front-end theme error reproduced locally (likely separate issue).
+   - Add severity icons (Drupal messages style) instead of plain text.
+   - Optionally link log message in addition to timestamp.
+3. Final testing pass, re-request review, move to RTBC.
+
+Effort = 2: code is largely done; remaining work is decision-making + small UI polish + one bug triage. Not 1 because the logger decision is contentious and could force a rewrite of storage layer.

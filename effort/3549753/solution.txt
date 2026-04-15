@@ -1,0 +1,34 @@
+Add a new base configuration option (e.g. exclude_empty_contexts) to the
+embedding strategy plugin base so every maintained strategy inherits it.
+
+Expose the option in the embedding strategy configuration form under the
+AI Search index embeddings settings, with a checkbox and help text.
+
+Default the option to FALSE on the 1.x branch to preserve backward
+compatibility for existing indexes that already have embeddings.
+
+For the 2.x branch, default the option to TRUE so new installs get the
+optimization automatically, and document the upgrade note.
+
+Update the config schema in search_api_ai_search.backend.schema.yml to
+declare the new boolean, and add hook_update_N to set the default.
+
+In EmbeddingBase::getChunks (and ContextualEmbeddingStrategy / AveragePool
+variants), when building context lines, skip any field whose rendered
+value is empty or whitespace-only when the option is enabled.
+
+Ensure the skip happens before chunking so empty contexts do not produce
+standalone chunks or inflate chunk counts with useless padding.
+
+Add unit or kernel test coverage: one fixture node with several empty
+fields indexed with the option disabled (chunks include empties) and
+enabled (chunks exclude empties), asserting chunk counts.
+
+Verify interplay with contextual_content_max_percentage so empty skips
+do not break percentage-based truncation logic.
+
+Update developer docs (docs/developers/recipes.md or similar) to note
+the new option and its performance benefit.
+
+Run phpcs, phpstan, and the ai_search test suite in ddev; open an MR
+against 1.x with a backport-ready patch for 2.x.

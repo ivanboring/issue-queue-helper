@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Single queue worker; refactor catch blocks to mark failed then rethrow so custom processors handle exceptions. Small, localized change.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: UI text/microcopy inconsistencies in the CKEditor assistant plugin; user-visible polish but not blocking primary feature usage.

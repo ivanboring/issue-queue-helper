@@ -1,0 +1,20 @@
+Issue 3494192: Allow more complex provider setup in test
+Status: Active (Major, task)
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/338 (ready)
+
+Current state:
+- tests/src/AiLlm/AiProviderTestBase.php exists with getProvider() that enables modules via auth['_modules'] and sets API key only.
+- A TODO on line 58 explicitly references this issue for adding a provider test setup callback.
+- MR 338 introduced the framework (~230 LOC, 5 new files) but does not yet implement the complex setup attribute.
+
+Remaining work:
+1. Create a new PHP attribute class (e.g. AiProviderTestSetup) accepting optional:
+   - modules[] to enable
+   - entity schema to install (installEntitySchema)
+   - config to install (installConfig)
+   - a callback receiving ($auth, $provider_id, $model, $container) for bespoke setup (e.g. Azure, AWS Bedrock).
+2. In AiProviderTestBase::getProvider(), after resolving auth/modules and before createInstance, read attributes from the calling test class/method and apply: enableModules, installEntitySchema, installConfig, invoke callback.
+3. Remove the TODO.
+4. Add a simple unit/kernel test or docblock example showing usage.
+
+Scale: effort=2 remaining. MR exists, scope is narrow and well-defined, mostly touching a single test base class and adding a small attribute class.

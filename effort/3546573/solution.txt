@@ -1,0 +1,19 @@
+Issue 3546573 — Add normalization for getting reasoning text
+
+Status: Needs work
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1215
+
+Remaining work:
+- Address abhisekmazumdar's inline feedback: rename the $text parameter in the streamed iterator/createStreamedChatMessage path because it collides with an existing constructor parameter. Suggested name: $chunk or $reasoning_chunk.
+- Apply any other small inline nits from the same review.
+- Re-request review after push.
+
+Scope already completed in the MR:
+- reasoningTexts array + getter/setter on ChatMessage and StreamedChatMessage.
+- StreamedChatMessageIterator accumulates reasoning chunks and consolidates into the final ChatMessage.
+- Interfaces updated.
+- ChatGenerator explorer renders reasoning in <pre> blocks (streaming + non-streaming).
+- Dev docs added; YAML fixtures and EchoProvider updated.
+- Functionally tested end-to-end with Huggingface Qwen by both author and reviewer (abhisekmazumdar).
+
+Effort: 1/5. Work is essentially done; only a rename and minor polish remain. Marcus also noted the feature freeze for 1.3.x means this is no longer high priority.

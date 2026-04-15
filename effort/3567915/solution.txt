@@ -1,0 +1,29 @@
+Issue 3567915 (Active, Major, feature request): Create a Grafana Dashboard
+template representing AI usage for the Drupal AI module.
+
+Remaining work:
+1. Confirm/document the AI Observability log schema (fields, labels) emitted
+   to Loki or similar backends (tokens, user, provider, model, cache hit,
+   cost, timestamps).
+2. If needed, ensure the AI Observability logger emits structured fields
+   suitable for Grafana/Loki queries (labels vs. JSON payload).
+3. Design dashboard panels mirroring the AI Usage Reports module:
+   - token usage per day
+   - token usage per user
+   - token usage per provider/model
+   - cached token percentage
+   - request volume and error rate
+   - estimated cost trend
+4. Build the Grafana dashboard JSON template with variables (datasource,
+   time range, provider, user) and sensible defaults.
+5. Validate against a test Loki datasource with real AI log output.
+6. Write README / docs page describing import steps and required log
+   pipeline configuration.
+7. Publish the dashboard to https://grafana.com/grafana/dashboards/ and
+   link from the AI module documentation.
+8. Post the dashboard JSON and screenshots to the issue, open an MR adding
+   the template (e.g., under modules/ai_logging/grafana/) and docs.
+
+No MR exists yet and only the initial report is filed, so all steps above
+are still open; complexity is moderate (dashboard authoring + minor schema
+alignment), hence effort 3/5.

@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Discussion-only issue to decide Drupal core version target for AI 2.0; no code work here, decision unblocks other refactor issues.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

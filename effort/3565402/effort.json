@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Release tagging task; no code changes. Blocked on AI 2.x readiness but actual tag action is trivial once unblocked.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Small 2-file MR exists; needs gating for tool-call agents plus streaming test coverage. Localized change, design concern is narrow.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

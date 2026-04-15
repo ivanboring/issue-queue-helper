@@ -1,0 +1,8 @@
+Create a new Markdown documentation page for the OpenAI provider under the AI module's docs (providers section, alongside the existing matris page). Follow the template defined in the issue:
+
+- Summary (h2): 2-3 sentence overview of what OpenAI provider offers and why to choose it (broad model coverage, chat/embeddings/image/audio, widely used baseline).
+- Description (h2): longer notes on supported models, operation types (chat, embeddings, moderation, TTS, STT, image gen), and notable capabilities/limitations.
+- Installation (h2): short steps - enable provider_openai submodule, obtain API key at platform.openai.com, configure at /admin/config/ai/providers/openai, optionally set org/project IDs.
+- More Information (h2): links to https://openai.com, https://platform.openai.com, https://openai.com/api/pricing/, registration page, API docs.
+
+All section headings use h2. Do not commit any logo into the repo; hand off to a maintainer for wiki upload. Add the new page to mkdocs nav. Since this is the first provider page, keep the structure clean so it can be copy-templated for other providers (Anthropic, Gemini, Vertex, etc.). No code changes required.

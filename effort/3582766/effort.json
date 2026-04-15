@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Skill doc + verify script exists; needs-work fixes are template genericization, doc link consistency, toArray serialization note, and minor edge cases.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

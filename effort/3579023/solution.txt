@@ -1,0 +1,25 @@
+Issue 3579023: Adjust .ai-icon class in shared UI library
+
+Problem:
+In repos/ai/assets/css/ai_global.css (line 184-192), the .ai-icon base class sets
+`background-size: 100%` combined with fixed square width/height. When applied to
+non-square icons (e.g. .ai-icon--file), this causes visual overflow / distortion.
+The .ai-icon class is currently missing from some usages; when added, it breaks
+the file icon.
+
+Fix:
+Change `background-size: 100%;` to `background-size: contain;` in the .ai-icon rule
+(ai_global.css line 191). `contain` preserves aspect ratio and fits within the
+square bounding box, which works for both square and non-square SVGs.
+
+Validation steps:
+1. Grep all usages of .ai-icon, .ai-icon--provider/model/external/settings/
+   supported/not-supported/warning/option/arrow-left-up/cloud-arrow-down/file
+   across the ai module and ai_context dependency.
+2. Load admin pages that render these icons (provider/model listings, settings,
+   pills) and confirm sizing unchanged for the square icons and corrected for
+   .ai-icon--file.
+3. Update docs/developers/css_utility_library.md if it documents the sizing
+   behavior.
+
+Remaining effort: 1 (trivial CSS tweak + manual visual check; no MR exists yet).

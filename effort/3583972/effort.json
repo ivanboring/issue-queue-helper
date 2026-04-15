@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Follow-up to add inline messages + config links when no provider or automator exists; small changes in automator form base and FWA form.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

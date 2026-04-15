@@ -1,0 +1,3 @@
+Minor
+Current: Critical
+Reason: Adds a unit test for a utility method; test infrastructure/dev tooling task per rubric, definitely not critical.

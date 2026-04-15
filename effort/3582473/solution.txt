@@ -1,0 +1,22 @@
+Remaining work for #3582473 (Tool Explorer dark theme with Gin):
+
+1. Clean up MR !1446 by removing unrelated changes to
+   modules/ai_automators/src/PluginBaseClasses/ImageAltText.php. Those
+   belong to a different issue (#3580767 about UTF-8 string functions)
+   and were flagged by the maintainer in comment #16549367.
+
+2. Keep only the CSS changes in assets/css/ai_tools_library_item.css:
+   - Hardcoded colors replaced with var(--gin-*, fallback) chains
+   - html.gin--dark-mode selector for icon stroke in dark mode
+   - File-level comment documenting Claro / Gin light / Gin dark
+     fallback chain
+
+3. Optional nice-to-haves (not blockers):
+   - Add after-screenshots for Claro, Gin light, and Gin dark modes
+     to the issue to confirm the visual fix.
+   - Sanity-check that the Gin variable names used match the current
+     Gin theme (--gin-bg-layer, --gin-bg-layer2, --gin-border-color,
+     --gin-color-primary-hover, --gin-color-focus).
+
+No code architecture or functional changes required. Effort is almost
+entirely git hygiene: drop the unrelated commit/hunks and re-push.

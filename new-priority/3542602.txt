@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Useful extension to the entity reference automator type to match existing entities rather than always creating new. Single-subsystem enhancement with an open MR.

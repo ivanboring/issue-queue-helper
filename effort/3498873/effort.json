@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Unify permissions: drop 'access deepchat api' or bind to assistant access; update routing, perms, upgrade path, docs, tests.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

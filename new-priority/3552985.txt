@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request to add a Drush command for generating component metadata via AI; useful utility but scoped to design system tooling, no MR.

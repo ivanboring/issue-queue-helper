@@ -1,0 +1,18 @@
+Issue 3583958: Add ai_budget_control to ecosystem / related modules list.
+
+Scope: Pure documentation task. No code changes required.
+
+Remaining work:
+1. Maintainer reviews MR !1483 opened by shubham.prakash.
+2. Verify the MR adds a link to https://www.drupal.org/project/ai_budget_control
+   in the appropriate "Ecosystem" / "Related modules" section of README.md.
+3. Ensure the entry includes a short description mentioning API cost control
+   (hard limits + Flood API quotas) so users understand why to install it.
+4. Confirm alphabetical or logical ordering with other ecosystem modules.
+5. Check that no unrelated files are touched in the MR.
+6. Update the drupal.org project page ecosystem section separately (maintainer
+   action outside the repo).
+7. Merge MR and mark issue Fixed.
+
+Risk: very low. One-line-ish doc addition. Status should move from Active to
+Needs Review once the MR is flagged for review.

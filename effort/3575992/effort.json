@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR ready, reviewer tested and approved direction; only inline MR comments remain before merge. Scope is narrow: instanceof ContentEntity guards across ~4 files.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

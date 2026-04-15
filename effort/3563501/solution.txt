@@ -1,0 +1,30 @@
+Issue 3563501: Set system prompt for AI Automators (Active, Major, support request)
+
+Current state:
+- Reporter (adam-delaney) wanted to configure a system prompt on AI Automators so AWS
+  Bedrock guardrails pass. AI Automators currently hardcode everything as user input
+  via runRawChatMessage(), with no system prompt knob exposed in the UI.
+- marcus_johansson explained the historical reason (lowest-common-denominator model
+  support in 1.x: no system prompt, pseudo-JSON instead of structured output, no
+  function calling). Suggested pre-request event as a 1.x workaround, full move to
+  system prompt + structured output for 2.0.0.
+- adam-delaney and jaydub found the PreGenerateResponseEvent path does not actually
+  propagate setSystemPrompt() because ProviderProxy copies the system role from the
+  plugin onto the ChatInput before the event fires. jaydub documented a working
+  workaround: subclass SimpleTextChat and call $provider->setChatSystemRole() inside
+  runRawChatMessage() before invoking chat().
+
+Remaining work:
+1. (Minimal) Document the subclass workaround in the Automators developer docs and
+   close as fixed/works-as-designed for 1.x. ~0.5 day.
+2. (Recommended for 2.0.0) Add a "System prompt" textarea to the automator config
+   form in RuleBase, change runRawChatMessage signature to accept/forward a system
+   prompt, and have each PluginBaseClass call setSystemPrompt() on ChatInput (or
+   setChatSystemRole on the provider). Update SimpleTextChat, TextToJsonField,
+   Address, LlmModerationState, and any other plugins that build ChatInput. Add a
+   test in ai_automators covering system-prompt propagation. ~1-2 days.
+3. Optionally move ProviderProxy's temporary system-role sync to run after the
+   PreGenerateResponseEvent so event subscribers can set the prompt too.
+
+No MR exists. Effort 2: small feature, localized to ai_automators with one touch in
+core ProviderProxy; scope is clear and reporter already has a workaround.

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1078 ready with ~166 LOC Vision tool plugin; minor refinements (Document Loader API consideration, schema alignment, tests) remain.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

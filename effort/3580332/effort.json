@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Two shell_exec calls in VideoToText.php; wrap with function_exists check or use Symfony ExecutableFinder. Small, localized fix; no MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+Issue 3577050 — Generalize behaviour of FWA with Automators
+
+Status: Active, MR !1283 in draft by a.dmitriiev.
+
+Current progress:
+- AutomatorBaseAction refactored to centralize submit/AJAX handler logic.
+- New setFormInput() + transformFormInput() pattern introduced so plugins only map field-type properties.
+- ~10 plugins migrated: Address, AutoCompleteTagsTaxonomy, AutoCompleteTaxonomy, Boolean, ClassificationOptionsSelect, FaqField, ImageAltText, ImageFilename, TextToImage (plus base).
+
+Remaining work:
+- Migrate the other ~17 FWA plugins in modules/ai_automators/src/Plugin/FieldWidgetAction/ (Chart, Email, File, Json, ListFloat/Integer/String, LlmLinkLinkDefault, LlmNumberNumberDefault, Metatag, ModerationState, OfficeHours, SummaryTextareaWithSummary, Telephone, Text, TextToAudioMediaLibrary, TextToImageMediaLibrary, etc.).
+- Verify multivalue field handling works across all field types.
+- Manual/functional testing against 3rd-party field modules (address, office_hours, metatag).
+- Code review and MR move from draft to needs review.
+
+Risk: mostly mechanical but each plugin needs hands-on verification with real field data; pattern is set so not architecturally hard. Lean low-to-mid effort.

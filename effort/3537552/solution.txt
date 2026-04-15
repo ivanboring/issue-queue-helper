@@ -1,0 +1,55 @@
+Issue 3537552 - Form the data structure for AI events with main and optional fields
+Status: Active | Priority: Major | Component: AI Logging | Version: 1.2.x-dev
+No MR exists.
+
+Remaining effort: 4 / 5
+
+What exists today:
+- src/Event/AiProviderRequestBaseEvent.php and AiProviderResponseBaseEvent.php already
+  expose provider id, operation type, model, configuration, debug data, providerRequestId,
+  providerRequestParentId, input and output.
+- src/Dto/TokenUsageDto.php already covers input/output/total/cached/reasoning tokens.
+- PostGenerateResponseEvent, PreGenerateResponseEvent, PostStreamingResponseEvent emit
+  these today; logs already contain the full payload shown in comment #16206846.
+- \Drupal::service('ai.provider')->getOperationTypes() provides the vocabulary of
+  operation types with readable labels.
+
+What the issue still asks for:
+1. Finalize the canonical field list (required vs optional vs nice-to-have), including
+   decisions on:
+     - vocabulary for operationType (reuse getOperationTypes()).
+     - reasoning tokens, cached tokens (already in TokenUsageDto).
+     - rate-limit fields (depends on #3548451).
+     - which fields belong to "Minimal / Average / Detailed / Full / Debug" bundles
+       proposed by murz in #16206846.
+2. Introduce a formal interface (e.g. AiEventDataInterface) and a shared base/DTO that
+   all AI events implement, so logging/tracing/metrics/reports can rely on a single
+   contract instead of reading event-specific getters.
+3. Refactor existing events (PreGenerate, PostGenerate, PostStreaming, ProviderDisabled,
+   plus embeddings/image/audio/etc. operation events) to expose the canonical DTO.
+4. Provide normalized converters from each major provider's raw request/response into
+   the canonical structure. ProviderProxy and OpenAiBasedProviderClientBase are the
+   natural hook points; provider modules (OpenAI, Anthropic, Gemini, Bedrock, Ollama,
+   HuggingFace, Mistral, ...) each need a small mapper.
+5. Document in the AI provider developer docs that every provider MUST ship a converter
+   producing this structured data, and update the logging subsystem to consume the DTO
+   instead of serializing the raw event payload.
+6. Tests: unit tests for the DTO/interface and for at least the core provider converter,
+   kernel tests that the events expose the normalized data.
+
+Why 4 and not 5:
+- The base classes, TokenUsageDto, operation-type vocabulary, and the event plumbing
+  are already in place, so this is not a green-field build.
+Why 4 and not 3:
+- Requires API-level design consensus with maintainers, touches the observability
+  pipeline end-to-end (events -> logs -> traces -> metrics -> reporting UI), and needs
+  per-provider converter work across many provider modules plus developer docs.
+- Blocked in part on #3548451 for rate-limit normalization.
+
+Suggested execution order:
+  a. Nail the final field list and bundle definitions in the issue (comment + update body).
+  b. Land AiEventDataInterface + AiEventData DTO and wire it into the base event classes
+     (backwards compatible getters).
+  c. Add a default converter in ProviderProxy / OpenAiBasedProviderClientBase.
+  d. Open follow-up issues per provider module for their converter.
+  e. Update logger to consume the DTO; update docs.

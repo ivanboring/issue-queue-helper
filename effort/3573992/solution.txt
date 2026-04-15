@@ -1,0 +1,12 @@
+Concurrent requests on the same user's assistant thread (e.g. streaming + rapid UI interaction) can leave a semaphore held for `tempstore.private.ai_assistant_api`, so later set()/delete() calls throw TempStoreException and the chatbot silently stops working.
+
+Proposed fix in modules/ai_assistant_api/src/AiAssistantApiRunner.php:
+- Wrap getTempStore()->set()/delete() calls (lines ~259-269, 551, 570, 602, 620, 649, 656, 684) with try/catch on Drupal\Core\TempStore\TempStoreException.
+- On failure, log a warning via the AI logger and continue/skip rather than bubble up a fatal that kills the assistant.
+- For the historical thread cleanup loop (line 269 deleting assistant_thread_{uid}_{i-5}), the exception should be swallowed entirely - stale locks there are harmless.
+- For current-thread set()/delete(), log and surface a user-friendly "please retry" rather than an uncaught exception.
+- Optionally add a hook_cron or drush command to purge stale semaphores/key_value_expire rows matching assistant_thread (matches the manual SQL the reporter ran).
+
+Tests: add a unit/kernel test that simulates a held lock (lock backend returning FALSE) and asserts set()/delete() do not throw and a log entry is written.
+
+Effort: ~2. Small, localized code change; the reporter already identified root cause and workaround. No MR exists yet.

@@ -1,0 +1,25 @@
+Remaining work to complete #3556146 "Add ChatConsumer for Agents":
+
+1. Land the dependency issue #3492940 (Add ChatProcessor) first, since
+   a ChatConsumer builds on the ChatProcessor contract. Until that API
+   is stable this issue is effectively blocked.
+2. Resolve open design questions called out in the issue:
+   - Single-agent per chatbot (1:1 parity with current AI Assistant
+     behavior) vs. multi-thread support where the user picks an agent.
+   - Where chat history is owned (ChatConsumer vs. ChatProcessor vs.
+     a separate history store) and how to expose Allow History.
+   - Whether Specific Error Messages live on the consumer or are
+     inherited from the agent/assistant layer.
+3. Implement a new ChatConsumer plugin in ai_agents (branch
+   chatconsumertest already scaffolds this) exposing a config form
+   with: Agent selector, Allow History toggle, Specific Error
+   Messages, and any thread-mode setting decided in step 2.
+4. Wire the consumer into the existing chatbot UI so it can be chosen
+   instead of an AI Assistant, and migrate the AI Assistant defaults
+   (system prompt handling, error fallback) onto the consumer form.
+5. Add a kernel/functional test covering form save, plugin discovery,
+   and a round-trip chat through the agent via ChatProcessor.
+6. Update ai_agents documentation and changelog to describe the new
+   consumer and its relationship to the deprecated AI Assistant layer.
+7. Open the MR against ai_agents, link both issues, and coordinate
+   with the core-agents move so the consumer ships alongside it.

@@ -1,0 +1,11 @@
+Deliverable is a first-draft mapping document (not code):
+
+1. Extract abstraction-layer responsibilities and extension points from the existing Drupal AI capabilities doc (providers, operation types, plugin points, config/keys, model selection).
+2. Cross-reference the open-questions/unknowns doc and mark items tied to the abstraction layer.
+3. Study Symfony AI Platform APIs (Platform, Bridge factories, Message/MessageBag, tool calling, streaming) and build a side-by-side concept map to Drupal AI equivalents.
+4. Classify each mapping: direct adapter, glue-code mismatch, or missing upstream capability.
+5. Sketch a Drupal-side integration architecture: where Platform is instantiated/configured, how Drupal key + provider config flows into Symfony, how existing plugin points wrap Platform without breaking contrib.
+6. Summarize blockers, assumptions, and likely upstream Symfony AI contributions.
+7. Post the draft as an issue comment or linked doc; keep at rough-plan granularity suitable to seed the prototype phase.
+
+Scope is exploratory; no MR, no tests. harivansh has signaled they are working on it. Effort is a few focused days of reading and writing, not implementation.

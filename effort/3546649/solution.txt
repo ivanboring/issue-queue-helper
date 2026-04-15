@@ -1,0 +1,18 @@
+Issue 3546649: Add normalization for required tools (ChatInput tool_choice).
+Status: Active, Major, 2.0.x-dev, has MR !912 (ready).
+
+MR summary (from diff):
+- New ToolChoiceInterface and ToolChoice class under src/OperationType/Chat/ToolChoice/.
+- Factory helpers: auto(), none(), required(), function(name); mode + allowed tools with validation.
+- ChatInput gains getToolChoice / setToolChoice / removeToolChoice, fluent setters returning $this.
+- OpenAiBasedProviderClientBase updated to forward tool_choice into payload.
+- toArray / fromArray serialization extended (chat_strict_schema branch must also cover tool_choice).
+- No automated tests included in diff.
+
+Remaining work (small):
+1. Add unit/kernel tests for ToolChoice (modes, invalid mode, allowed tools, toArray).
+2. Add ChatInput test covering set/get/removeToolChoice and fromArray round-trip.
+3. Verify wiring in non-OpenAI-compatible providers (Anthropic any/tool, Ollama, Groq) or document as follow-ups.
+4. Ensure toArray/fromArray include tool_choice key for serialization safety.
+5. Add change record / docs page entry describing ToolChoice usage.
+6. Address maintainer review nits (naming, chainable signatures) if requested.

@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Single-line CSS selector addition in field_widget.css; fix is specified verbatim in issue. No MR yet; trivial to patch.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,38 @@
+Solution outline for issue 3540491 — "Allow for manual override for new models from provider APIs in AI module settings"
+
+Problem
+-------
+Model select widgets across AI module settings forms are restricted to a hardcoded/provider-advertised list (getConfiguredModels). When a provider releases a new model (e.g. gpt-5, Grok3), users must wait for the provider submodule to update before they can select it. Every AI provider submodule is affected.
+
+Proposed approach
+-----------------
+1. Central form change
+   - Modify src/Service/AiProviderFormHelper.php (the generateModelsFormPart / related helpers around lines 119, 170, 507) to:
+     * Add a synthetic option "__custom__" labelled "Use a custom / manual model ID" to the #options array built from $llmInstance->getConfiguredModels($operation_type).
+     * Add a sibling textfield "custom_model_id" with #states visibility conditional on the select value being "__custom__".
+     * On submit, if "__custom__" is selected, persist the textfield value as the effective model_id; otherwise persist the select value.
+   - Do the same in src/Element/AiProviderConfiguration.php and src/OperationType/GenericType/AbstractModelFormBase.php so every call site (chat, embeddings, TTS, moderation, translate, search, content suggestions, CKEditor, etc.) inherits the override automatically.
+
+2. Runtime tolerance in providers
+   - Ensure AiProviderClientBase and each provider proxy (ProviderProxy.php) do not hard-fail when the configured model_id isn't in getConfiguredModels(). Add a helper isKnownModel() with a soft warning + pass the raw string to the provider SDK.
+   - Some providers currently validate model_id against the configured list; relax this to allow override while logging a debug message.
+
+3. Config schema
+   - Update config/schema/*.schema.yml entries that list model fields so the override textfield value (arbitrary string) is accepted where needed, and default_models config can carry an ad-hoc model_id.
+
+4. UX guard-rails
+   - Add form description warning that custom models are unsupported and may fail / cost money.
+   - Optionally: after submit, attempt a lightweight validation call (e.g. list models API) to confirm the ID exists on the provider; if not, show a warning but still save.
+
+5. Tests
+   - Kernel/Functional test: set a provider to a custom model ID, assert it is persisted and round-trips through AiProviderFormHelper.
+   - Unit test for new helper on AiProviderFormHelper (custom option is appended, textfield value is returned when chosen).
+
+6. Documentation
+   - docs/ update under providers explaining the override option and the risk.
+
+Scope estimate
+--------------
+Medium. The change is localized to a small number of central helpers and element classes, and propagates everywhere via those. The trickier parts are (a) making every provider tolerate an unknown model string cleanly, and (b) updating config schema + tests. No MR exists; current assignee (abhisekmazumdar) just picked it up on 2026-04-13.
+
+Effort: 3/5 remaining.

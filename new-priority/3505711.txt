@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request to ingest media entity image fields into CKEditor Automators; useful but narrow enhancement with workaround (direct image field).

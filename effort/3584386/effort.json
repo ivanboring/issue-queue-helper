@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Discussion/plan issue, no MR. Needs maintainer decision between kernel test trait vs custom PHPStan rule, then implementation and CI wiring.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

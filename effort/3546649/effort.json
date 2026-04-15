@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR !912 implements ToolChoice + ChatInput wiring for OpenAI; remaining: tests, other provider wiring (Anthropic/Ollama/Groq), review polish.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

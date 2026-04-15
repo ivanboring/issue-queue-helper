@@ -1,0 +1,14 @@
+Fix: Add the missing selector for field--type-string-long with .field-widget-action-widget-button to the on-focus un-hide rule.
+
+File: modules/ai_content_suggestions/css/field_widget.css (lines 92-98)
+
+Current rule un-hides .field-widget-action-widget-button for field--type-string and field--type-text-long, but for field--type-string-long it only targets the legacy .ai-content-suggestions.button class. The field_widget_actions module renders the button with class .field-widget-action-widget-button, so on a string_long textarea (e.g. a teaser field) with display_on_focus enabled, the button stays hidden.
+
+Add this selector to the comma-separated list:
+  .field--type-string-long.ai-content-suggestions--on-focus:has(textarea:focus) .field-widget-action-widget-button
+
+Why: parity with the other field types; trivial CSS oversight.
+
+Tests/docs: No automated tests for CSS in this module. Manual verification per reproduction steps (string_long textarea field with prompt_content_suggestion widget action, display_on_focus=true) should suffice. Optionally evaluate if legacy .ai-content-suggestions.button selectors can be removed (remaining task 1 in issue), but that is a follow-up cleanup and out of scope for the fix.
+
+MR status: No merge request exists yet. Issue is Active (Minor). Reporter (jjchinquist) indicated intent to submit a patch.

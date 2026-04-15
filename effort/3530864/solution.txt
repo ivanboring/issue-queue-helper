@@ -1,0 +1,30 @@
+Issue 3530864: Support multiple chatbots on a page
+
+Problem
+Placing multiple AI DeepChat blocks on one page causes them to share
+message history, because the thread key (session storage) and the
+chat HTML element id are not scoped per block. Code evidence:
+- DeepChatFormBlock::build() sets drupalSettings['ai_deepchat'][...]
+  as a single global bucket, not keyed per block instance.
+- getDeepChatParameters() hardcodes $deepchat['id'] = 'chat-element'.
+- aiAssistantRunner->getThreadsKey() returns one key per assistant,
+  not per block placement.
+- DeepChatApi::api() honours a thread_id from the payload, so the
+  server side already supports multiple threads.
+
+Proposed remaining work
+1. Generate a unique block/instance id (plugin id + uuid) and use it
+   for the DeepChat DOM id, CSS targeting, and drupalSettings bucket
+   (drupalSettings.ai_deepchat[instanceId]).
+2. Derive a per-instance thread key (assistant_id + instance_id) and
+   pass it as thread_id in connect.additionalBodyProps and to
+   AiAssistantApiRunner->setThreadsKey() for history fetches.
+3. Update the deepchat JS library to iterate per-instance settings
+   and initialise each chat-element independently.
+4. Maintainer (marcus_johansson) wants a Slack-style single-pane UI
+   with multiple selectable assistants for 2.0 — design and add a
+   new block/mode that reuses the per-thread plumbing above.
+5. Tests: kernel/functional coverage for two blocks on one page,
+   verifying independent histories and reset behaviour; update
+   ResetSession to scope by instance id.
+6. Docs + upgrade note for existing single-block sites.

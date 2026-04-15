@@ -1,0 +1,22 @@
+Issue 3552985: AI Generated Component Metadata with Drush (Active, Major, task)
+
+Scope (remaining):
+- Add a Drush command that generates component metadata via AI for SDC / Canvas design-system components.
+- Behavior branches:
+  1. If a metadata JSON file exists, pull title + description into the "basic" slot and fill the rest.
+  2. If an example template (e.g. accordion) exists in the metadata scheme, use it as the base and fill in.
+  3. Otherwise, generate the full metadata document from the schema.
+- Integrate with the component metadata schema introduced by Canvas issue #3545816 (blocker, still Needs work).
+
+Unknowns / risks:
+- Comment #16335654 suggests reframing as an in-Drupal AI Agent action (using AI Drush agents) instead of a standalone Drush command; direction not yet decided.
+- Component currently "...to be triaged"; no maintainer assignment, no MR, no patch.
+- Depends on the metadata scheme landing in Canvas before this can cleanly target a stable schema.
+
+Work to do:
+- Decide Drush command vs AI Agent tool (or both) once blocker lands.
+- Implement schema loader, example-template loader, and JSON-merge logic for the three branches.
+- Prompt design + provider-agnostic call through the AI module's provider abstraction.
+- Tests (at least unit tests for the three branches, ideally a functional test with a recorded provider).
+
+Estimate: 3/5 — straightforward once the blocker resolves, but blocked and the interface shape is still open.

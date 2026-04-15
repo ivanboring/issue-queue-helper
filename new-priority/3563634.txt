@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Release meta plan explicitly committed to the 1.3 release for Drupal CMS 2.0 with a due date; tracks work needed for a current-cycle release.

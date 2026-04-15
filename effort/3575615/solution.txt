@@ -1,0 +1,16 @@
+Issue 3575615 - Do popular provider api test on tagging
+Status: Needs work
+MR: !1262 (ready)
+
+Scope of work already done on MR:
+- Provider API test classes under tests/src/AiLlm/ (chat, structured output, tool use, embeddings) extending AiProviderTestBase.
+- GitLab CI job that runs the ai_llm test suite only on version tags.
+
+Remaining work (from pre-review and maintainer move to needs work):
+1. CI job uses `allow_failure: true` which defeats the purpose of catching provider regressions on tagging. Either:
+   - Remove allow_failure so regressions block the tag pipeline, or
+   - Replace with a retry strategy and document the rationale in the issue/MR.
+2. Confirm API-key secrets are wired in GitLab CI variables for the providers targeted (OpenAI, Anthropic, Amazee, Gemini, LiteLLM, Azure, Mistral, AWS Bedrock, DeepL, ElevenLabs, Fireworks, Google Vertex). Non-code coordination, but small.
+3. Re-request review after CI tweak.
+
+Effort: 1/5. Single-file CI config change plus possible secrets coordination; test code is already in place.

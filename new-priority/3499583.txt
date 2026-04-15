@@ -1,0 +1,3 @@
+Minor
+Current: Major
+Reason: Flagged in outdated-issues as stale (>12 months inactive) plan-prefixed issue with no committed scope; downgrading per policy.

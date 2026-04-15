@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Bug in a core service (AiProviderFormHelper) where default values are not set for configuration parameters — affects any downstream module using this public API to build provider forms.

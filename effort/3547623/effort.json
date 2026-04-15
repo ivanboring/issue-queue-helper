@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Non-code onboarding task: add two named PMs to the initiative. Purely administrative, no MR or development required.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

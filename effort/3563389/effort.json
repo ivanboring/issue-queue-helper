@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "New plugin system (restriction/flow), extra loop events, weighting, UI/config, refactor of hardcoded AgentRunner logic; no MR, scope still open.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

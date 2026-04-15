@@ -1,0 +1,4 @@
+{
+  "status": "needs work",
+  "title": "Symfony\\Component\\Routing\\Exception\\InvalidParameterException: Parameter \"model_id\" for route \"ai.edit_model_settings_form\" must match \"[^/]++\" "
+}

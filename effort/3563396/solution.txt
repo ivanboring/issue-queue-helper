@@ -1,0 +1,28 @@
+Scope: Fix PHPStan level 7 issues in the ai_api_explorer submodule only.
+
+Current state:
+- MR !1074 (by danrod) is open against 2.0.x and functionally tested as working.
+- Reviewers (marcus_johansson, fago) say MR needs work.
+- Main complaints: too many ignore rules were added to phpstan.neon instead of
+  fixing the underlying type issues, and method_exists() is used too defensively
+  when the methods actually exist (just missing type hints).
+
+Remaining work:
+1. Walk through the ignore rules currently stuffed into phpstan.neon for the
+   API Explorer scope and, for each rule, either:
+   a. Fix the real underlying type problem in the PHP source, or
+   b. Replace the global rule with an inline @phpstan-ignore annotation on the
+      specific line/method, with a short comment explaining why (ideally
+      referencing an upstream core issue when the root cause is in core).
+2. Remove unnecessary method_exists() guards on AI provider / operation type
+   objects; instead add correct interface / return type hints so PHPStan knows
+   the method exists.
+3. Re-run vendor/bin/phpstan analyse modules/ai_api_explorer at level 7 and
+   confirm clean output with the trimmed configuration.
+4. Re-run the API Explorer functional tests (ExplorerSetupListTest,
+   ChatExplorerTest, InstallAiApiExplorerTest) in ddev to confirm the
+   defensive null checks and UserCreationTrait additions still pass.
+5. Push updated MR, set status to Needs review, ping fago / marcus_johansson.
+
+Risk: Low. Scoped to one submodule, no behavior change intended. Main time
+sink is grinding through each suppressed rule and deciding fix-vs-inline.

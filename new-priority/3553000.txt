@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: UX improvement to beautify AI Usage Reports log display via Views; single subsystem enhancement with clear design but no MR.

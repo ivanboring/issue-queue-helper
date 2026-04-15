@@ -1,0 +1,1 @@
+Remaining work: reproduce the failing next-minor install test for AI CKEditor (job 8941077), identify whether the failure is a core deprecation/API change or an AI module issue, then apply the fix (likely a small compatibility patch) and add/adjust CI coverage so it passes on all branches. No MR exists yet; single-component scope keeps this light.

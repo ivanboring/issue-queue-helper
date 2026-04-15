@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Support question answered; optional 2.x refactor adds setSystemPrompt to RuleBase/runRawChatMessage signature across automator plugins.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

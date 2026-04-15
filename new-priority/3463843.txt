@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Core CKEditor AI feature for multimedia/image generation plugins; broad user-facing impact with an MR already open.

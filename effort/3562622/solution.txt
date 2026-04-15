@@ -1,0 +1,18 @@
+Issue 3562622: Image-to-Text tool (Active, Major, 2.0.x-dev)
+
+Goal: Add a unified ImageToText Tool API plugin in Drupal AI for OCR/captioning/VQA across providers, with inputs provider, model, image, optional prompt/options and UTF-8 text output.
+
+Current state:
+- MR !1078 (prabha1997) is open and marked ready.
+- Adds a single Vision tool plugin (src/Plugin/tool/Tool/Vision.php, ~166 LOC) under an ai_alttext_tools module, wiring a Drupal file ID + prompt through the chat_with_image_vision operation and returning the response text.
+- Comment from robloach (2026-03-06) suggests leveraging the Document Loader API; not yet incorporated.
+- No review file in reviews/; no CI status captured.
+
+Remaining work to close:
+1. Decide on Document Loader API alignment (or document why not).
+2. Ensure schema matches the proposed inputs (provider, model, image, prompt, options) and output key `text`; current plugin exposes prompt + file_id but provider/model are implicit.
+3. Place plugin in core AI module (not an alttext-specific submodule) so it is a shared tool.
+4. Add basic unit/kernel test coverage and error handling for empty responses, bad file IDs, providers without vision capability.
+5. Maintainer review and standard coding-standards cleanup.
+
+Estimate: 2/5 — small, focused plugin; one clear discussion point and minor restructuring.

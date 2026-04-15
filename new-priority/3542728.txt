@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Open-ended feature brainstorm for AI-assisted content remodelling. No committed scope, no MR, exploratory only.

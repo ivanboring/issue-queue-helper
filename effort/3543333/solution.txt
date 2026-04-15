@@ -1,0 +1,28 @@
+Issue 3543333: Default values for provider configuration parameters are not
+set in AiProviderFormHelper service.
+
+Root cause: In generateAiProvidersForm(), after fetching $configuration via
+$llmInstance->getAvailableConfiguration() and before calling
+generateFormElements(), no mapping is done from the current $form_state
+values back into the $configuration['default'] entries, so rendered
+elements always use the provider's static defaults.
+
+Fix (already implemented in MR 1088 against 2.x, authored by rpayanm after
+the original MR 856 against 1.1 went stale):
+
+  foreach ($configuration as $key => $definition) {
+    $form_key = $prefix . $key;
+    if ($form_state->hasValue($form_key)) {
+      $configuration[$key]['default'] = $form_state->getValue($form_key);
+    }
+  }
+
+Remaining work:
+- Review MR 1088 (2.x branch) for correctness and PHPCS compliance
+  (original 856 failed PHPCS on indentation per thamas).
+- Confirm prefix handling matches generateFormElements() naming so the
+  form_state lookup resolves correctly for nested ajax_prefix elements.
+- Optionally add a small kernel/functional test covering default
+  round-tripping through the form.
+- Close stale MR 856 (1.1 branch) once 1088 lands.
+- Merge.

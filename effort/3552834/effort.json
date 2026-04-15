@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Discussion-only feature: needs derivative provider plugins, condition-based rule engine, pre-exec event listener, UX, and depends on #3552825. No MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

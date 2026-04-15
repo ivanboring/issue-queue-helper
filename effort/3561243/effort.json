@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Feature request, no MR. Needs config UI, per-provider throttle logic in ProviderProxy, tests; scope straightforward but touches shared proxy path.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

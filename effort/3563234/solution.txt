@@ -1,0 +1,28 @@
+Issue 3563234 — RuntimeException: Failed to start the session because headers
+have already been sent (ai_chatbot DeepChatApi.php).
+
+Root cause:
+In ai_chatbot/src/Controller/DeepChatApi.php::createStreamedResponse() the
+callback passed to StreamedResponse::setCallback() invokes
+$this->aiAssistantClient->startSession() AFTER the Symfony StreamedResponse
+has already emitted headers and begun streaming SSE output. PHP cannot start
+a session once output/headers have been flushed, so Symfony's
+NativeSessionStorage::start() throws the RuntimeException. This only triggers
+on the RAG + streaming path because non-streaming responses start/write the
+session before headers are sent, and non-RAG streaming paths do not touch
+session storage during the callback.
+
+Fix (remaining work, small):
+1. Ensure any session start / write happens BEFORE the StreamedResponse is
+   returned. Move $this->aiAssistantClient->startSession() out of the
+   setCallback() closure in createStreamedResponse() and call it earlier in
+   the request handler (e.g. right before constructing AiStreamedResponse).
+2. Persist/close the session (session_write_close equivalent) prior to
+   streaming so long-running SSE does not block other requests.
+3. Audit setAssistantMessage() and any hook_deepchat_prepend_message
+   implementations for additional session writes during streaming; move any
+   required session state reads to pre-stream.
+4. Add a regression test in ai_chatbot that exercises the RAG + streaming
+   controller path and asserts no RuntimeException is thrown.
+
+Scope is one controller method plus a test. Low remaining effort.

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR !553 adds inline placement; remaining: fix collapse behavior, verify gin/claro styles, maintainer decision on deprecated Chatbot block port.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

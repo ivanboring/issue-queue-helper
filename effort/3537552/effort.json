@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Cross-cutting: canonical event interface + optional field bundles, provider-specific normalizers (OpenAI/Anthropic/Gemini/etc), docs. Base AiProvider event classes already exist.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

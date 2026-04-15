@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "New feature: store design system CSS vars in DB, admin form, runtime override/injection, cache handling. No MR, moderate scope.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,1 @@
+{"effort":2,"rationale":"Small JS fix in toolbar-chatbot.js; MR exists (+13 lines). Needs Klaro-consent persistence tweak and reliable repro, 1-2 files.","has_mr":true,"estimated_at":"2026-04-14T00:00:00Z"}

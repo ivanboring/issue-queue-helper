@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "CSS-only dark theme fix; MR exists but must be rebased off correct branch to isolate changes. Underlying fix is small.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

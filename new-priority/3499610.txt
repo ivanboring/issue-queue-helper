@@ -1,0 +1,3 @@
+Normal
+Current: Normal
+Reason: Assistant sometimes hallucinates/rewrites links; quality issue that depends on LLM behavior with no clear fix and acceptable workarounds.

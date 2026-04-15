@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Single docs page for OpenAI provider with defined template sections (Summary, Description, Installation, More Information). No MR yet; straightforward write-up.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

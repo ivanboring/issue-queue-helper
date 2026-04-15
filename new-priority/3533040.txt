@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Documentation work; useful but not blocking — Normal per rubric.

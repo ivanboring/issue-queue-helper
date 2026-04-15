@@ -1,0 +1,24 @@
+Meta tracker for Drupal AI 1.4.0-rc1 release. No code change; tracks child issues to completion.
+
+Must haves (4 total):
+- #3546954 Normalize file APIs - RTBC (close to merge)
+- #3581363 drupal:mdx-fill event support - RTBC
+- #3456973 Views bulk operations - Fixed
+- #3579424 Tool category fix - Fixed
+
+Nice to haves (~19 total, ~15 still open):
+- RTBC: #3549657, #3561971, #3542602, #3546675
+- Needs review: #3579423, #3582571, #3582572, #3582573, #3577939
+- Needs work: #3492940 (likely pushed to 1.5.x), #3574169, #3582766, #3582819, #3456768
+- Active/assigned: #3582179, #3540491
+- Fixed: #3582575, #3582856
+
+Remaining work:
+1. Land the RTBC children (mostly review/commit overhead).
+2. Review queue for NR children (~5) and merge.
+3. Iterate on NW children (~5), some may slip to 1.5.x (e.g. #3492940).
+4. Finish active/in-progress children (#3582179 streaming guardrails, #3540491 manual model override).
+5. Cut 1.4.0-rc1 tag (targeted mid-April per comment 16539874; today is 2026-04-13).
+6. Close this meta once all children resolved or deferred.
+
+Effort 4: significant coordination and residual child work remains; release imminent but many moving pieces.

@@ -1,0 +1,29 @@
+[META] AI background / autonomous agents (nid 3560619)
+
+This is a META/plan issue tracking the rollout of background and autonomous AI agents in the Drupal AI module. Remaining work is primarily coordination of linked child issues rather than direct code changes in this issue itself.
+
+Key child/related work referenced:
+- #3560792 PoC demo of background agents and SM approach (needs review)
+- #3560627 Discuss: AI Agents to AI 2.0 or straight to Symfony AI? (needs review)
+- #3556141 Move and improve AI Agents in AI Core roadmap
+- #3493260 Add Symfony Messenger Integration Module
+- #3562010 Basic Visual Flow Editor for pure Agents
+- #3538499 Use Symfony AI
+
+Scoped deliverables (necessary):
+- Permissions system for agents (agent-owned perms independent of user)
+- Security review of long-running processes / memory leaks under Symfony
+- Real-time + historical reports of AI Agent / Agent Flow progress
+- Processes and UIs for triggering background agents (ECA, Flowdrop, MCP)
+- Developer dispatch interface + documentation
+- Basic reporting screens (consider reusing core content moderation UI)
+
+MR: https://git.drupalcode.org/project/runner/-/merge_requests/2 (ready) plus ai_runtime 1.0.x branch referenced by harivansh (task-oriented AI runtime implementation).
+
+Remaining effort for this META issue itself: LOW (2/5). The heavy lifting is tracked in child issues; this ticket mainly needs ongoing triage as children land, a summary update, and a decision on the Symfony AI direction (#3560627) before closing or splitting further.
+
+Suggested next steps:
+1. Resolve the Symfony AI direction question (#3560627) so remaining architecture is locked.
+2. Land or decide on the PoC MR (#3560792 + runner MR!2).
+3. File discrete child issues for: agent permissions, notifications, ECA/Flowdrop integration, dispatch API docs.
+4. Move "Medium Term" and "Future Deliverables" sections to separate META or roadmap issues to keep this tracker focused.

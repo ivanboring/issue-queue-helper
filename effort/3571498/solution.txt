@@ -1,0 +1,19 @@
+Issue 3571498: Rethrow exceptions from queue processor (Active, Major, task).
+
+Scope: modules/ai_automators/src/Plugin/QueueWorker/AutomatorFieldData.php::processItem().
+Currently four catch blocks (AiAutomatorRuleNotFoundException, AiAutomatorRequestErrorException,
+AiAutomatorResponseErrorException, \Exception) swallow exceptions after logging, then the method
+falls through to mark the entity STATUS_FAILED. This prevents Drupal core (or custom queue
+runners like Advanced Queue) from applying retry/lease/suspend behavior, and stops custom
+processors from intercepting unstructured errors.
+
+Proposed change:
+1. Extract the "mark entity as STATUS_FAILED" cleanup into a private helper.
+2. In each catch block: log as today, call the failure-marking helper, then `throw $e;` to
+   rethrow the original exception so the calling queue processor sees it.
+3. Consider a SuspendQueueException pathway for transient provider/rate-limit errors, but the
+   minimal fix is straightforward rethrow preserving existing logging + failure state.
+4. Update/add a unit or kernel test verifying the exception propagates out of processItem().
+
+Remaining effort: ~1 on the 1-5 scale. One file, a handful of lines, plus a small test.
+No MR exists yet; no comments or discussion beyond the initial creation.

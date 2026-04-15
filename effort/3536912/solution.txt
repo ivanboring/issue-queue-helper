@@ -1,0 +1,23 @@
+Issue: Suggest Tags automator should work with Tagify (nid=3536912, Active, Major, feature request).
+
+Current state:
+- modules/ai_automators/src/Plugin/FieldWidgetAction/AutoCompleteTagsTaxonomy.php declares
+  widget_types: ['entity_reference_autocomplete_tags'] only, so the field widget action UI
+  disappears when the form display is switched to the Tagify widget (as reported).
+- No MR exists. Tagged "needs backport to 1.2.x" and "priority".
+
+Remaining work:
+1. Add a new FieldWidgetAction plugin (e.g. AutoCompleteTagifyTaxonomy) with
+   widget_types: ['tagify'] (confirm Tagify module's widget plugin id) extending
+   AutomatorBaseAction, or expand the existing plugin to cover both widget ids.
+2. Implement saveFormValues() to populate the Tagify widget's value structure
+   (Tagify stores a JSON string of tag objects in #value / target_id rather than
+   the "label (id)" CSV used by core autocomplete_tags). Adjust the Ajax handler
+   accordingly so the rebuilt element reflects the added suggestions.
+3. Add a FunctionalJavascript test mirroring AutoCompleteTagsTaxonomyTest against
+   the Tagify widget (requires tagify as a dev dependency or test module guard).
+4. Backport to 1.2.x branch per maintainer note.
+
+Effort: 2/5. Scope is one new plugin + test, pattern already well established in
+ai_automators; main unknown is Tagify's value-structure handling for the AJAX
+refresh, which is modest but not trivial.

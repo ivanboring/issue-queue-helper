@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature to add token-chunking advanced input mode to Text Automator; useful enhancement to a subsystem but workaround exists (shorter inputs).

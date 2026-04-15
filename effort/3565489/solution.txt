@@ -1,0 +1,16 @@
+Issue 3565489 "Proposal: First-class support for agent-skills" is an Active Discussion/task (Normal) with no MR and no patch. It is a proposal for community baseline agent-skills support in Drupal AI.
+
+Current state:
+- Proposal outlines 7 goals (project-setup independence, aggregation, module-provided skills folders, avoiding vendor lock-in, curated best-practice skills).
+- Active comment thread from fago, yautja_cetanu, ronaldtebrake (POC + demo), kristen pol, webchick.
+- webchick (2026-03-28) points to the new ai_best_practices project as the consolidation home and invites combining efforts; related meta issues (#3581683, #3581836, #3581832) already track structure, eval framework, and the mega list.
+- ronaldtebrake has a POC composing AGENTS.md from detected env (ddev/lando/docker) with a configurable skill aggregation mechanism.
+
+Remaining work (low, mostly coordination):
+1. Decide whether this issue stays here or gets closed/folded into ai_best_practices (webchick's suggestion) - a single comment + status change likely closes it.
+2. If kept: agree on outline priorities, pick structure (few large skills vs many small), settle access-level assumptions.
+3. Possibly spin off concrete child issues (skills folder convention, composer aggregation plugin, drupal-scaffold extension) - but those are separate tickets.
+
+No code deliverable is required on this specific nid; the hard technical work lives in follow-up issues/ai_best_practices. Remaining effort here is predominantly discussion and a routing decision.
+
+Effort: 2/5.

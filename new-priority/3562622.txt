@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request to add a unified Image-to-Text tool definition; useful subsystem enhancement but not blocking any flow and has a ready MR. Standard feature work, not broad-impact.

@@ -1,0 +1,21 @@
+Issue 3480683: Use core Json::encode() and Json::decode() everywhere possible.
+
+Status: Needs work. MR !1019 (by gxleano, with follow-up commits from anmolgoyal74)
+is open and broadly replaces json_encode/json_decode with Drupal\Component\Serialization\Json
+across ~25 files in ai_api_explorer, ai_assistant_api, ai_automators, ai_ckeditor,
+ai_logging, and field widget actions. Previous MRs !434 and !604 were closed.
+
+Remaining work:
+1. Rebase MR !1019 against 2.0.x-dev to resolve the merge conflict flagged by
+   thamas on 2026-01-13.
+2. Sweep the still-outstanding json_encode call sites noted by nexusnovaz:
+   - modules/ai_automators/src/PluginBaseClasses/Address.php (uses JSON_PRETTY_PRINT - keep native or use Json::encode + separate pretty print)
+   - modules/ai_api_explorer/src/Plugin/AiApiExplorer/ChatGenerator.php (pretty print intended for end user - leave as native, already called out by gxleano)
+   - src/EventSubscriber/ModeratePreRequestEventSubscriber.php
+3. Decide policy for tests/ (EchoProvider, JsonDeserializerTest, TextChunkerTest):
+   test fixtures using JSON_HEX_* flags should stay native; simple ones can convert.
+4. Leave docs/*.md references alone (prose, not code).
+5. Re-run CI; request maintainer re-review.
+
+Codebase grep shows 68 occurrences across 44 files; most already covered by the
+MR. Work is mechanical once rebase is done — a few hours at most.

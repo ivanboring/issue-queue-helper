@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1009 substantially complete and code-approved; remaining work is addressing #44 pre/postExecute hooks + guardrail clarification and UX polish.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

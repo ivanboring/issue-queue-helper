@@ -1,0 +1,6 @@
+Discussion/plan issue about whether to add an Agents.md to the Drupal AI module.
+
+Remaining work:
+- Reach consensus on the three questions posed: (1) should we add AI-assisted dev instructions, (2) what content, (3) how to generate (tool vs human vs hybrid).
+- If yes, draft a minimal, human-reviewed Agents.md (maintainer already testing approach in Document Loader submodule per #3575380).
+- Low effort: primarily decision-making and short doc authoring; no code changes, no MR, no tests.

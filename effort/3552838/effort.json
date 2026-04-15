@@ -1,0 +1,6 @@
+{
+    "effort": 3,
+    "rationale": "Feature request; no MR. Needs richer tagging or metadata DTO on events plus log UI surfacing and caller updates across automators.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

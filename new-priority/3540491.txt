@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Feature request to allow custom model override, unblocking adoption of new provider models without waiting for module releases. Broad user impact across providers.

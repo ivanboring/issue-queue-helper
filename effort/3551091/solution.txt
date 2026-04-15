@@ -1,0 +1,44 @@
+Solution outline for #3551091 — Capture user data on AI logs
+=============================================================
+
+Goal: Have the AiLog content entity track the user that triggered the log.
+
+Changes required:
+
+1. src/Entity/AiLog.php
+   - Implement \Drupal\user\EntityOwnerInterface.
+   - Use \Drupal\user\EntityOwnerTrait.
+   - In the @ContentEntityType annotation, add entity key:
+       "owner" = "uid"
+   - In baseFieldDefinitions(), merge in the owner base field:
+       $fields += static::ownerBaseFieldDefinitions($entity_type);
+     Configure display (author widget, author formatter) on form/view.
+
+2. src/AiLogInterface.php
+   - Extend \Drupal\user\EntityOwnerInterface so consumers can rely on
+     getOwner()/setOwnerId().
+
+3. ai_logging.install (or a new hook_update_N)
+   - Add hook_update_N() that installs the new 'uid' base field definition
+     via \Drupal::entityDefinitionUpdateManager()->installFieldStorageDefinition().
+
+4. Logger service (src/AiLoggerService or wherever AiLog entities are
+   created — search for "AiLog::create(" in ai_logging/src)
+   - Default the owner to the current user when not explicitly set:
+       $log->setOwnerId(\Drupal::currentUser()->id());
+     Guard against anonymous/cron contexts (id 0 is acceptable).
+
+5. Views data / list builder
+   - Optional: expose the uid column in AiLogListBuilder so the admin
+     collection shows the user.
+
+6. Tests
+   - Kernel test that creates an AiLog as an authenticated user and asserts
+     getOwnerId() returns that uid.
+   - Update existing AiLog tests if any to account for new field.
+
+7. Config schema
+   - No config schema changes needed (base field, not config).
+
+Estimated remaining effort: 2/5. Pattern is well-trodden (copy from core
+node/comment owner wiring). No MR exists yet.

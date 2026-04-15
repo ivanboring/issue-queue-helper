@@ -1,0 +1,29 @@
+Issue: ai.edit_model_settings_form route fails for model IDs containing "/" or ":"
+(e.g. Ollama models like "rjmalagon/gte-qwen2-1.5b-instruct-embed-f16" or
+"thinkverse/towerinstruct:latest"). Symfony rejects slashes in the {model_id}
+route parameter.
+
+Current state: MR !958 by stefan.korn is open and functional — it substitutes
+"/" with the sentinel "--slash--" when generating URLs and reverses it when
+resolving. gxleano RTBC'd it. Maintainer (marcus_johansson) moved it back to
+Needs work, preferring a centralized approach: force providers to supply
+machine-name-safe model IDs and transliterate in the AI base class (for 1.x
+via a reflection wrapper around getConfiguredModels, for 2.x via the template
+method pattern tracked in #3552919). Jan kellermann agrees with a machine-name
+model similar to config entities.
+
+Remaining work (lean):
+1. In ai.routing.yml, keep {model_id} constrained OR accept sentinel-encoded
+   value; defer heavy refactor to 2.x.
+2. For 1.x: add a small wrapper in ProviderProxy / provider base that
+   sanitizes model IDs returned by getConfiguredModels() to a machine-name
+   form while preserving the original for API calls (map both ways).
+3. Update AiModelSettingsForm (createTitle + buildForm) to decode the
+   sanitized ID back to the real model ID for display and persistence.
+4. Add a kernel test covering a provider that returns a model ID with "/"
+   and ":" and asserts the edit route resolves and the form loads.
+5. Consider replacing "--slash--" with a standard transliteration (e.g.
+   PECL-style: str_replace(['/', ':'], ['__', '--'], $id)) that is clearly
+   documented.
+Effort is small because MR already exists and works; only hardening,
+central placement, and test coverage remain.

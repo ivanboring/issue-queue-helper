@@ -1,0 +1,18 @@
+Issue 3456768 - Interface suggestion for text classification operator type
+Status: Needs work
+Remaining effort: 1/5
+
+The MR !1400 is essentially done - it adds a complete TextClassification operation type (Interface, Input, Output, Item), an AI API Explorer plugin, tests, documentation, mkdocs entry, cspell entries, and EchoProvider support. Code was AI-generated based on the ImageClassification pattern and reviewer (ahmad khader) confirmed it works with real Hugging Face models.
+
+Only minor review nits remain from the 2026-04-09 review:
+
+1. Add description parameter to #[OperationType] attribute in TextClassificationInterface (all other operation types include one). Example:
+     description: new TranslatableMarkup('Classify text into categories with confidence scores, useful for sentiment analysis and content moderation.')
+
+2. Remove the unrelated `.claude` addition from .gitignore - does not belong in this MR.
+
+3. Fix `NULL` -> `null` lowercase in TextClassificationItem type hints (float|NULL -> float|null). Pre-existing copy from ImageClassificationItem.
+
+4. Optional: fix getConfidenceScorePercentage() return type mismatch - round() returns float but the method declares string. Pre-existing bug also present in ImageClassificationItem; could be fixed in both.
+
+All items are trivial one-line edits, no architectural work. Estimated effort: 1/5.

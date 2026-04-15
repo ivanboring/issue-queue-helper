@@ -1,0 +1,29 @@
+Issue 3552838 - Execution trace (AI Log)
+
+Goal: make AI log entries traceable back to the calling use case
+(e.g. AI Automators field on a specific bundle) so failures can
+be tied to the originating prompt/output.
+
+Current state:
+- ai_logging captures provider, model, operation_type, tags,
+  prompt, output and extra_data via PostGenerateResponseEvent.
+- Tags field already exists on the AiLog entity and the event,
+  but callers (automators, assistants, eca, etc.) emit generic
+  or minimal tags, so traceability is weak.
+
+Proposed remaining work (lean approach):
+1. Define a tagging convention such as
+   ai_automators:{entity_type}:{bundle}:{field_name}:{worker} and
+   apply it in the AI Automators request path.
+2. Add an optional context/metadata DTO (key/value) on the
+   request that flows through to PostGenerateResponseEvent and
+   is persisted as a new field on AiLog (or inside extra_data).
+3. Surface tags and metadata in AiLogListBuilder and
+   LogViewBuilder with filters so users can search by caller.
+4. Update other callers (assistants, eca, translate, chatbot)
+   to pass consistent context tags.
+5. Add tests for the new metadata round-trip and for log
+   filtering by tag/context.
+
+Scope is multi-file across ai core event + ai_logging entity/UI
+plus caller modules, but no rearchitecture is required.

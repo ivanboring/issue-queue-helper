@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: UX bug where suggested tags are created prematurely in the taxonomy vocabulary. Has a workaround (let core auto-create) and affects only the tags automator flow, not a primary feature path.

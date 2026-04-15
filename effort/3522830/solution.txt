@@ -1,0 +1,19 @@
+Solution sketch for issue 3522830:
+
+Goal: Allow admins to enable/disable individual configured AI providers via UI so disabled providers are hidden from selection and not invoked.
+
+Approach (already started in MR !586):
+1. Add a centralized provider list form at /admin/config/ai/providers (ProviderListForm) showing all configured providers with an enable/disable checkbox per row.
+2. Store state in a config object (e.g. ai.providers.settings) keyed by provider plugin ID with a boolean `enabled` flag. Add corresponding config schema under ai.schema.yml.
+3. Inject ConfigFactoryInterface into AiProviderFormHelper::getAiProvidersOptions() and filter the returned options by the enabled flag.
+4. Apply the same filter in AiSettingsForm and AiAssistantForm provider dropdowns, and in any runtime provider lookup (AiProviderPluginManager) so disabled providers are not invoked.
+5. Default enabled=true for existing providers (update hook or config defaults) to preserve current behaviour on upgrade.
+
+Remaining work (Needs work):
+- Rebase MR !586 onto 2.0.x (already bumped from 1.2.x).
+- Investigate and fix the AudioToAudio mp3 upload regression marcus_johansson hit after rebase (likely caused by the AiSettingsForm validation refactor).
+- Add config schema entry for the new `enabled` key.
+- Add/adjust kernel or functional test covering: disabled provider is hidden from AiSettingsForm and AiAssistantForm option lists, and runtime calls skip it.
+- Manual retest of enable/disable toggle flow plus screenshots.
+
+Effort: 2/5 - scope is narrow (one form, one config key, a handful of filter sites) and an MR already implements most of it; remaining work is rebase + one regression fix + tests/schema.

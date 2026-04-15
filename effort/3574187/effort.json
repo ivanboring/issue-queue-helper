@@ -1,0 +1,6 @@
+{
+    "effort": 5,
+    "rationale": "Architectural replacement of AI Providers with Symfony AI Platform; multi-phase, two parallel prototypes, 5 draft MRs, no consensus yet.",
+    "has_mr": true,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

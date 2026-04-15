@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Architectural design-system feature to store CSS variables in DB to override files; narrow subsystem impact, no MR, no committed scope.

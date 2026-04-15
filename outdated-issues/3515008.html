@@ -1,0 +1,14 @@
+<h2>Outdated Issue Report: #3515008</h2>
+
+<strong>Issue:</strong> <a href="https://www.drupal.org/project/ai/issues/3515008">AI Chatbot: Provide an inline (full-width) option in the placement settings for DeepChat</a>
+<strong>Status:</strong> Needs work
+<strong>Component:</strong> AI Chatbot
+<strong>Last updated:</strong> 2025-10-24
+<strong>Category:</strong> Stale
+
+<h3>Why this may be outdated</h3>
+<p>The issue was filed 2025-03-24 (≈1 year ago). It proposes adding an "Inline" placement to the DeepChat form block (alongside Bottom Right / Bottom Left) and refactoring <code>deepchat-init.js</code> to separate placement/toggling logic from chat logic.</p>
+<p>An MR is attached but has had no substantive activity for ≈9 months. The current <code>modules/ai_chatbot/</code> code still only ships the bottom-right/bottom-left placements, so the change has not landed; meanwhile the chatbot module has continued to evolve, meaning the existing MR is almost certainly out of sync with the current <code>deepchat-init.js</code>.</p>
+
+<h3>Recommended action</h3>
+<p>Needs verification — if there is still demand for an inline placement, the MR needs to be rebased and refreshed against current <code>ai_chatbot</code>. Otherwise close as outdated.</p>

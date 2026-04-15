@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Feature request for AI agents to mutate CSS variables from prompts/images; depends on 3552996, no MR, exploratory design system work.

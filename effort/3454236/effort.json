@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "No MR. Partial groundwork (FieldWidgetAction, automators_tool) exists, but dedicated rule-iteration UI with input/prompt/trigger and output rendering still needs design and build.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1241 lands all microcopy updates; remaining Insert-below/HTML-output/selected-text items likely deferred or overlap with ModifyPrompt. Needs review + scope trim.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

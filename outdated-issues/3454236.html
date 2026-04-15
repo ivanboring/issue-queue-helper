@@ -1,0 +1,14 @@
+<h2>Outdated Issue Report: #3454236</h2>
+
+<strong>Issue:</strong> <a href="https://www.drupal.org/project/ai/issues/3454236">Create simple way to iterate for rule</a>
+<strong>Status:</strong> Active
+<strong>Component:</strong> AI Automators
+<strong>Last updated:</strong> 2025-12-15
+<strong>Category:</strong> Stale
+
+<h3>Why this may be outdated</h3>
+<p>The issue was filed 2024-06-12, almost 2 years ago. The reporter explicitly framed the request "based on ai_interpolator", which is the original module name that was renamed to <code>ai_automators</code> very early in the 1.x cycle. The current codebase has zero references to <code>ai_interpolator</code> / <code>AiInterpolator</code> (verified with <code>grep -r 'ai_interpolator'</code> across <code>repos/ai/</code>), so the workflow described in the issue ("Edit field setting prompt → Save → Edit content → Resave") is described in terms of an obsolete module structure.</p>
+<p>The most recent substantive comment is from approximately 20 months ago (only metadata-only comments since). No MR is attached, and no maintainer has revisited the proposal in nearly two years. The proposed UI ("interface to give input, prompt, rule/field, then trigger") has not been built and is not on any current roadmap visible in the code.</p>
+
+<h3>Recommended action</h3>
+<p>Close as outdated. If the underlying need (a simple iterate-for-rule developer UX) is still relevant, a fresh issue should be filed against <code>ai_automators</code> in current terminology.</p>

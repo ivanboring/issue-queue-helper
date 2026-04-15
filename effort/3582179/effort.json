@@ -1,0 +1,6 @@
+{
+    "effort": 4,
+    "rationale": "New StreamableGuardrailInterface plus regex-driven buffering in StreamedChatMessageIterator, subscriber wiring, migration of hardcoded buffer, multi-guardrail coordination, tests.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

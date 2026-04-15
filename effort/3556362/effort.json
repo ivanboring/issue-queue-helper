@@ -1,0 +1,6 @@
+{
+    "effort": 3,
+    "rationale": "Moderate Deepchat block work (image/mixedFiles attrs, ChatInput wiring) but blocked on #3492940 ChatProcessor which is not yet merged.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

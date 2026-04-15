@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Discussion-only plan issue; needs consensus on whether/how to add Agents.md, then minimal drafting. No code, no MR.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

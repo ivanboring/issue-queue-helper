@@ -1,0 +1,13 @@
+Issue 3581415: Add provider to documentation
+Status: Active (MR ready, !1346)
+Title: Add provider to documentation
+
+Scope: Add AnythingLLM and Langdock rows to docs/providers/matris.md provider matrix.
+
+Remaining work:
+- Maintainer review of MR !1346 (2 lines added, 1 file).
+- Verify alphabetical ordering and capability columns (Chat / Embeddings / Vector Database) are correct.
+- Optionally fix filename typo "matris.md" (out of scope here).
+- Merge.
+
+No code changes, no tests required. Effort = 1 (trivial docs merge).

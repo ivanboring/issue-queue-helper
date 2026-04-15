@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "One-line Collection constructor fix; MR 1026 exists and works. Only discussion is named vs positional args and backport to other branches.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

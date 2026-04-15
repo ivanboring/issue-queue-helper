@@ -1,0 +1,14 @@
+Issue 3555816: AI Deep Chat submodule Toolbar Twig has too many divs
+
+File: modules/ai_chatbot/templates/ai-deepchat--toolbar.html.twig
+
+Current code (lines 46-48) closes three divs at the end:
+    </deep-chat>
+    </div>   <- extra (tab-indented, unmatched)
+  </div>     <- closes sidebar-header... wait actually the chat-container
+
+The outer <div class="chat-container"> opens on line 6 and <div class="sidebar-header"> opens on line 7 and closes on line 31. The <deep-chat> element (33-46) is not a div. So only one closing </div> is needed to close chat-container, but the file has two.
+
+Fix: delete the stray closing </div> on line 47 (the tab-indented one) and leave the outer </div> on line 48. Also fix indentation of the <deep-chat> block so it aligns under chat-container.
+
+Status: Active, MR !1155 by annmarysruthy is open and marked ready, no CI failures reported. Effort remaining is minimal — a maintainer review and merge. Low risk: pure template whitespace/markup fix, no logic change.

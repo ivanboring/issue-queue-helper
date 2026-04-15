@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Substantial chatbot UX improvement (threads, context-aware, history) aligned with the chatbot UX initiative and broad user impact for the chatbot subsystem.

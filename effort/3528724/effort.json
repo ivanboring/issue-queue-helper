@@ -1,0 +1,22 @@
+{
+    "nid": "3528724",
+    "title": "Roadmap 2.0.0 release",
+    "status": "Active",
+    "category": "plan",
+    "priority": "Major",
+    "version": "2.0.x-dev",
+    "is_meta_tracker": true,
+    "has_merge_request": false,
+    "effort": 3,
+    "scale": "1-5 (remaining effort only)",
+    "rationale": "Meta roadmap tracker for the 2.0.0 release. All 5 currently listed child issues are closed (outdated/duplicate/fixed). However, the 2.0.0 release itself has not shipped and the roadmap is explicitly a placeholder for deprecations and refactors that still need to be planned and filed - the Features table is entirely empty and the Tasks table only has deprecation stubs. Remaining effort covers ongoing curation: filing new deprecation/refactor child issues, coordinating provider/contrib maintainer communication, and driving the 2.0.0 release itself. Moderate remaining effort (3) - not trivial (roadmap + release coordination is real work), but the hygiene-helper role here is mostly tracking, not implementation.",
+    "child_issues": [
+        {"nid": "3528733", "title": "Deprecate AiAssistantAction", "status": "Closed (outdated)", "resolved": true},
+        {"nid": "3528734", "title": "Deprecate AiAssistantAction from AI Search", "status": "Closed (outdated)", "resolved": true},
+        {"nid": "3528735", "title": "Remove Stubs from providers and vdb_providers", "status": "Closed (duplicate)", "resolved": true},
+        {"nid": "3530307", "title": "Remove AI Chatbot", "status": "Closed (fixed)", "resolved": true},
+        {"nid": "3507378", "title": "Use HEREDOC style string for AI API Explorer", "status": "Fixed", "resolved": true}
+    ],
+    "unresolved_child_count": 0,
+    "listed_child_count": 5
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Plan/RFC for adaptive UI spec across TUI/Web/Mobile/Voice; broad scope, open architecture questions, no MR, needs triage and design decisions.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

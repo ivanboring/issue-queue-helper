@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 1336 ready and manually tested all 3 scenarios pass; reverted to needs work likely for minor polish or thread-persistence question.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

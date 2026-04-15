@@ -1,0 +1,6 @@
+{
+  "effort": 5,
+  "rationale": "Umbrella: context-aware scope, threads/history, agent-action rollback, cross-nav persistence. None implemented; agent-undo model alone is substantial. Likely splits into child issues.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

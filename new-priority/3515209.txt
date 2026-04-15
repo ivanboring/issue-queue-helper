@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Adds AI provider reference field type/widget/formatter for ECK-style uses; useful feature with an open MR but pre-review flags a pending design question and blocking issues.

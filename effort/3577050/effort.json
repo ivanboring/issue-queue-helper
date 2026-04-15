@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Base class refactored, ~10 of ~27 FWA plugins migrated; remaining ~17 are mechanical but need per-field-type testing plus review.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,20 @@
+Solution sketch for #3493260 "Add Symfony Messenger Integration Module to AI module":
+
+Status: Active, Major, plan, 2.0.x-dev, no MR.
+
+Context:
+- PoCs exist (ref #3560792) and the Runner module is published at drupal.org/project/runner.
+- Reference implementation using Runner + simple agents: github.com/lussoluca/ai_react_agent.
+- Requires SM module (drupal.org/project/sm).
+
+Remaining work:
+1. Create new module (ai_messenger or sm_runner) integrating Symfony Messenger via SM module.
+2. Redis transport configuration + config schema.
+3. Queue monitoring UI (status overview, failed message handling, worker status).
+4. Integrate with Process Abstraction Layer; retry policies; error handling/recovery.
+5. Replace Drupal\ai_assistant_api\Service\AgentRunner with Drupal\runner\Runner.
+6. Replace Drupal\ai_agents\PluginBase with Runner-based agent base class.
+7. (Follow-up) Extend providers for streaming via Runner observer hooks.
+8. Tests, documentation, upgrade path for existing agents.
+
+Effort: 4/5 — architectural, cross-cutting changes to agent runner and agent plugin base, new submodule with infra (Redis/SM), and monitoring UI. PoC de-risks design but production code, tests, and migration remain.

@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Small MR (~20 lines, 2 files) already ready: strips top_p for Claude 4+ and guards empty form values. Just needs review/merge.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

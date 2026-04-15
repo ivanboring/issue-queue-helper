@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR !1468 exists and is ready; small scope: add max-length config, truncate prompt/output_text in LogPostRequestEventSubscriber. Needs review polish.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

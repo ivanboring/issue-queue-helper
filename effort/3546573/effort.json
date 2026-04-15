@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR exists, functionally tested and working. Only minor inline feedback (rename $text param collision) remains. Feature freeze reduced priority.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

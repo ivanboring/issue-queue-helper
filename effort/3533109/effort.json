@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Meta tracker; bulk of work happens in sub-issues. Active MR 1065 adds OTEL subscribers + tests; coordination + final sign-off remain.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

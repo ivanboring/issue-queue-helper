@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Part A largely prototyped in custom module; needs upstream adaptation (interface, service, Drush). Part B design still open, no MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

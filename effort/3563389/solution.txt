@@ -1,0 +1,34 @@
+Remaining work to resolve this feature request:
+
+1. Scope and API design (still pending per issue body): define which
+   behaviors belong in core vs. plugins. Identify the two plugin types
+   (restriction plugins and flow plugins), or unify them into one
+   "AiAgentProcessor" plugin type inspired by Search API processors and
+   Symfony AI's processor concept (see comment #4).
+
+2. Introduce plugin infrastructure in ai_agents / ai_assistant_api:
+   - New plugin manager, annotation/attribute class, interface, base
+     class with stage + weight metadata (pre_request, post_request,
+     pre_tool, post_tool, loop_end, etc.).
+   - Config entity or per-agent config schema to enable/configure
+     processors and expose per-plugin forms.
+
+3. Audit AgentRunner / AiAssistantApiRunner loop and extract the
+   currently hardcoded rules (system prompt trimming, forced tool
+   order, tool hiding, loop termination on specific tool) into the
+   new plugin type as default-shipped processors.
+
+4. Add missing loop events where not already dispatched (pre/post AI
+   inference, pre/post tool execution) and wire processors to them,
+   ordered by weight; ensure programmatic agents can hook directly.
+
+5. Agent form UI to add/configure/reorder processors, plus validation
+   and permissions.
+
+6. Tests (unit + kernel) for each shipped processor, plugin manager,
+   event ordering, and UI config save/load. Update docs under
+   docs/agents/ to describe the new extension point.
+
+No MR exists yet and the maintainer has explicitly said the issue
+still needs to be scoped, so design plus full implementation remain.
+Estimated remaining effort: 5/5.

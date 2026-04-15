@@ -1,0 +1,21 @@
+Issue 3542290: User testing for new chatbot UI (Major, Plan, Needs work)
+
+This is a planning/execution issue, not a code issue. No MR expected.
+
+Remaining work per comments from emma horrell and afoster:
+1. Setup test environment - staging for user sessions.
+2. Finalize testing scenarios, tasks, and script (in progress by Emma and Aidan).
+3. Recruit 5-10 participants aligned with Drupal CMS Archetypes.
+4. Run pilot test once script confirmed.
+5. Execute full testing sessions with recruited users.
+6. Reconcile reports - compile and analyze results/feedback.
+
+Dependencies:
+- Completion of "Provide updated UI for AI Chatbot module" (blocker).
+- Availability of test environment.
+
+Effort: 4/5. While no code work is required, coordinated user research with
+multiple external participants, scripting, pilot, execution, and analysis is
+a multi-week effort. Blocked on upstream UI merge, which adds calendar risk
+but not direct implementation effort. Most work is execution-heavy project
+management and facilitation rather than engineering.

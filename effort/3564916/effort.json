@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Small localized fix in LlmTaxonomy.generate/storeValues to split comma-joined values; no MR yet, reproduction unclear but scope is narrow.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

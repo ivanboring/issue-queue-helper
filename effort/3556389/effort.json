@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Scope narrowed to optional Default Executor on agent config plus precedence/fail-closed logic and tests; no MR yet but plan is clear.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

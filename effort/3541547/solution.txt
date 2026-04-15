@@ -1,0 +1,16 @@
+Issue 3541547 - Option to retain Automator Chain entities
+Status: Needs work
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/851
+
+Summary of MR 851 (already submitted by anjaliprasannan):
+- modules/ai_automators/ai_automators.install: adds update hook 11001 to install new field storage definition for `retain_after_execution` on AutomatorChain entity.
+- modules/ai_automators/src/Entity/AutomatorChain.php: adds baseFieldDefinitions() with a boolean `retain_after_execution` field (default FALSE), exposed to form/view display.
+- modules/ai_automators/src/Service/Automate.php: checks the retention flag in the cleanup path so chains flagged to be retained are not deleted after execution.
+
+Remaining work (per marcus_johansson's review on 2025-08-26):
+1. Add the update hook (looks like MR already adds 11001 - confirm it matches the current highest schema version and follows module conventions).
+2. Fix indentation inconsistencies flagged in the MR review.
+3. Likely minor: ensure default value migration for existing AutomatorChain entities, and verify Views integration works so users can actually build a View over retained chains (the stated use case).
+4. Optional: add a simple test covering the retain=TRUE path (chain not deleted after run).
+
+Effort: 1/5. The feature is implemented; only small polish (hook numbering, coding standards, possibly a test) remains before it can be merged.

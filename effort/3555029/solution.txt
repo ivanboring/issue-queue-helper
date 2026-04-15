@@ -1,0 +1,28 @@
+Issue 3555029 - AI Agent Decisions View UI/UX and searchability
+
+Scope (remaining):
+The ../admin/content/ai-agent-decision view currently shows only ID and
+Operations with no exposed filters. Reporter asks for either a fully
+configurable view or, at minimum, more meaningful columns plus a search
+box across fields.
+
+Proposed remaining work:
+1. In the ai_agents module (separate repo, not in repos/ai here), locate
+   the views.view.ai_agent_decision.yml default config and add:
+   - Field handlers: label, action/operation, prompt used, question,
+     created timestamp, agent reference, status/outcome.
+   - Exposed filter: a "combine" (Global: Combine fields) filter across
+     label/prompt/question for keyword search.
+   - Optional exposed filters for agent reference and date range.
+   - Sensible default sort (created DESC) and pager defaults.
+2. Update any hook_views_data / entity Views integration on the
+   AgentDecision entity if needed so the added fields are available.
+3. Re-export config and add an update hook (hook_update_N) that reverts
+   the shipped view to pick up the new default for existing sites, or
+   document the manual re-import step.
+4. Add/adjust a kernel or functional test asserting the admin view
+   renders the new columns and the exposed search filters results.
+5. Update docs/screenshots under docs/agents/ if present.
+
+Risk is low - this is primarily Views config plus a small update hook.
+No database schema or API changes required.

@@ -1,0 +1,20 @@
+Issue 3556380 - Create agents as Tools (Active, Major, 2.0.x-dev)
+
+Scope:
+- Deprecate the "agents as function calls" plugin surface.
+- Expose each AI agent as a Tool (ToolsInterface) while keeping existing plugin IDs so upgrades are transparent.
+- Give agent tools an output schema: default to plain string output, but when structured output (#3556378) is available, conform to the declared JSON Schema.
+- When a complex schema is declared but only a textual response is possible, serialize via YAML dump.
+
+Current state:
+- No merge request open on the issue; has_merge_request=false.
+- michaellander pushed PoC/scaffolding into the issue fork on 2025-12-21 and flagged an architectural concern: agents should be *available as* Tools via shared interfaces/traits rather than *extending* Tool, so agents and tools can diverge while staying compatible.
+- Depends on the direction chosen in #3556140 (Discuss: Tool API in Agents) and benefits from #3556378 (assisted structured output), which is in needs-review.
+
+Remaining work:
+- Settle the trait/interface design (likely a new AgentToolInterface + bridge) in ai_agents, without extending Tools types in src/OperationType/Chat/Tools.
+- Implement the agent->tool adapter, output schema metadata, YAML fallback serialization, and hook into AgentRunner / ToolsCallingTrait consumers.
+- Add @deprecated markers on the function-call agent path and BC shims; verify existing agent plugin IDs still resolve.
+- Kernel/unit tests covering string output, schema-conforming output, YAML fallback, and deprecation notices; update docs.
+
+Estimated remaining effort: 4/5 — cross-cutting refactor across ai_agents and tool plumbing, blocked on a design decision, and must ship with a clean deprecation/upgrade path.

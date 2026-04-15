@@ -1,0 +1,26 @@
+Issue 3523046: Use Drupal plugin system with OperationTypes
+Status: Active, Normal, task, 2.0.x-dev
+Has MR: no
+
+Current state in repos/ai:
+- src/Attribute/OperationType.php defines the attribute (targets classes), currently placed on INTERFACES under src/OperationType/*.
+- src/Plugin/Discovery/OperationTypeDiscovery.php is a custom DiscoveryInterface implementation that scans src/OperationType via RecursiveDirectoryIterator + regex, reads namespace + "interface X extends Y", reflects for OperationType attribute, and synthesizes a plugin class name "<Interface>Plugin" under Drupal\ai\Plugin\OperationType.
+- src/Plugin/OperationType/ contains only OperationTypePluginBase.php (no per-type plugin classes yet).
+- ~18 operation type folders: Chat, Embeddings, TextToImage, TextToSpeech, SpeechToText, Moderation, Summarization, Rerank, TranslateText, ImageClassification, ImageToImage, ImageToVideo, AudioToAudio, SpeechToSpeech, ObjectDetection, ImageAndAudioToVideo, GenericType plus base Input/Output/ModelForm interfaces.
+- Related context cited in body: #3500120 (programmatic add), #3502913 (core classloader change broke interface attribute discovery), #3521877 (patchy workaround using custom discovery).
+
+Remaining work:
+1. Reshape Attribute/OperationType (already class-targeted) so it can be placed on concrete plugin classes; currently attribute is on interfaces which is the root cause.
+2. Create concrete plugin classes under src/Plugin/OperationType/ for each of ~18 operation types, extending OperationTypePluginBase and implementing the matching interface. Move #[OperationType(...)] attribute onto those classes.
+3. Replace OperationTypeDiscovery with standard AttributeClassDiscovery (or a thin wrapper that still supports hook_ai_operationtype_alter for BC).
+4. Update AiProviderPluginManager / operation type plugin manager service to use the standard discovery and namespace Drupal\ai\Plugin\OperationType.
+5. Keep BC for contrib that still registers via alter hook; document the new "native" path for contribs to ship their own operation type plugins.
+6. Write tests: custom operation type defined in test module is discovered via plugin system (requirement explicitly listed in issue).
+7. Audit callers that rely on interface_class key in definitions and adjust.
+
+Why effort=4:
+- Touches core plugin infrastructure of the module; wide blast radius across providers and UI.
+- ~18 new plugin classes + manager refactor + discovery swap + tests.
+- Has to preserve BC for contrib operation types and the alter hook path.
+- No MR yet, no design decision locked in (custom discovery wrapper vs pure core discovery).
+- Not a full architectural redesign of the provider system (that would be 5), so 4 fits.

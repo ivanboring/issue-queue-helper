@@ -1,0 +1,29 @@
+Remaining work on MR !1401 is limited to SKILL.md edits based on ahmad khader's review:
+
+1. Fix contradictory wording on lines 3 and 353 of SKILL.md: frontmatter and
+   reference list currently say the plugin uses the AiProviderConfiguration
+   render element, but real explorers call
+   $this->aiProviderHelper->generateAiProvidersForm() from
+   AiProviderFormHelper. Update both places to match the body (Step 2).
+
+2. Document the query-string pre-population pattern used by
+   ImageClassificationGenerator and TextToImageGenerator: reading
+   provider_id and model_id from $this->getRequest()->query and seeding
+   form_state values in buildForm(). Add as an optional pattern so agents
+   know to support deep-linking from the provider dashboard.
+
+3. Clarify Critical Rule 8: normalizeCodeExample() is a per-plugin
+   convention, not an interface method. Note that omitting it silently
+   hides the code example block rather than throwing.
+
+4. Optional: rename skill directory from create-new-explorer to
+   create-ai-api-explorer per ahmad khader's naming comment, and update
+   any references. Confirm with Marcus first since this is cosmetic.
+
+5. Optional follow-up (separate issue): fix copy-paste docblock in
+   modules/ai_api_explorer/src/Attribute/AiApiExplorer.php referencing
+   "ai automator rules" and "AiAutomatorProcessRule".
+
+6. Re-test one-shot generation against a new operation type to confirm
+   the updated skill still produces a working plugin, then move back to
+   Needs review.

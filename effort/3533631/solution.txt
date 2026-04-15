@@ -1,0 +1,26 @@
+Meta issue tracking UX/Design of the Drupal AI Conversational Interface.
+Current progress:
+- UX briefing written and initial hi-fi wireframes created in Figma
+  (Conversational AI Interface file).
+- Placement decisions locked: AI Chatbot button lives in Gin top bar
+  (left), slide-out panel pushes content right, with mobile draggable
+  sheet to be confirmed.
+- Block-based chat placement settings agreed: Sticky (left/right),
+  Inline, Sidebar (Expand / Fullscreen / None).
+- Latest design iteration synced with Canvas AI chatbot (Oct 2025).
+
+Remaining work:
+- Finalize and formally approve the UX (mobile behavior, labeling of
+  the Assistant button, auto-fullscreen rule for long responses).
+- Select the most important features from the briefing (artifacts,
+  canvas mode, rich content, settings, voice, etc.).
+- Break selected features into child implementation issues; current
+  referenced children include #3518356 (Fullscreen/Expand for Deepchat)
+  and #3554510 (Toolbar-style chatbot implementation).
+- Expand / define the chat API between the frontend and the Drupal AI
+  chat connection submodule.
+- Close meta once approved UX, feature shortlist, and child issue
+  breakdown exist.
+
+Effort 4: substantial coordination and multiple unfinished child issues
+with API and implementation scope still to be defined.

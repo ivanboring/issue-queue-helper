@@ -1,0 +1,28 @@
+Issue 3518180: Do not store thread ID in server session
+
+Current status: Needs work. Two MRs exist (!896 abandoned, !907 active).
+Per DrupalCon Vienna 2025 discussion (comment 16347634), scope was
+downsized from full browser-localStorage history implementation to
+only removing thread ID from the server-stored session (PrivateTempStore)
+to stop breaking page cache.
+
+Remaining work:
+1. Clean up MR 907. harivansh accidentally pulled from 2.x (comment
+   16355369) producing 57-commit mess; either rebase cleanly onto
+   1.2.x or open a fresh MR from valthebald's or harivansh's branch
+   with only the targeted diff.
+2. Finish the targeted backend changes: remove getCurrentThreadsKey /
+   setCurrentThreadsKey / removeCurrentThreadsKey from
+   AiAssistantApiRunner; simplify generateUniqueKey / resetThread /
+   setThreadsKey so no thread_id is written to PrivateTempStore.
+3. Stop emitting thread_id via drupalSettings in ChatForm.php,
+   DeepChatFormBlock.php and ChatFormBlock.php; client (deepChatSession
+   in deepchat-init.js, plus form-stream.js) must source thread_id
+   from localStorage and request a fresh one via DeepChatApi::setSession
+   when missing.
+4. Add hijacking protection: bind thread_id to a random secret stored
+   client-side; validate secret server-side on each request (the
+   deepChatSession.secret field in MR 907 is currently unused).
+5. Kernel/Functional test coverage for the new flow; verify no session
+   is started for anonymous users so Internal Page Cache still applies.
+6. Reviewer sign-off from lpeabody / marcus_johansson.

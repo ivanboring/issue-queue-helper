@@ -1,0 +1,24 @@
+Issue 3518951: Allow rendering HTML snippets and other programming-language code in the AI Chat Generation Explorer.
+
+Status: Needs work. MR !555 is open against ai_api_explorer ChatGenerator.php.
+
+Current MR approach:
+- Adds processResponseText() helper in ChatGenerator.
+- Uses three regex passes:
+  1. Triple-backtick fenced blocks -> <div class="code-block-wrapper"><span class="language-indicator">lang</span><pre><code>escaped</code></pre></div>
+  2. Single-backtick inline -> <code class="inline-code">...</code>
+  3. Pre-existing <pre><code> blocks -> re-wrapped with consistent styling.
+- Called at lines ~316 (non-streamed response) and ~360 (streamed chunk).
+- htmlspecialchars() used to escape HTML so the raw markup is displayed rather than rendered.
+- sarvjeetsingh pushed an update (comment #15) refining handling of fenced vs inline vs HTML blocks after prashant.c reported special-character rendering issues.
+
+Remaining work (why still "Needs work"):
+1. Regression verification: prashant.c / ishani patel reported broken rendering with special characters and long prompts ("Give me a sample PHP code"). Maintainer needs to confirm second push actually resolves these cases across providers (OpenAI, Gemini, Anthropic).
+2. Streaming: re-running a stateful regex on every streamed chunk can mis-detect unbalanced backticks. Likely needs buffering until fences close, or post-processing on stream finalize rather than per chunk.
+3. CI: unrelated test failure noted on MR; needs rebase on 2.0.x-dev and a clean pipeline.
+4. Tests: no automated test coverage added for processResponseText(); a simple unit test with fixture strings (fenced html, fenced php, inline code, mixed, nested) would harden it.
+5. Styling: CSS hooks (code-block-wrapper, language-indicator, inline-code) referenced but stylesheet additions to ai_api_explorer.libraries.yml / css/ should be confirmed / added so output actually looks right out of the box.
+6. Security: double-check escaping path — language label is pulled from user-controlled model output and interpolated into the span; must be htmlspecialchars'd too.
+7. Consider using a shared util (e.g., a small markdown-to-safe-html helper) so the same processing can be reused by the deep_chat / assistant UIs that render chat messages, avoiding divergence.
+
+Overall scope is small and localized to one file plus maybe a tiny CSS/library addition and a unit test. Main cost is reproducing the reported bugs and polishing the streaming case. Estimate 2 / 5 remaining effort.

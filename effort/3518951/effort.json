@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR 555 exists with regex-based code-block formatting; needs verification of special-char regression fix, test coverage, and re-review.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

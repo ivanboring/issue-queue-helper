@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR ready; only remaining work is removing allow_failure on the tag-only CI job (or adding retry) per reviewer feedback.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

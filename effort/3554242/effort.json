@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "META policy: consensus forming on core deprecation flow; needs final decision, change-record adoption, spawn child deprecation issues. No MR.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

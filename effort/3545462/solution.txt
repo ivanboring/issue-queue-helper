@@ -1,0 +1,12 @@
+Issue 3545462 - Move the input of structured output to an object
+
+Status: Needs work (version bumped to 2.0.x-dev)
+MRs: !873 (original), !1114 (2.0.x), !1115 (1.3.x)
+
+Core work is done and already merged to 1.3.x (commit e8eb3a72) and forward ported to 2.0.x (7d256a9a). The StructuredOutputSchema DTO was implemented with name/description/strict/schema fields, toArray/fromArray, BC for json_schema key, deprecation notices for setChatStrictSchema/getChatStrictSchema, documentation in call_chat.md, and tests.
+
+Remaining work (per marcus_johansson comment #16488866, 2026-02-27):
+- Fix the cherry-pick of the test in the 2.0.x branch (MR !1114). 1.3.0 release is unaffected.
+- jibran (2026-03-11) suggests moving the issue to track only 2.0.x now.
+
+Estimated effort: 1/5. Just a test cherry-pick fix on 2.0.x. All design decisions and implementation already settled and RTBC'd previously.

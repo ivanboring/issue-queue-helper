@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR exists with JS-hide approach; needs fix for reported toolbar-admin UI breakage, pipeline fixes, or close as duplicate of #3535101.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

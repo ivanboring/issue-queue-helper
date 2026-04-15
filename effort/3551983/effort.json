@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "No MR. Needs JSON schema config on assistant, runner plumbing to ChatInput, parse+expose structured fields via DeepChat API, JS consumer, tests, docs.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

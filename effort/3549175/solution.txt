@@ -1,0 +1,19 @@
+Goal: Surface VDB result metadata (e.g. drupal_long_id) in the Vector DB Explorer results table.
+
+File to modify:
+- modules/ai_search/src/Plugin/AiApiExplorer/VectorDBGenerator.php
+
+Approach:
+1. In getResponse(), after loading each $row from $results, also read the row's metadata/fields.
+   - Use $row->getId(), $row->getDatasourceId(), and $row->getFields(TRUE) or $row->getField('drupal_long_id') to pull indexed metadata.
+   - Alternatively loop $row->getFields() and merge values into the same row_data array used for $all_data.
+2. Extend the dynamic header-building loop so metadata keys become columns alongside getAllExtraData() keys.
+3. Handle array/multi-value field values by imploding to a string before markup.
+4. Keep the markdown converter usage only for string extra data; cast non-string metadata safely.
+5. Ensure missing metadata does not break the table (null checks, default empty string).
+
+Testing:
+- Manually run the Vector DB Explorer against an index that stores drupal_long_id; confirm the column appears and values render.
+- Verify no regression when extra data is empty or when metadata fields are absent.
+
+No tests exist for this explorer plugin; a small render-level manual QA is sufficient. Low risk, isolated UI/admin tool.

@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR direction approved by reviewer; remaining work is fixing CI/pipeline failures flagged by maintainer and ideally adding a regression test.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Add webp to allowed extensions in AiAutomatorsCKEditor managed_file and convert webp to png/jpg before sending to providers.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

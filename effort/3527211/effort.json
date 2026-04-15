@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Full docs audit against 1.1.x and rewriting outdated sections across many pages; no MR yet, broad but mechanical scope.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

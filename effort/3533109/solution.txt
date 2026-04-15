@@ -1,0 +1,18 @@
+Meta tracker for AI Logging/Observability. Scope split into buckets:
+1) Rework AI logging on Drupal Logger + Extended/Monolog (#3534876, related).
+2) Management views (cost, tokens, calls).
+3) Log export (file/db).
+4) OpenTelemetry integration (traces/spans/metrics) — MR 1065 in progress
+   adds AiLoggingEventSubscriber refactor, AiOtelSpansEventSubscriber,
+   AiOtelMetricsEventSubscriber, AiLogEventType enum, AiObservabilityUtils,
+   composer deps on drupal/opentelemetry + test_helpers, unit tests.
+
+Remaining for the META itself:
+- Land MR 1065 (review, CI, docs).
+- Track + close out sub-issues (#3534876, #3537552, #3555765, #3555898, etc.).
+- Ensure Grafana/DDEV stack docs delivered.
+- Upgrade path / migration story for existing ai_logging entities.
+- Developer docs for AI module consumers.
+
+Meta itself = coordination + checklist closure, not direct code delivery.
+Lean low: effort 2.

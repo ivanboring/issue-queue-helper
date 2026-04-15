@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Add custom-model option + conditional textfield to central AiProviderFormHelper model select; ensure providers accept arbitrary model IDs; config schema and tests. No MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

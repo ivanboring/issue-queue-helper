@@ -1,0 +1,42 @@
+Issue 3546741: Method setChatStructuredJsonSchema does not exist on provider openai
+Status: Active (no MR)
+Effort remaining: 1/5
+
+Root cause
+----------
+In modules/ai_automators/src/PluginBaseClasses/RuleBase.php around line 657-659:
+
+    if ($this->getJsonSchema()) {
+      $instance->setChatStructuredJsonSchema($this->getJsonSchema());
+    }
+
+$instance is a ProviderProxy (the chat provider). setChatStructuredJsonSchema()
+is defined on ChatInput (src/OperationType/Chat/ChatInput.php line 199), not on
+the provider / ProviderProxy. So this call fatals for every provider, not just
+OpenAI, as the reporter suspected.
+
+The ChatInput object is the $input variable created a few lines above:
+
+    $input = new ChatInput([
+      new ChatMessage("user", $prompt, $images),
+    ]);
+
+Fix
+---
+Change the call from $instance to $input:
+
+    if ($this->getJsonSchema()) {
+      $input->setChatStructuredJsonSchema($this->getJsonSchema());
+    }
+
+That matches how all other callers use the API (see AgentMemorySummarizer,
+ChatGenerator, ChatInput::fromArray, docs/developers/call_chat.md).
+
+Remaining work
+--------------
+1. One-line patch in RuleBase.php.
+2. Optional: small kernel/functional test exercising a RuleBase automator with a
+   JSON schema configured, to prevent regression.
+3. Open MR against 1.1.x (and forward-port if needed).
+
+No API change, no config change, no upgrade path needed. Effort = 1.

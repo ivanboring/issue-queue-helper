@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "No MR; new Drush command + schema-aware metadata generator; scope modest but blocked by Canvas #3545816 and direction (Drush vs AI Agent) unresolved.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

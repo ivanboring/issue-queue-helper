@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "CSS approach is correct; remaining work is just removing unrelated ImageAltText.php changes from the MR per maintainer request.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

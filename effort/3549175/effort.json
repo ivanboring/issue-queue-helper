@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Single file change in VectorDBGenerator::getResponse to include result metadata (e.g. drupal_long_id) alongside existing extra data columns.",
+    "has_mr": false,
+    "estimated_at": "2026-04-13T00:00:00Z"
+}

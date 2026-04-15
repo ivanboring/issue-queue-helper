@@ -1,0 +1,15 @@
+Issue 3493291 — Implement Process System Integration for Automators (Active, Major, category: Plan, 2.0.x-dev)
+
+Status: No merge request exists. Issue is a "plan" tracking a large architectural initiative filed Dec 2024. Last activity Dec 2025 (version bump to 2.0.x-dev, unassigned).
+
+Scope (per issue body):
+1. Process Integration: convert Automator operations to use a Process Abstraction layer, track progress, store history, handle operation states, manage lifecycle.
+2. Node Integration: add an "Automations" tab on content entities.
+3. UI Components: status display, progress indicators, operation controls, history view, results viewer.
+4. Management Features: start/stop, re-run, parameter adjustment.
+
+Current code state (repos/ai/modules/ai_automators): there is an AiAutomatorFieldProcessManager and AiAutomatorRuleRunner, plus a QueueWorker (AutomatorFieldData) and Batch folder, but no Process Abstraction Layer equivalent and no history/UI stack for run tracking. The prerequisite Process Abstraction system itself is not present in the codebase, so this depends on (or must ship with) that foundational layer.
+
+Remaining work is substantial: design + implement or adopt the Process Abstraction interface for automators, persistent history storage (entity or log), routing and controllers for the Automations tab, Twig templates, JS for live status/progress, batch/queue wiring to emit lifecycle events, re-run/parameter-adjust forms, access control, and tests.
+
+Effort: 5/5. Greenfield architectural integration spanning backend (process layer, storage), entity/content routing, and a new UI surface, with no existing MR to build on.

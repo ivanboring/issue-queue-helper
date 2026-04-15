@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "MR is a one-line defensive check; remaining work is switching catch(\\Exception) to catch(\\Throwable) per reviewer in getResponse().",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

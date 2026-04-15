@@ -1,0 +1,15 @@
+{
+    "nid": "3456768",
+    "title": "Interface suggestion for text classification operator type",
+    "status": "needs work",
+    "effort": 1,
+    "rationale": "MR !1400 is complete (full operation type, explorer, tests, docs). Only small review nits remain: add description to #[OperationType] attribute, remove .claude from .gitignore, fix NULL->null casing, and optionally fix getConfidenceScorePercentage return type. All trivial one-liner edits.",
+    "has_mr": true,
+    "mr_url": "https://git.drupalcode.org/project/ai/-/merge_requests/1400",
+    "remaining_work": [
+        "Add description parameter to #[OperationType] attribute on TextClassificationInterface",
+        "Remove .claude entry from .gitignore (unrelated to this MR)",
+        "Fix NULL -> null lowercase in TextClassificationItem type hints",
+        "Optional: fix getConfidenceScorePercentage return type (string vs float from round())"
+    ]
+}

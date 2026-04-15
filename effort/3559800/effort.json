@@ -1,0 +1,6 @@
+{
+    "effort": 5,
+    "rationale": "Discuss-only, no MR. If accepted, requires 3.x-scale refactor inverting provider/operation coupling across all providers and consumers.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

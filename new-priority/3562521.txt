@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: QA / accessibility task; valuable but not site-breaking — Normal per rubric.

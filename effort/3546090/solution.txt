@@ -1,0 +1,22 @@
+Issue 3546090: Create ChatMessage Interface
+
+Scope: Extract a ChatMessageInterface from \Drupal\ai\OperationType\Chat\ChatMessage and update references to pass by interface so custom modules can extend.
+
+Status: Active, Major, feature request, 1.1.x-dev, AI Chatbot component.
+
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/869 (status: ready)
+- Adds src/OperationType/Chat/ChatMessageInterface.php (~143 lines)
+- ChatMessage now implements the interface; doc blocks moved to interface
+- Type hints updated in ChatOutput, PromptCodeBlockExtractor(+Interface),
+  PromptJsonDecoder(+Interface), RuleBase, AiContentSuggestionsPluginBase
+- Docs (call_chat.md) updated
+
+Remaining work:
+- Code review of interface surface (method signatures, return types, nullability)
+- Verify no missed ChatMessage references in downstream submodules/providers
+- Confirm BC: ChatMessage still concrete and constructor/behaviour unchanged
+- Investigate unrelated stray changes in the MR (empty Access checker files,
+  the .php.old rename of AiSearchSetupMySqlTest) — likely need to be removed
+- CI pass and maintainer sign-off, then merge
+
+Effort: 1/5 — mechanical interface extraction, MR ready, low risk.

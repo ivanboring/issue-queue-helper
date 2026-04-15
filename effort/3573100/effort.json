@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Code fix is a tiny logic inversion in ProviderProxy already in MR 1191; only remaining work is writing a test for subagent system prompt reuse.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

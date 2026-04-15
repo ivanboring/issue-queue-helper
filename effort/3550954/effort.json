@@ -1,0 +1,1 @@
+{"effort":3,"rationale":"Refactor ~7 CKEditor plugins to store ai_prompt reference per filter_format instead of global config; add post_update migration and tests. Depends on #3549657.","has_mr":false,"estimated_at":"2026-04-13T00:00:00Z"}

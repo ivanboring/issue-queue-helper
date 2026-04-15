@@ -1,0 +1,27 @@
+Scope: follow-up to #3574611 generalizing the fix so any automator (not
+just text-to-image) and any FWA surfaces a clear, inline message when it
+cannot be configured due to missing providers or missing automators.
+
+Two broken states to address:
+1. Automator form can be saved even when no suitable provider exists
+   for the automator's operation type. Should block save (or at least
+   warn) and explain why, with a link to the providers config page.
+2. FWA configuration form is empty (no elements, no feedback) when no
+   automator has been configured yet for the target field. Should show
+   an inline message and link to the automator admin page.
+
+Implementation sketch:
+- In ai_automators/src/PluginBaseClasses (base class shared by
+  TextToImage etc.) or in AiAutomatorForm, detect provider availability
+  via the AI Provider Manager for the plugin's operation type. If none
+  configured, add a $form['#markup'] or messenger warning and either
+  disable save or return a form with a single explanatory element plus
+  a link (Url::fromRoute to ai.settings.providers).
+- In the FWA form (Plugin/FieldWidgetAction AutomatorBaseAction or the
+  alter that builds FWA config), check if any automator is configured
+  for the current field/bundle. If not, render inline message and link
+  to the automator admin/list page for the entity/field.
+- Factor helper into a trait or service so all automators / FWAs share
+  the same empty-state UX, avoiding per-plugin duplication.
+- Add/extend unit or kernel tests covering the empty-provider and
+  empty-automator render paths.

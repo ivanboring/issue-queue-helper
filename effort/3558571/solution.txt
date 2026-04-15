@@ -1,0 +1,28 @@
+Issue 3558571 - Cannot uninstall AI Search. Milvus Provider does not exist
+
+Root cause:
+When drush uninstalls ai_search, it also uninstalls ai_vdb_provider_milvus.
+The milvus module's classes/services (milvus_v2.api) are removed from the
+container before ai_search finishes tearing down its Search API server
+configuration, which references the milvus VdbProvider plugin. Drupal then
+throws:
+  "You have requested a non-existent service milvus_v2.api" and
+  "Plugin (milvus) instance class ...MilvusProvider does not exist".
+After that, ai_search is half-uninstalled and can never be removed cleanly.
+
+Remaining work (low):
+1. Add ai_search.install hook_uninstall (or hook_modules_uninstalled in
+   ai_vdb_provider_milvus) that deletes/cleans any search_api.server.*
+   configuration whose backend is ai_search and whose database_settings
+   reference the provider being uninstalled - before the plugin class
+   disappears.
+2. Alternatively, in ai_vdb_provider_milvus.install hook_uninstall, detect
+   dependent Search API servers and either remove them or swap to a null
+   backend so later config save does not try to instantiate MilvusProvider.
+3. Add a test (kernel) installing ai_search + ai_vdb_provider_milvus with
+   a configured server, then uninstalling both and asserting no fatal.
+4. Release note / update hook to help sites already stuck in the broken
+   half-uninstalled state (delete orphan search_api server configs).
+
+Scope is small: one install file + one kernel test.
+Effort: 2/5.

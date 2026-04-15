@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "No MR yet; need script to check backport tags against branches, test it, update release docs, and review process changes.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

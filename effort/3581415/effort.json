@@ -1,0 +1,6 @@
+{
+    "effort": 1,
+    "rationale": "Tiny docs-only MR adding 2 provider rows to matrix.md; MR ready, no code changes, just maintainer review and merge.",
+    "has_mr": true,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

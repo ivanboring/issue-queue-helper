@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR exists with one new form + config filter hooks; needs rebase to 2.0.x, fix AudioToAudio upload regression, add schema+tests.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

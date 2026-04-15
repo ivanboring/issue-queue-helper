@@ -1,0 +1,30 @@
+Issue 3454236: Create simple way to iterate for rule (Automators)
+
+Goal
+Provide a developer-facing UI to iterate quickly on an AI Automator
+rule (prompt, temperature, model) against a chosen entity/context,
+without the current "edit field settings -> save -> edit content ->
+resave" loop.
+
+Current state in repos/ai
+- ai_automators has FieldWidgetAction plugins and an automators_tool
+  entity type, which already give per-field in-form triggers.
+- No dedicated "rule explorer / prompt playground" route exists.
+- No MR on the issue. Akhil babu forked 2025-10-29 but pushed nothing.
+
+Proposed remaining work
+1. Add a route like /admin/config/ai/ai-automators/{automator}/iterate
+   that loads a selected automator config.
+2. Build a form with: entity picker (source of context/tokens),
+   editable prompt + advanced settings (temperature, model), and a
+   "Run" button that invokes the automator runner in place via AJAX.
+3. Render raw output (JSON / text / file preview) inside the form so
+   the developer can re-edit the prompt and re-run without page loads.
+4. Persist tweaks back to the automator config on explicit save; keep
+   ephemeral edits otherwise.
+5. Handle edge cases Marcus flagged: file/binary outputs, entity
+   reference rules that cascade, and Token-based input resolution.
+6. Tests: kernel test for runner invocation + functional JS test for
+   the iterate form.
+
+Effort: 4/5 remaining (new UI surface + runner wiring + edge cases).

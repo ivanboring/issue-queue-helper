@@ -1,0 +1,13 @@
+Issue 3563397: Fix PHPStan issues on AI Chatbot (Active, Major, task)
+
+Remaining work:
+- Wait for/confirm ChatConsumer parent work is merged into 2.0.x.
+- Rebase MR !1060 onto latest 2.0.x.
+- Run phpstan at level 7 on modules/ai_chatbot and resolve remaining errors
+  (type hints, nullability, array shapes, generics, missing return types).
+- Mark MR ready for review and address any CI feedback.
+- Scope is bounded to a single submodule (ai_chatbot).
+
+Effort: 2/5 (REMAINING) — a contributor (danrod) has volunteered and
+Marcus already opened a draft MR; primary blocker is an external
+dependency (ChatConsumer), not complexity.

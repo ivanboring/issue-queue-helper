@@ -1,0 +1,23 @@
+Issue 3579545: Error with multiple CKEditor actions with ai_observability module installed
+
+Status: Active, Major, AI CKEditor, 1.2.x-dev
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1331 (ready)
+
+Problem:
+TypeError in AiProviderResponseBaseEvent::getOutput() - strict OutputInterface return type but $output can be null. When ai_observability is enabled, event subscribers (AiLoggingEventSubscriber, AiOtelMetricsEventSubscriber, AiOtelSpansEventSubscriber) call getOutput() without null checks, causing fatal errors across CKEditor AI tools (Generate, Modify, Reformat, Fix spelling, Summarize, Translate). Reproduced with ai_provider_azure.
+
+Current MR 1331 (by murz):
+- Widens AiProviderResponseBaseEvent::getOutput() return to ?OutputInterface
+- Adds if ($payload) guard in AiLoggingEventSubscriber
+- Only 2 files changed
+
+Gaps:
+- AiOtelMetricsEventSubscriber line 65 and AiOtelSpansEventSubscriber line 174 may still need null guards per scontzen's analysis
+- Does not address root cause (why Azure provider returns null output) - marcus_johansson points to #3579931 (doIterate vs getIterator in 1.2.x) as upstream cause
+- murz notes #3567673 will properly type input/output interfaces long-term
+- "Fix spelling" reported still broken after ai_observability uninstalled - separate sub-issue
+
+Remaining effort: 2/5
+- MR is small and nearly complete; minor review cycle to verify all three subscribers are covered
+- Root cause fix is scoped to other issues (3579931, 3567673)
+- Primary work left: review, possibly add null guards to otel subscribers, merge

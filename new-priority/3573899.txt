@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Planning / RFC issue without committed scope; Normal until concrete work is queued.

@@ -1,0 +1,6 @@
+{
+  "effort": 4,
+  "rationale": "Spec-only; tooltip/icon/location decisions pending, blocked by #3560206, then build shared CSS/JS library and refactor multiple submodules. No MR yet.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

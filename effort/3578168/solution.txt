@@ -1,0 +1,17 @@
+Issue 3578168 — Streamed chatbot agent response (Needs work, Major, 1.2.x-dev)
+
+Problem: AiAssistantApiRunner::process() delegates to AgentRunner::runAsAgent() when an assistant has an ai_agent set, but never forwards $this->streaming. The ChatInput therefore never has setStreamedOutput(TRUE), so solve() always returns a completed ChatMessage rather than a StreamedChatMessageIteratorInterface.
+
+Existing MR !1304 (d0t15t, later touched by anjaliprasannan):
+- AiAssistantApiRunner.php: passes $this->streaming into runAsAgent().
+- Service/AgentRunner.php: new optional bool $streaming = FALSE; when TRUE calls $input->setStreamedOutput(TRUE); if $agent->solve() returns a StreamedChatMessageIteratorInterface, wraps it directly in a ChatOutput and returns.
+
+Needs-work reason (harivansh, 2026-03-17): the chatbot streaming path assumes simple incremental text and is not semantically compatible with agent/tool-calling flows — intermediate chunks may not reflect the final assistant message once tools mutate history.
+
+Remaining work to land (lean):
+1. Gate: only enable streaming when the agent is a single-shot/plain-LLM agent, or only stream the final LLM loop after tool calls have resolved. Detect multi-loop/tool-calling via the agent interface and fall back to non-streaming aggregation otherwise.
+2. Tests: add kernel/unit coverage in ai_assistant_api for streaming=TRUE with an agent-backed assistant (mock agent returning StreamedChatMessageIteratorInterface) and a tool-calling agent (ensure non-streaming fallback).
+3. Verify behaviour when the agent requires multiple LLM loops before the final streamed response (explicit task in issue summary).
+4. Small doc/changelog note on the new optional $streaming param (BC-safe).
+
+Effort: 2/5. Patch surface is two files plus a couple of tests; main risk is the agent/tool-call gating decision, which is scoped and already called out.

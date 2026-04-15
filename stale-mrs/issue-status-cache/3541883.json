@@ -1,0 +1,4 @@
+{
+  "status": "needs work",
+  "title": "Custom fields without field_ prefix are not extracted for translation"
+}

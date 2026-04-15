@@ -1,0 +1,13 @@
+Issue 3580095 (Active, Major, task): Add regression test coverage for RestrictToTopic topic matching.
+
+Scope: Test-only. Parent issue (#3579079) already fixed case-insensitive topic matching in RestrictToTopic::processInput(). This child issue only asks for automated test coverage to prevent regression.
+
+Remaining work:
+- Add a focused PHPUnit test (likely Kernel test under repos/ai/tests/src/Kernel or Unit) for Drupal\ai\Plugin\AiGuardrail\RestrictToTopic covering:
+  - case-insensitive topic matching
+  - exact-case precedence when both cases present
+  - ambiguous valid/invalid topics differing only by case
+- Run PHPUnit coverage locally via ddev.
+- Open MR against 1.3.x-dev.
+
+No MR exists yet. Single plugin, single file of tests. Minimal risk, mechanical work. Effort 2/5.

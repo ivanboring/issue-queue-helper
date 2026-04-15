@@ -1,0 +1,3 @@
+Minor
+Current: Normal
+Reason: Replace json_encode/json_decode with core Json::encode/decode; coding-style/dev ergonomics task with no functional impact.

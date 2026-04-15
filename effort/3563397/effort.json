@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Bounded PHPStan cleanup in ai_chatbot; draft MR exists, mainly blocked waiting on ChatConsumer merge then rebase/finalize fixes.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

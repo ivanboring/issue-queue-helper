@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Small fix in GeneralHelper::preprocessImageStyle; derivative file entity lacks filemime/filename, causing invalid media_type in vision payload.",
+  "has_mr": false,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

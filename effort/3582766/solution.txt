@@ -1,0 +1,14 @@
+Issue 3582766: Create a skill that scaffolds new operation types for the AI module
+Status: Needs work
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1399 (.agents/skills/create-operation-type/)
+
+Remaining work (from ahmad khader review 2026-04-13):
+1. (Critical) Genericize Item class templates in SKILL.md — current templates hardcode classification shape (label + confidenceScore, getConfidenceScorePercentage()). Replace with {field_name}/{score_field} placeholders so non-classification shapes (e.g. ExtractiveQA: answer/score/start/end) are supported naturally.
+2. (Medium) Resolve doc-link contradiction: Step 8a generates HEAD links while Critical Rule (line 758) says link to 2.0.x. Pick one (prefer linking to the actual existing source file/branch) and make templates + rule consistent.
+3. (Medium) Clarify in SKILL.md that OutputInterface methods (getNormalized(), etc.) are untyped in the interface and that concrete classes deliberately narrow the return type — prevents agents from second-guessing generated typed returns.
+4. (Low) Note that when normalized contains Item objects, toArray() must serialize them via array_map (as TextToImageOutput does), not return raw objects like TextClassificationOutput. Add a guard/check in the skill guidance or verify script.
+5. (Low) Fix PascalCase→snake_case regex in verify-operation-type.php to handle consecutive uppercase (AIAssist → ai_assist, not a_i_assist).
+
+Optional follow-up (comment #16547368): consider new operation-type tickets for token classification (NER), fill-mask, zero-shot classification; and address #3582819 comment 11.
+
+Scope: markdown template edits + small PHP regex tweak in verify script. No Drupal core/plugin logic. Low effort.

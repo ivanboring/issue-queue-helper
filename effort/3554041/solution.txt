@@ -1,0 +1,7 @@
+Issue 3554041 (Active, Major, feature request): "Context-aware prompt generation (Drupal content, internal links, styles)".
+
+Status: Feature request asking for a unified Drupal Context Service to enrich AI prompts with node metadata, internal links, editorial styles, and SEO. Proposes changes in ai_core/ai_utils, ai_agents, ai_automators, and seo_ai integration, plus optional MCP exposure.
+
+Resolution path: Maintainer (marcus_johansson) indicated this work is already underway in the separate ai_context project (drupal.org/project/ai_context) and proposed moving the issue there. Reporter (devator) agreed on 2026-02-19 but lacks permission to move. Only remaining action in the ai queue is for a maintainer to move/close the issue — no code work required in the ai module itself.
+
+Remaining effort: 1 (trivial administrative action).

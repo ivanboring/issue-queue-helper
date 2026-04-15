@@ -1,0 +1,6 @@
+{
+    "effort": 2,
+    "rationale": "Localized bug in DeepChatApi streaming: startSession() called inside StreamedResponse callback after headers sent; move before stream.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

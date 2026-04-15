@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Documentation-only: add one link/entry for ai_budget_control to README related modules section. MR already exists and is ready.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

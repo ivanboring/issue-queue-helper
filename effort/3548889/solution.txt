@@ -1,0 +1,27 @@
+Meta/Plan issue: create a process for generating OpenAI-compatible providers
+from a metadata file, reducing the explosion of per-provider contrib modules.
+
+Current state:
+- Plan-category Meta issue, Major priority, AI Core module, 2.0.x-dev.
+- No merge request, no patches, no child issues linked yet.
+- Active design disagreement: marcus_johansson proposes keeping OpenAI SDK in
+  core and adding a metadata-driven "OpenAI compatible providers" UI;
+  b_sharpe and dan2k3k4 push back, arguing provider code and the SDK should
+  live in a separate ai_provider_openai_base module so Gemini-only sites are
+  not forced to carry OpenAI dependencies.
+- afoster is exploring UX mocks; kristen pol raised default-provider concerns
+  tied to Drupal CMS direction.
+
+Remaining work:
+1. Reach architectural consensus (SDK in core vs dedicated base module).
+2. Define the metadata file schema (models, context windows, modalities,
+   endpoint, auth style) and where it lives.
+3. Build the "OpenAI compatible provider" setup UI and registration flow.
+4. Decide default/featured providers (e.g. OpenRouter) and discoverability
+   of providers requiring extra module installs.
+5. Migrate existing OpenAI-like providers (fireworks, litellm, ollama, etc.)
+   to the metadata-driven approach and deprecate redundant modules.
+6. Spawn child issues for each of the above and track here.
+
+Effort 5: broad meta spanning architecture, schema, UI, migration, and
+multiple child issues with no consensus or MR yet.

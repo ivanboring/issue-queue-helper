@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "Root cause known (cron time=1 annotation). MR exists; needs maintainer decision on count- vs time-based limit, then small tweak.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

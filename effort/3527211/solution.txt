@@ -1,0 +1,9 @@
+Docs task: update documentation to reflect 1.1.x changes (API, config, behavior shifts from 1.0.0 baseline). No MR exists; only a minor URL fix was noted by sijumpk. Remaining work:
+
+1. Audit current docs against 1.1.x (and now-default newer branch) codebase.
+2. Identify outdated/broken/incomplete sections (APIs, configuration options, examples).
+3. Rewrite or annotate affected pages; consider version-specific notes.
+4. Open an MR against the current default branch (not 1.1.x, per maintainer comment) to avoid merge conflicts.
+5. Request review.
+
+Effort driven by breadth of the docs tree and need to cross-check each page against code, not by technical difficulty.

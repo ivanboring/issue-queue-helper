@@ -1,0 +1,70 @@
+Solution sketch for issue 3553000 — Beautified AI log detail page
+==================================================================
+
+Goal: Replace the current raw YAML/JSON dump in AI Usage Reports with a
+user-friendly detail page that renders individual JSON fields of an AI
+log entry via Views, keyed off the log entry UUID.
+
+Proposed approach
+-----------------
+1. Create a new Views field plugin "Log Value" in
+   modules/ai_logging/src/Plugin/views/field/LogValue.php that:
+   - Takes a JSONPath expression as a plugin option.
+   - Loads the configured JSON-containing field (extra_data, configuration,
+     or any text/long_text field on ai_log) from the current row.
+   - Evaluates the JSONPath against the decoded JSON and renders the result
+     (scalars as plain text, arrays/objects as a nested <dl> or table).
+   - Exposes a "Format" option (auto / code / text / number / datetime).
+
+2. Add a Views page display (new view or new display on ai_logs view) in
+   config/install/views.view.ai_log_detail.yml:
+   - Path: /admin/config/ai/log/{uuid}
+   - Contextual filter (argument) on ai_log.uuid.
+   - Row style: fields, single-row result.
+   - Uses multiple "Log Value" fields, one per JSONPath of interest
+     (e.g. $.messages, $.response.choices[0].message.content, $.usage.*,
+     $.model, $.provider, $.duration, etc.).
+
+3. Register a task/menu link so the detail page is reachable from the
+   existing ai_logs listing (ai_logging.links.task.yml / menu links or a
+   Views "Link to entity" adjustment on the list view).
+
+4. Replace or complement LogViewBuilder::build() so the canonical
+   /ai-log/{ai_log} route either redirects to, or embeds, the new Views
+   page. Keep the raw JSON reachable behind a "Raw data" tab for debugging.
+
+5. Add a JSONPath evaluator. Options:
+   - Require galbar/jsonpath or softcreatr/jsonpath via composer, OR
+   - Implement a minimal dotted-path resolver if JSONPath feature set can
+     be limited (supports $.a.b, $.a[0].b, $.a.*).
+
+6. Tests:
+   - Kernel test for LogValue plugin: feed known JSON + path, assert output.
+   - Functional test: create an ai_log entity, visit /admin/config/ai/log/{uuid},
+     assert beautified fields render and the contextual filter works.
+
+7. Docs: update modules/ai_logging/README.md with the new URL, how to add
+   more JSONPath fields via Views UI, and the permission required.
+
+Files likely touched / added
+----------------------------
+- modules/ai_logging/src/Plugin/views/field/LogValue.php (new)
+- modules/ai_logging/ai_logging.views.inc or hook_views_data_alter (new/updated)
+- modules/ai_logging/config/install/views.view.ai_log_detail.yml (new)
+- modules/ai_logging/config/install/views.view.ai_logs.yml (link column update)
+- modules/ai_logging/src/ViewBuilder/LogViewBuilder.php (optional slim-down)
+- modules/ai_logging/ai_logging.routing.yml (optional, if custom route)
+- modules/ai_logging/composer.json or top-level composer.json (JSONPath lib)
+- modules/ai_logging/tests/src/Kernel/LogValueFieldTest.php (new)
+- modules/ai_logging/tests/src/Functional/LogDetailPageTest.php (new)
+
+Risks / unknowns
+----------------
+- Choice of JSONPath library (licensing, maintenance).
+- Backwards compatibility of existing /ai-log/{ai_log} route and permissions.
+- Performance on very large extra_data blobs; may need length caps.
+- Whether the view should be overridable by site builders without losing
+  upgrade path (feature export vs config_ignore).
+
+Remaining effort: 3/5 — new Views field plugin, config view, small route
+wiring, and tests. Scoped to one module, no cross-cutting refactor.

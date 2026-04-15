@@ -1,0 +1,29 @@
+Issue 3542117 - Chat UI Additional Features - Threads, Context & History
+Status: Active (feature request, Major, 2.0.x-dev, component: AI Chatbot)
+MR: none
+
+Scope (from issue body):
+1. Context-aware chat: let user pick whether AI acts on entire site / current page-node / specific field or UI element / additional contexts.
+2. Multiple chat threads: switch between conversations, each with own history.
+3. Reverting chat history: roll back N turns; also undo whatever agent actions were applied to Drupal.
+4. Persistence across navigation: chat stays alive across refresh and page navigation, enabling multi-page workflows.
+
+Current state in repos/ai/modules/ai_chatbot:
+- DeepChat-based UI (js/deepchat-init.js, src/Plugin/Block/DeepChatFormBlock.php, src/Controller/DeepChatApi.php).
+- Legacy ChatForm (src/Form/ChatForm.php) with form-stream.js.
+- Only session-level state via src/Controller/ResetSession.php; no persisted threads, no context switcher, no undo.
+
+Remaining work to deliver the umbrella:
+- Data model + storage for multiple named threads per user, with message history (entity or keyvalue), plus schema/migrations.
+- Thread switcher UI in DeepChat panel; create/rename/delete; load history on switch; route/API endpoints for CRUD.
+- Persistent chat panel across page loads (likely Drupal behavior attached to admin toolbar / off-canvas; survives full navigations via localStorage + server-side thread id).
+- Context selector widget (site / current node / specific field) feeding context payload into the agent prompt; needs Drupal route context detection and field picker UI.
+- Rollback: per-turn message pointers plus a reversible action log from the AI Agents subsystem (record entity CRUD operations with inverse ops); UI control to rewind N turns and replay undo.
+- Permissions, tests, docs.
+
+Effort estimate (remaining, 1-5 scale): 5
+- Multi-thread persistence: ~3 alone.
+- Context injection with field-level selector: ~2-3.
+- Agent action rollback: ~4-5, requires cross-module reversible-action infrastructure in ai_agents.
+- Navigation persistence: ~2.
+Combined umbrella is a 5. Recommend splitting into child issues per feature before implementation.

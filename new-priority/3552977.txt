@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: META/plan issue tracking design system style changes; exploratory with no concrete scope or MR, typical feature planning.

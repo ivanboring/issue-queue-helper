@@ -1,0 +1,25 @@
+Issue 3464266: UI text inconsistencies and UX issues of main assistant plugin (AI CKEditor).
+
+Current state:
+- Status: Active (1), Major, 2.0.x-dev, component AI CKEditor.
+- MR !1241 opened by annmarysruthy on 2026-02-24, status "ready".
+- MR diff updates microcopy in AiCKEditorPluginBase and 6 plugins (Completion, ModifyPrompt, ReformatHtml, SpellFix, Summarize, Tone, Translate):
+  * "Generate" -> "Generate content"
+  * "Response from AI" -> "AI response"
+  * Long response description -> "Optionally, edit the AI response above before saving."
+  * "Save changes to editor" -> "Save changes"
+  * "AI provider" -> "Select AI provider"
+  * Verbose provider description -> short "Learn more about providers" link.
+  * "What would you like to ask or get ideas for?" -> "AI instruction"
+- These match the Before/After table in the issue summary.
+
+Not yet covered by the MR:
+- Plugin label "Completion" -> "Generate or Edit" and its description (need to verify in Completion.php annotation).
+- Error message copy update.
+- "Insert below" button (CKEditor 5 premium-style append-next-paragraph).
+- HTML output ingestion (currently markdown; should be HTML filtered by CKEditor data model).
+- Selected-text editing inside Completion.php.
+
+Open question (raised by annmarysruthy 2026-02-24): selected-text editing overlaps with the existing ModifyPrompt plugin. Maintainer likely needs to scope Completion down to generation only, which would remove two of the three remaining feature items from this issue and push them to separate tickets or close as won't-fix.
+
+Remaining work for this ticket is small: a maintainer review pass on MR !1241, a decision on scope (drop Insert-below/HTML/selection or split out), possibly the Completion plugin label/description + error-message strings if missed, then merge. Estimated effort 2/5.

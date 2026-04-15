@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Chatbot closes itself irrecoverably when a modal opens during CKEditor media insertion – a visible UX bug blocking a common editor flow.

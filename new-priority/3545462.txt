@@ -1,0 +1,3 @@
+Major
+Current: Major
+Reason: Architectural task to introduce a StructuredOutputSchema DTO, improving API ergonomics and alignment with Symfony AI. Cross-cutting change to ChatInput API.

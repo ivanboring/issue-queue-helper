@@ -1,0 +1,19 @@
+<h2>Outdated Issue Report: #3559273</h2>
+
+<strong>Issue:</strong> <a href="https://www.drupal.org/project/ai/issues/3559273">Please install the league/commonmark library to allow the AI Chatbot messages to be formatted</a>
+<strong>Status:</strong> Active
+<strong>Component:</strong> AI Chatbot
+<strong>Last updated:</strong> 2025-12-22
+<strong>Category:</strong> Superfluous
+
+<h3>Why this may be outdated</h3>
+<p>This is filed as a bug report but is actually a user support question: "I ran composer require, the package is in my composer.json, I cleared cache 12 times but the warning still shows." There is no proposed code change.</p>
+<p>The warning is by design. The current <code>repos/ai/composer.json</code> declares <code>league/commonmark</code> as an optional <strong>suggest</strong> dependency:</p>
+<pre>"suggest": {
+    "league/commonmark": "Allows previewing of chunked content when configuring the fields to be indexed in AI Search, and formats messages in the AI Chatbot module."
+}</pre>
+<p>This is the correct place for an optional formatting library — putting it in <code>require</code> would force every AI module user to install commonmark even if they don't use the chatbot. The warning displayed by AI Chatbot when the library is missing is the intended behaviour.</p>
+<p>The user's actual problem (warning persists after installing the library) is almost certainly a Drupal autoloader / class cache issue local to their site, not something the AI module can fix from its source. The issue targets <code>1.2.3</code>, an obsolete patch release, and has had no developer engagement.</p>
+
+<h3>Recommended action</h3>
+<p>Close as superfluous (support request). Direct the reporter to the Drupal Slack #support or #ai channels for the autoloader troubleshooting; the AI module behaviour itself is correct.</p>

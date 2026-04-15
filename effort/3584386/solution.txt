@@ -1,0 +1,19 @@
+Issue 3584386 — Discussion: Install major providers in AI module kernel tests to catch WSOD regressions.
+
+Status: Active, Major, category = plan. No merge request.
+
+Context:
+- Motivated by #3584344 where a handleApiException signature change (Exception -> Throwable) silently broke downstream providers (Anthropic etc.) because AI module CI does not install providers.
+- Original proposal: add kernel test/trait that installs OpenAI, Anthropic, Ollama, Huggingface providers alongside AI and asserts container build + plugin discovery works.
+- Counter-proposal from abhisekmazumdar: installing providers creates tight coupling — broken provider release blocks AI merges; advisory-mode erodes signal; version pinning creates maintenance burden. Suggests instead:
+  1. Custom PHPStan rule in AI module that detects parameter type widening on overridable methods in abstract/@api classes (catches LSP violations statically, zero coupling). Current PHPStan level is 1; a targeted custom rule avoids bumping global level.
+  2. Optional: publish phpstan-extension package providers opt into, running level 6 against AI contracts.
+  3. Optional nightly cross-repo PHPStan job pulling latest provider tags against AI dev branch (non-blocking).
+
+Remaining work to resolve:
+1. Maintainer decision on direction (kernel-test vs static-analysis-first vs hybrid).
+2. If kernel test path: design test trait, pick provider set, decide blocking vs advisory, pin versions, add CI job — moderate effort, plus ongoing maintenance.
+3. If PHPStan rule path: write custom rule detecting param type widening on overridable methods, add tests, wire into existing phpstan config — contributor offered to draft.
+4. Document the chosen policy so future regressions like #3584344 are caught.
+
+Effort assessment: 3/5. Not trivial — requires architectural decision and non-trivial implementation of either a kernel integration harness (coupling cost) or a custom PHPStan rule (writing + testing the rule). Scope is bounded and a volunteer (abhisekmazumdar) has offered to draft the PHPStan alternative.

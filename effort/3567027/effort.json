@@ -1,0 +1,6 @@
+{
+    "effort": 3,
+    "rationale": "No MR. Requires altering core entity form display to expose config-translation route; depends on core bug #2546212. Scoped workaround feasible.",
+    "has_mr": false,
+    "estimated_at": "2026-04-14T00:00:00Z"
+}

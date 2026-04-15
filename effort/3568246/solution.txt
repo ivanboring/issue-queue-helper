@@ -1,0 +1,9 @@
+Issue: Toolbar Chatbot runs fold-out animation on page reload when state restored from localStorage.
+
+Solution direction:
+- In modules/ai_chatbot/js/toolbar-chatbot.js, when restoring the opened state from localStorage on DOMContentLoaded, apply the 'ai-chatbot-opened' class without triggering the fade-in/fold-out animation. Add a temporary no-transition/no-animation class on the wrapper for the initial paint, then remove it on next frame (requestAnimationFrame) so subsequent toggles animate normally.
+- Review CSS keyframes (ai-chatbot-fade-in / fade-out) and ensure initial-load state uses a non-animated variant.
+- Address reviewer question (joshua1234511): anonymous users share localStorage only within their own browser (not across users), so behavior is fine; document/confirm in MR. If desired, scope key per session or skip persistence for anon.
+- Also consider UX fix: toolbar can't be closed when left menu is in large mode (hidden behind it) - may be separate follow-up.
+
+MR 1428 is the work-in-progress; remaining work is small adjustments and review response.

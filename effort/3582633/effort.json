@@ -1,0 +1,6 @@
+{
+  "effort": 2,
+  "rationale": "MR bloated with 68+ unrelated files; remaining work is trimming diff to docs + conventions check + test annotations. Scoped cleanup, not new design.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "Downsized scope and working PoC exist, but MR 907 has commit mess from wrong branch pull and needs rework plus security/hijacking review.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

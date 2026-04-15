@@ -1,0 +1,22 @@
+Issue 3552140: (Discuss) Improve the add/edit Agent UI to make it less overwhelming
+
+Status: Active, Major, feature request, component AI Agent. No MR.
+
+Scope (remaining):
+- Redesign the add/edit Agent form so the page is not overwhelming when many
+  tools and per-tool refinement fieldsets are stacked on one form.
+- Move the "Add tool" picker and per-tool configuration into a modal/tray,
+  only showing tools already attached to the agent in the main form.
+- Decide layout direction (modal/tray vs. tabs for basic settings, tools,
+  per-agent model) based on UX review currently pending (Needs UX review tag).
+- Coordinate with #3519692 (tool finder/browser, fixed) and #3552047
+  (tool restriction UI) so the add-tool flow integrates cleanly, and with
+  #3552038 (tool instances) so multiple configured instances of a tool work.
+- Consider a simple/advanced toggle or permission-gated view so site builders
+  see a small curated tool set by default (raised by yautja_cetanu, ultimike).
+- Improve the "Default information tools" section discoverability/config UX.
+- Implement in ai_agents module agent entity form, update tests and docs.
+
+Remaining effort: 4/5. Direction is still being debated, UX review is not
+back, no MR exists, and the implementation spans a non-trivial form rewrite
+plus modal/tray integration and coordination with several related issues.

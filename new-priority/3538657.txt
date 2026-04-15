@@ -1,0 +1,3 @@
+Normal
+Current: Major
+Reason: Documentation restructuring task to split chatbot docs from Assistant API; useful polish but low user impact.

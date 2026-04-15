@@ -1,0 +1,6 @@
+{
+  "effort": 1,
+  "rationale": "Move inline max-height/overflow style from AiPrompt Element to a CSS file, add library, attach it on render. Trivial cleanup per maintainer.",
+  "has_mr": true,
+  "estimated_at": "2026-04-14T00:00:00Z"
+}

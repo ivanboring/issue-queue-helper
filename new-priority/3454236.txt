@@ -1,0 +1,3 @@
+Minor
+Current: Major
+Reason: Flagged in outdated-issues as stale (>12 months of inactivity) with no clear current use case; downgrading per policy.

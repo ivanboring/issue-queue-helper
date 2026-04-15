@@ -1,0 +1,26 @@
+Issue 3552977 is a META tracking the AI Design System style-changes/migration
+effort. It has no merge request of its own; remaining work is the sum of its
+child issues.
+
+Tracked children (all still Active or Needs work as of last scrape):
+- #3545816 (Canvas): Simple approach to bringing advanced metadata into
+  Canvas AI — Needs work, assigned to akhil babu. Covers two listed bullets
+  (advanced context as second field, two-step basic->advanced flow).
+- #3552985: AI Generated Component Metadata with Drush — Active.
+- #3552996: Expose design system CSS variables in a DB field with override
+  semantics — Active.
+- #3552998: AI Agents can change design system CSS variables from prompt or
+  image — Active.
+- Possibly duplicate: canvas #3541783 (flagged by yautja_cetanu).
+
+Remaining effort to close the META:
+1. Land #3545816 (close to done, in needs work).
+2. Implement and land the three Active AI issues, each requiring new fields,
+   services, and agent/tooling integration.
+3. Resolve duplicate status of canvas #3541783.
+4. Verify end-to-end: AI agents can read component metadata, read/write CSS
+   variable overrides, and generate migrations.
+5. Close META once all children are fixed.
+
+Scope spans two projects (ai, canvas), multiple subsystems (component
+metadata, DB-backed CSS variables, agent tools, Drush commands) — effort=4.

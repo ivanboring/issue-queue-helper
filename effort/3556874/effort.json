@@ -1,0 +1,6 @@
+{
+  "effort": 3,
+  "rationale": "MR exists in one file; needs Batch API refactor for mass delete, switch to ConfirmFormBase, restore parent::buildForm, add tests and docs.",
+  "has_mr": true,
+  "estimated_at": "2026-04-13T00:00:00Z"
+}

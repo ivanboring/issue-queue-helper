@@ -1,0 +1,15 @@
+META tracker: "[META] AI Design Migration - No file write access" (nid=3552968, Active, Major, 2.0.x-dev).
+
+Scope: Explore AI-powered design migration in environments lacking direct filesystem write access. AI interprets inputs (uploaded image, context centre description, MCP endpoint) and generates a complete Drupal visual theme using configuration entities, database, or API-based mechanisms instead of writing theme files to disk.
+
+State: Freshly opened 2025-10-17 by matthews. Two comments (creation + title edit). No merge request, no patch, no child issues linked in body or comments, no review file. Component is "...to be triaged".
+
+Remaining work (META): Because this is a tracker with no children yet, all unresolved work sits ahead:
+- Research/spike: determine how themes, layouts, blocks, CSS, asset libraries can be represented via config entities and database storage without writing files.
+- Define an AI pipeline that accepts image/context/MCP inputs and outputs a complete design (color tokens, typography, regions, component styles).
+- Design storage layer (config entities, possibly a custom theme engine driven by config) so a theme works in read-only filesystems (e.g., containers, Pantheon, Acquia prod).
+- Integration with existing AI module subsystems (agents, operations, providers) and likely the new "context centre" concept referenced in the body.
+- Break down into child issues (input handlers, AI generator, config-based theme renderer, MCP integration, UI, tests).
+- Ongoing coordination and review as child issues land.
+
+Effort: 5/5. Large, open-ended, architecturally ambitious META with no scoped children yet.

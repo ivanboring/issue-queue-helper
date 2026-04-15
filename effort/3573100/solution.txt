@@ -1,0 +1,33 @@
+Issue 3573100 - Faulty logic in the deprecation of system prompts
+Status: Needs work
+MR: https://git.drupalcode.org/project/ai/-/merge_requests/1191
+
+Problem
+-------
+In src/Plugin/ProviderProxy.php the logic around system prompt handoff between
+the provider plugin's in-memory system role and the ChatInput's system prompt
+was inverted. The provider kept the system prompt in memory across calls, so
+when an agent ran a subagent, the parent agent's final call reused the
+subagent's system prompt.
+
+Fix in MR 1191
+--------------
+- Added empty($arguments[0]->getSystemPrompt()) guard so the plugin's stored
+  system role is only pushed into ChatInput when ChatInput does not already
+  have one.
+- Removed the empty($this->plugin->getChatSystemRole()) guard on the reverse
+  path so ChatInput's system prompt is always mirrored back into the plugin,
+  keeping per-call state consistent.
+
+Remaining work
+--------------
+Maintainer (marcus_johansson) asked for a test: write a kernel test that
+exercises ProviderProxy with two sequential ChatInput calls (simulating
+parent -> subagent -> parent), asserting the parent's original system
+prompt is retained and the subagent's system prompt does not leak back.
+Likely location: tests/src/Kernel/ covering ProviderProxy system prompt
+handling. Use the existing ai_test mock provider for assertions.
+
+Effort: 2/5. The production change is trivial and already merged into the
+MR; the outstanding work is a single focused test plus any minor review
+nits.
